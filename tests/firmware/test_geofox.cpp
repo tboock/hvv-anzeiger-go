@@ -95,6 +95,7 @@ int main(int argc, char **argv) {
   for (size_t index = 0; index < rows.size(); ++index) {
     assert(rows[index]["line"].as<std::string>() == expected_lines[index]);
     assert(rows[index]["station"].as<std::string>() == "S");
+    assert(rows[index]["station_name"].as<std::string>() == "Station");
     assert(rows[index]["departure_epoch"].as<int64_t>() == expected_epochs[index]);
   }
   assert(parsed["generated_at"].as<int64_t>() == response_epoch);
@@ -117,9 +118,12 @@ int main(int argc, char **argv) {
   assert(matched_rows.size() == 2);
   assert(matched_rows[0]["line"].as<std::string>() == "21");
   assert(matched_rows[0]["station"].as<std::string>() == "R");
+  assert(matched_rows[0]["station_name"].as<std::string>() == "Recknitzstraße");
   assert(matched_rows[1]["line"].as<std::string>() == "186");
   assert(matched_rows[1]["station"].as<std::string>() == "W");
+  assert(matched_rows[1]["station_name"].as<std::string>() == "Weistritzstraße");
   assert(hvv_board.accept(parsed.as<JsonObject>(), 1000));
+  assert(hvv_board.departure(0)->station_name == "Recknitzstraße");
   assert(!hvv::departure_text(0, 1000).empty());
   assert(hvv::departure_text(0, 302000).empty());
 

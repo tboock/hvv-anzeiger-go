@@ -12,6 +12,9 @@
 namespace hvv {
 struct Row {
   std::string line, destination, station, time, shape;
+  // station_name is the full name of the station; empty if the payload has
+  // only the short label in station.
+  std::string station_name;
   int64_t departure = 0;
   int delay = 0;
   bool cancelled = false;
@@ -71,8 +74,12 @@ class Board {
       r.station = item["station"].as<std::string>();
       r.time = item["time"].as<std::string>();
       r.shape = item["shape"].as<std::string>();
+      JsonVariant station_name = item["station_name"];
+      if (!station_name.isNull() && !station_name.is<const char *>()) return false;
+      r.station_name = station_name.isNull() ? "" : station_name.as<std::string>();
       if (r.line.size() > 48 || r.destination.size() > 256 || r.station.size() > 48 ||
-          r.time.size() != 5 || r.shape.size() > 16) return false;
+          r.station_name.size() > 256 || r.time.size() != 5 || r.shape.size() > 16)
+        return false;
       r.departure = item["departure_epoch"].as<int64_t>();
       r.cancelled = item["cancelled"].as<bool>();
       r.delay = item["delay_seconds"].as<int>();

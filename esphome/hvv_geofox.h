@@ -17,6 +17,7 @@ struct DepartureCandidate {
   std::string line;
   std::string destination;
   std::string station;
+  std::string station_name;
   std::string time;
   int64_t departure_epoch;
   bool cancelled;
@@ -160,7 +161,7 @@ inline std::string normalize_station_text(std::string value) {
 inline bool route_selected(JsonArrayConst stations, const std::string &station_id,
                            const std::string &line,
                            const std::string &destination,
-                           std::string &label) {
+                           std::string &label, std::string &name) {
   const std::string normalized_line = normalize_station_text(line);
   const std::string normalized_destination = normalize_station_text(destination);
   for (JsonObjectConst station : stations) {
@@ -169,6 +170,7 @@ inline bool route_selected(JsonArrayConst stations, const std::string &station_i
     JsonArrayConst routes = station["routes"].as<JsonArrayConst>();
     if (routes.isNull() || routes.size() == 0) {
       label = station["label"] | "";
+      name = station["name"] | "";
       return true;
     }
     for (JsonObjectConst route : routes) {
@@ -179,6 +181,7 @@ inline bool route_selected(JsonArrayConst stations, const std::string &station_i
       if (wanted.empty() || normalized_destination.find(wanted) != std::string::npos ||
           wanted.find(normalized_destination) != std::string::npos) {
         label = station["label"] | "";
+        name = station["name"] | "";
         return true;
       }
     }
@@ -221,15 +224,15 @@ inline bool make_display_snapshot(const std::string &response_body,
     if (line.empty() || destination.empty() || item["timeOffset"].isNull()) continue;
     offset = item["timeOffset"].as<int>();
     delay = item["delay"] | 0;
-    std::string label;
-    if (!route_selected(stations, station_id, line, destination, label)) continue;
+    std::string label, name;
+    if (!route_selected(stations, station_id, line, destination, label, name)) continue;
     const int64_t departure_epoch = request_epoch + offset * 60 + delay;
     const time_t departure_time = static_cast<time_t>(departure_epoch);
     struct tm local_departure {};
     localtime_r(&departure_time, &local_departure);
     char clock[6];
     strftime(clock, sizeof(clock), "%H:%M", &local_departure);
-    candidates.push_back({line, destination, label, clock, departure_epoch,
+    candidates.push_back({line, destination, label, name, clock, departure_epoch,
                           item["cancelled"] | false, delay,
                           &line_style(line, line_product(line_data))});
   }
@@ -244,6 +247,7 @@ inline bool make_display_snapshot(const std::string &response_body,
     row["line"] = candidate.line;
     row["destination"] = candidate.destination;
     row["station"] = candidate.station;
+    if (!candidate.station_name.empty()) row["station_name"] = candidate.station_name;
     row["time"] = candidate.time;
     row["departure_epoch"] = candidate.departure_epoch;
     row["cancelled"] = candidate.cancelled;
