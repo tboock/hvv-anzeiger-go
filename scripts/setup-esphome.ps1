@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Alias('Profile')]
-    [ValidateSet('hvv-cyd', 'hvv-cyd-ha', 'hvv-display', 'hvv-s3-ili9488', 'hvv-direct')]
+    [ValidateSet('hvv-cyd', 'hvv-cyd-ha', 'hvv-display', 'hvv-s3-ili9488', 'hvv-direct', 'hvv-jc3248w535')]
     [string]$BoardProfile = 'hvv-cyd',
     [string]$VenvPath = '.venv-esphome',
     [switch]$Build,
@@ -111,7 +111,7 @@ if (-not (Test-Path -LiteralPath $secretFile -PathType Leaf)) {
 }
 
 $directBackendProfile = $BoardProfile -eq 'hvv-direct'
-$geofoxBackendProfile = $BoardProfile -eq 'hvv-cyd'
+$geofoxBackendProfile = $BoardProfile -in @('hvv-cyd', 'hvv-jc3248w535')
 $secretText = [System.IO.File]::ReadAllText($secretFile)
 # The backend has no fixed host name: it is reached under the name in its TLS
 # certificate. The placeholder below has to be replaced by that address.
@@ -282,11 +282,11 @@ Push-Location $repoRoot
 try {
     if ($geofoxBackendProfile) {
         & $venvPython scripts/check_cyd_secrets.py $relativeLocalProfile --esphome config
-        if ($LASTEXITCODE -ne 0) { throw 'Die CYD-Konfiguration ist ungültig.' }
+        if ($LASTEXITCODE -ne 0) { throw 'Die ESP32-Konfiguration ist ungültig.' }
         if ($Build -or $Flash) {
-            Write-Host 'ESPHome baut jetzt die CYD-Firmware.'
+            Write-Host 'ESPHome baut jetzt die ESP32-Firmware.'
             & $venvPython scripts/check_cyd_secrets.py $relativeLocalProfile --esphome compile
-            if ($LASTEXITCODE -ne 0) { throw 'Der CYD-Firmwarebau ist fehlgeschlagen.' }
+            if ($LASTEXITCODE -ne 0) { throw 'Der ESP32-Firmwarebau ist fehlgeschlagen.' }
         }
         if ($Flash) {
             $uploadArgs = @('upload', $relativeLocalProfile)
