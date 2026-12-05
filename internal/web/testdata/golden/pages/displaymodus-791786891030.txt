@@ -1,0 +1,44 @@
+<main>
+  <div class="display-shell" data-age="" data-display-mode="" data-expired="false" data-max-age="300" data-retry="120" data-signal="[]">
+    <div class="toolbar display-toolbar">
+      <div>
+        <h1>
+          "Abfahrten"
+        <div class="subtle">
+          "Lesende Anzeige · automatische Aktualisierung"
+      <nav aria-label="Anzeigesteuerung" class="display-controls">
+        <a class="display-exit" href="/">
+          "Standardansicht"
+        <button aria-pressed="false" hidden="" id="display-fullscreen" type="button">
+          "Vollbild"
+        <button aria-pressed="false" hidden="" id="display-pause" type="button">
+          "Aktualisierung pausieren"
+    <section aria-labelledby="status-heading" class="display-status">
+      <h2 id="status-heading">
+        "Datenstatus"
+      <p id="display-state">
+        "Daten veraltet. Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit."
+      <p>
+        "Letzter erfolgreicher Abruf:"
+        <span id="display-updated">
+          "Noch kein erfolgreicher Abruf"
+        <br>
+        "Datenalter:"
+        <span id="display-age">
+          "unbekannt"
+        <br>
+        <span id="display-retry">
+          "Nächster Versuch in 120 Sekunden."
+    <section aria-labelledby="departures-heading" class="board display-board">
+      <h2 class="sr-only" id="departures-heading">
+        "Nächste Abfahrten"
+      <div id="display-board">
+        <div class="empty">
+          "Keine passende Abfahrt verfügbar."
+    <p aria-atomic="true" aria-live="polite" class="sr-only" id="display-announcement" role="status">
+    <p class="display-refresh subtle">
+      "Vollbild verlassen: Esc oder F11. Rückkehr über „Standardansicht“."
+    <noscript>
+      "<p class=\"notice\">Automatische Aktualisierung benötigt JavaScript. Diese Ansicht bleibt statisch; zum Aktualisieren die Seite neu laden.</p>"
+  <script>
+    "assets/display.js"

@@ -1,0 +1,102 @@
+# status.geofox_429
+# Geofox asks for a pause of two minutes: degraded, and the status counts the pause down.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [],
+    "error": "Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "data_age_seconds": null,
+    "last_updated_label": "Noch kein erfolgreicher Abruf",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 120,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "board_html": "see below",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+board_html:
+  <div class="empty">
+    "Keine passende Abfahrt verfügbar."
+
+== 2. GET /api/health
+status: 503
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "degraded",
+    "uptime_seconds": 0,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 0,
+    "last_successful_fetch": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "consecutive_failures": 1,
+    "error_kind": "rate_limit",
+    "retry_in_seconds": 120,
+    "rate_limit_active": true,
+    "rate_limit_remaining_seconds": 120
+  }
+
+== 3. GET /api/diagnostics
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "degraded",
+    "uptime_seconds": 0,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 0,
+    "last_successful_fetch": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "consecutive_failures": 1,
+    "error_kind": "rate_limit",
+    "retry_in_seconds": 120,
+    "rate_limit_active": true,
+    "rate_limit_remaining_seconds": 120
+  }
+
+== 4. GET /diagnostics
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/gesundheit-diagnose-997841f45358.txt
+  title: "Gesundheit & Diagnose · HVV-Anzeiger"
+
+== 5. GET /api/diagnostics
+note: Half of the pause is over.
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "degraded",
+    "uptime_seconds": 60,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 60,
+    "last_successful_fetch": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "consecutive_failures": 1,
+    "error_kind": "rate_limit",
+    "retry_in_seconds": 60,
+    "rate_limit_active": true,
+    "rate_limit_remaining_seconds": 60
+  }

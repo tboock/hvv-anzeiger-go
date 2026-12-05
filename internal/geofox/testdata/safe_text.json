@@ -1,0 +1,97 @@
+[
+ {
+  "in": "",
+  "limit": 160,
+  "out": ""
+ },
+ {
+  "in": "  plain  ",
+  "limit": 160,
+  "out": "plain"
+ },
+ {
+  "in": "Zeile\nzwei\ttab\u0000nulldel",
+  "limit": 160,
+  "out": "Zeile zwei tab null del"
+ },
+ {
+  "in": "\n\n lead and trail \r\n",
+  "limit": 160,
+  "out": "lead and trail"
+ },
+ {
+  "in": "ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää",
+  "limit": 160,
+  "out": "ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää"
+ },
+ {
+  "in": "abcdef",
+  "limit": 3,
+  "out": "abc"
+ },
+ {
+  "in": "  ab  cd  ",
+  "limit": 5,
+  "out": "ab  c"
+ },
+ {
+  "in": "a b c d​e﻿f",
+  "limit": 160,
+  "out": "a b c d e f"
+ },
+ {
+  "in": "emoji 🚍 ok",
+  "limit": 160,
+  "out": "emoji 🚍 ok"
+ },
+ {
+  "in": "xxxxxxxxxx\n\n\n\n\n",
+  "limit": 12,
+  "out": "xxxxxxxxxx"
+ },
+ {
+  "in": "\u001c\u001d\u001e\u001f edge \u001c",
+  "limit": 160,
+  "out": "edge"
+ },
+ {
+  "in": "tab\tinside",
+  "limit": 160,
+  "out": "tab inside"
+ },
+ {
+  "in": "soft­hyphen",
+  "limit": 160,
+  "out": "soft hyphen"
+ },
+ {
+  "in": "next line",
+  "limit": 160,
+  "out": "next line"
+ },
+ {
+  "in": "a　b",
+  "limit": 160,
+  "out": "a b"
+ },
+ {
+  "in": "  \u0000  ",
+  "limit": 160,
+  "out": ""
+ },
+ {
+  "in": "ab\u0000\u0000cd",
+  "limit": 3,
+  "out": "ab "
+ },
+ {
+  "in": "private",
+  "limit": 160,
+  "out": "priv ate"
+ },
+ {
+  "in": "ünïcode ✓ ½ 日本",
+  "limit": 5,
+  "out": "ünïco"
+ }
+]

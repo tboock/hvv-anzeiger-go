@@ -1,0 +1,110 @@
+# departures.night_shutdown_overnight_inactive
+# Overnight window 21:00-06:30 enabled but not active at 12:00.
+
+== 1. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "schema_version": 1,
+    "state": "ok",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "data_age_seconds": 0,
+    "stale": false,
+    "night_shutdown": false,
+    "departures": [
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_time": "2026-07-27T12:04:00+02:00",
+        "display_time": "4 min",
+        "minutes": 4,
+        "time_mode": "countdown",
+        "delay_seconds": 180,
+        "cancelled": false
+      },
+      {
+        "line": "S1",
+        "product": "SBAHN",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_time": "2026-07-27T12:07:00+02:00",
+        "display_time": "AUS",
+        "minutes": 7,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      },
+      {
+        "line": "BuslinieMitSehrLangemNamen12345",
+        "product": "BUS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12 min",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"ok\",\"valid_for_seconds\":300,\"time_mode\":\"countdown\",\"minute_unit\":\"min\",\"departures\":[{\"line\":\"U2\",\"destination\":\"Niendorf Nord über eine sehr lange Umsteigehaltestelle\",\"station\":\"WEI\",\"time\":\"12:04\",\"departure_epoch\":1785146640,\"cancelled\":false,\"delay_seconds\":180,\"background\":13970223,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"S1\",\"destination\":\"Hamburg Airport\",\"station\":\"REC\",\"time\":\"12:07\",\"departure_epoch\":1785146820,\"cancelled\":true,\"delay_seconds\":0,\"background\":1475655,\"foreground\":16777215,\"shape\":\"circle\"},{\"line\":\"BuslinieMitS\",\"destination\":\"ZielMitSehrLangemUnunterbrochenemText123456789\",\"station\":\"REC\",\"time\":\"12:12\",\"departure_epoch\":1785147120,\"cancelled\":false,\"delay_seconds\":0,\"background\":13970223,\"foreground\":16777215,\"shape\":\"pointed\"}]}"
+  }
+
+== 2. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "U2",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_epoch": 1785146640,
+        "cancelled": false,
+        "delay_seconds": 180,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "S1",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_epoch": 1785146820,
+        "cancelled": true,
+        "delay_seconds": 0,
+        "background": 1475655,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "BuslinieMitS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_epoch": 1785147120,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      }
+    ]
+  }

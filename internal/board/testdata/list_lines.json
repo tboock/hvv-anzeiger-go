@@ -1,0 +1,386 @@
+{
+ "returnCode": "OK",
+ "dataReleaseID": "fixture-release-1",
+ "lines": [
+  {
+   "id": "line:186",
+   "name": "186",
+   "carrierNameShort": "VHH",
+   "carrierNameLong": "Verkehrsbetriebe Hamburg-Holstein",
+   "exists": true,
+   "type": {
+    "simpleType": "BUS",
+    "shortInfo": "Bus",
+    "longInfo": "Stadtbus"
+   },
+   "sublines": [
+    {
+     "sublineNumber": "1",
+     "vehicleType": "BUS",
+     "stationSequence": [
+      {
+       "id": "Master:90001",
+       "name": "Schenefelder Platz",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Schenefelder Platz",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:82039",
+       "name": "Weistritzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Weistritzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:1",
+       "name": "Rugenbarg (Nord)",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Rugenbarg (Nord)",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:2",
+       "name": "S Othmarschen",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, S Othmarschen",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    },
+    {
+     "sublineNumber": "2",
+     "vehicleType": "BUS",
+     "stationSequence": [
+      {
+       "id": "Master:2",
+       "name": "S Othmarschen",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, S Othmarschen",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:1",
+       "name": "Rugenbarg (Nord)",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Rugenbarg (Nord)",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:82039",
+       "name": "Weistritzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Weistritzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:90001",
+       "name": "Schenefelder Platz",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Schenefelder Platz",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    },
+    {
+     "sublineNumber": "3",
+     "vehicleType": "BUS",
+     "stationSequence": [
+      {
+       "id": "Master:82039",
+       "name": "Weistritzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Weistritzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:1",
+       "name": "Rugenbarg (Nord)",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Rugenbarg (Nord)",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line:184",
+   "name": "184",
+   "carrierNameShort": "VHH",
+   "exists": true,
+   "type": {
+    "simpleType": "BUS",
+    "shortInfo": "Bus"
+   },
+   "sublines": [
+    {
+     "sublineNumber": "1",
+     "stationSequence": [
+      {
+       "id": "Master:82039",
+       "name": "Weistritzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Weistritzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:3",
+       "name": "Elbe-Einkaufszentrum",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Elbe-Einkaufszentrum",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:4",
+       "name": "S Halstenbek",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, S Halstenbek",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line:384",
+   "name": "384",
+   "carrierNameLong": "Verkehrsbetriebe Hamburg-Holstein GmbH",
+   "exists": true,
+   "type": "STADTBUS",
+   "sublines": [
+    {
+     "sublineNumber": "1",
+     "stationSequence": [
+      {
+       "id": "Master:82039",
+       "name": "Weistritzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Weistritzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:5",
+       "name": "Elbgaustraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Elbgaustraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line:21",
+   "name": "21",
+   "carrierNameShort": "HOCHBAHN",
+   "exists": true,
+   "type": {
+    "simpleType": "BUS",
+    "shortInfo": "Bus"
+   },
+   "sublines": [
+    {
+     "sublineNumber": "1",
+     "vehicleType": "METROBUS",
+     "stationSequence": [
+      {
+       "id": "Master:82015",
+       "name": "Recknitzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Recknitzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:6",
+       "name": "U Niendorf Markt",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, U Niendorf Markt",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:7",
+       "name": "U Niendorf Nord",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, U Niendorf Nord",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line:U2",
+   "name": "U2",
+   "carrierNameShort": "HOCHBAHN",
+   "exists": true,
+   "type": {
+    "simpleType": "TRAIN",
+    "shortInfo": "U"
+   },
+   "sublines": [
+    {
+     "sublineNumber": "1",
+     "vehicleType": "U-BAHN",
+     "stationSequence": [
+      {
+       "id": "Master:6",
+       "name": "U Niendorf Markt",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, U Niendorf Markt",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:7",
+       "name": "U Niendorf Nord",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, U Niendorf Nord",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line:ghost",
+   "name": "999",
+   "exists": false,
+   "type": {
+    "simpleType": "BUS"
+   },
+   "sublines": [
+    {
+     "sublineNumber": "1",
+     "stationSequence": [
+      {
+       "id": "Master:82039",
+       "name": "Weistritzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Weistritzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line:odd",
+   "name": "Sonderfahrt <Test> & Co",
+   "exists": true,
+   "type": "HUBSCHRAUBER",
+   "sublines": [
+    {
+     "sublineNumber": "1",
+     "stationSequence": [
+      {
+       "id": "Master:82039",
+       "name": "Weistritzstraße",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Weistritzstraße",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      },
+      {
+       "id": "Master:8",
+       "name": "Flughafen <Vorfeld>",
+       "city": "Hamburg",
+       "combinedName": "Hamburg, Flughafen <Vorfeld>",
+       "type": "STATION",
+       "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

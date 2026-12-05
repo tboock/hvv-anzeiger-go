@@ -1,0 +1,211 @@
+# config_backup.restore_damaged
+# Active config damaged; restore from a stored backup.
+
+== 1. POST /config/backup
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+
+== 2. GET /config-backup
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+
+== 3. GET /config/export
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Export nicht möglich: Konfiguration oder Sicherung ist ungültig oder nicht lesbar."
+
+== 4. GET /config/export?backup_id={{backup 1}}
+status: 200
+Content-Type: application/json; charset=utf-8
+Content-Disposition: attachment; filename="hvv-konfiguration.json"
+json:
+  {
+    "format": "hvv-anzeiger-config",
+    "schema_version": 2,
+    "config": {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 15,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "countdown",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": false,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "W",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "186",
+              "destination": "S Othmarschen",
+              "line_id": "line:186",
+              "product": "BUS",
+              "filter_mode": "destination",
+              "filter_station_ids": [
+                "Master:2"
+              ]
+            },
+            {
+              "line": "184",
+              "destination": "S Halstenbek",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "384",
+              "destination": "Elbgaustraße",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "R",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "21",
+              "destination": "U Niendorf Nord",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+
+== 5. POST /config/preview
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-357c467590da.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+  notice: "Die aktive Konfiguration ist beschädigt. Ihr Original wird vor der Wiederherstellung nur lokal gesichert; ein beschädigtes Backup kann nicht exportiert oder automatisch zurückgespielt werden."
+files:
+  config.json:
+    {damaged
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 6. POST /config/apply
+status: 303
+Location: /config-backup?saved=1
+body: none
+files:
+  config.json:
+    {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 15,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "countdown",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": false,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "W",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "186",
+              "destination": "S Othmarschen",
+              "line_id": "line:186",
+              "product": "BUS",
+              "filter_mode": "destination",
+              "filter_station_ids": [
+                "Master:2"
+              ]
+            },
+            {
+              "line": "184",
+              "destination": "S Halstenbek",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "384",
+              "destination": "Elbgaustraße",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "R",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "21",
+              "destination": "U Niendorf Nord",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+    backup-20260727T100001000000Z-SUFFIX.json: 135 bytes, revision e7bf6b55df5e6601

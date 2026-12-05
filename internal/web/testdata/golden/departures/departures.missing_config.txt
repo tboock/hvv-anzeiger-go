@@ -1,0 +1,108 @@
+# departures.missing_config
+# config.json does not exist.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [],
+    "error": "Konfiguration oder Datenquelle nicht verfügbar.",
+    "data_age_seconds": null,
+    "last_updated_label": "Kein gültiger Datenstand",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 60,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Konfiguration oder Datenquelle nicht verfügbar.",
+    "board_html": "see below",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+board_html:
+  <div class="empty">
+    "Keine passende Abfahrt verfügbar."
+
+== 2. GET /api/departures
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [],
+    "error": "Konfiguration oder Datenquelle nicht verfügbar.",
+    "data_age_seconds": null,
+    "last_updated_label": "Kein gültiger Datenstand",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 60,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Konfiguration oder Datenquelle nicht verfügbar.",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+
+== 3. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/abfahrten-7d43f3f174db.txt
+  title: "Abfahrten · HVV-Anzeiger"
+  notice: "Konfiguration oder Datenquelle nicht verfügbar."
+
+== 4. GET /display
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/displaymodus-c6ac82b63809.txt
+  title: "Displaymodus · HVV-Anzeiger"
+  body class: "display-page"
+
+== 5. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "unavailable",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "night_shutdown": false,
+    "departures": [],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"unavailable\",\"valid_for_seconds\":0,\"time_mode\":\"countdown\",\"minute_unit\":\"min\",\"departures\":[]}"
+  }
+
+== 6. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "unavailable",
+    "valid_for_seconds": 0,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": []
+  }
+
+== 7. GET /settings
+status: 500
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-1433f1f97be9.txt
+  title: "Fehler · HVV-Anzeiger"
+  notice: "Die Konfigurationsdatei fehlt. Eine Sicherung wiederherstellen oder importieren."
+
+== 8. GET /config-backup
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+
+== 9. GET /config/export
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Export nicht möglich: Konfiguration oder Sicherung ist ungültig oder nicht lesbar."

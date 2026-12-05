@@ -1,0 +1,93 @@
+{
+ "cases": [
+  {
+   "value": "45",
+   "want": 45
+  },
+  {
+   "value": " 45 ",
+   "want": 45
+  },
+  {
+   "value": "+45",
+   "want": 45
+  },
+  {
+   "value": "0",
+   "want": 0
+  },
+  {
+   "value": "-2",
+   "want": 0
+  },
+  {
+   "value": "3600",
+   "want": 3600
+  },
+  {
+   "value": "3601",
+   "want": 3600
+  },
+  {
+   "value": "999999999999",
+   "want": 3600
+  },
+  {
+   "value": "",
+   "want": 0
+  },
+  {
+   "value": "invalid",
+   "want": 0
+  },
+  {
+   "value": "1.5",
+   "want": 0
+  },
+  {
+   "value": "1e3",
+   "want": 0
+  },
+  {
+   "value": "Mon, 27 Jul 2026 10:02:00 GMT",
+   "want": 120
+  },
+  {
+   "value": "Mon, 27 Jul 2026 10:02:00",
+   "want": 120
+  },
+  {
+   "value": "Mon, 27 Jul 2026 12:02:00 +0200",
+   "want": 120
+  },
+  {
+   "value": "Mon, 27 Jul 2026 10:00:00 GMT",
+   "want": 0
+  },
+  {
+   "value": "Mon, 27 Jul 2026 09:59:59 GMT",
+   "want": 0
+  },
+  {
+   "value": "Mon, 27 Jul 2026 10:00:01 GMT",
+   "want": 1
+  },
+  {
+   "value": "Tue, 28 Jul 2026 10:00:00 GMT",
+   "want": 3600
+  },
+  {
+   "value": "27 Jul 2026 10:00:30 GMT",
+   "want": 30
+  },
+  {
+   "value": "Monday, 27-Jul-26 10:01:00 GMT",
+   "want": 60
+  },
+  {
+   "value": "Mon Jul 27 10:01:00 2026",
+   "want": 60
+  }
+ ],
+ "now": "2026-07-27T12:00:00+02:00"
+}

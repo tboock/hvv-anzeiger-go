@@ -1,0 +1,14 @@
+# settings.post.config_json_invalid
+# config_json is not JSON.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Datei enthält kein gültiges UTF-8-JSON"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

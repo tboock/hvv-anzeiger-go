@@ -1,0 +1,415 @@
+# departures.fresh.bus_ubahn
+# Line style families 'bus_ubahn': countdown/min, station labels shown.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [
+      {
+        "line": "5",
+        "product": "BUS",
+        "destination": "Burgwedel",
+        "station": "W",
+        "time": "12:00",
+        "departure_time": "2026-07-27T12:00:00+02:00",
+        "display_time": "sofort",
+        "minutes": 0,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U1",
+        "product": "UBAHN",
+        "destination": "Norderstedt Mitte",
+        "station": "W",
+        "time": "12:02",
+        "departure_time": "2026-07-27T12:02:00+02:00",
+        "display_time": "2 min",
+        "minutes": 2,
+        "time_mode": "countdown",
+        "delay_seconds": 60,
+        "cancelled": false
+      },
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord",
+        "station": "R",
+        "time": "12:03",
+        "departure_time": "2026-07-27T12:03:00+02:00",
+        "display_time": "3 min",
+        "minutes": 3,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U3",
+        "product": "UBAHN",
+        "destination": "Barmbek",
+        "station": "R",
+        "time": "12:05",
+        "departure_time": "2026-07-27T12:05:30+02:00",
+        "display_time": "6 min",
+        "minutes": 6,
+        "time_mode": "countdown",
+        "delay_seconds": 30,
+        "cancelled": false
+      },
+      {
+        "line": "U4",
+        "product": "UBAHN",
+        "destination": "Elbbrücken",
+        "station": "W",
+        "time": "12:09",
+        "departure_time": "2026-07-27T12:09:00+02:00",
+        "display_time": "AUS",
+        "minutes": 9,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "board_html": "see below",
+    "signal": "[[\"U1\", \"Norderstedt Mitte\", \"12:02\", 60, false], [\"U3\", \"Barmbek\", \"12:05\", 30, false], [\"U4\", \"Elbbr\\u00fccken\", \"12:09\", 0, true]]",
+    "change_summary": "Abfahrtsstatus geändert: 1 Ausfälle, 2 Verspätungen."
+  }
+board_html:
+  <ul class="departure-list">
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-bus">
+          <span class="sr-only">
+            "Linie"
+          "5"
+        <div class="station">
+          "W"
+      <div class="destination">
+        "Burgwedel"
+      <div class="time ">
+        <time datetime="2026-07-27T12:00:00+02:00">
+          "12:00"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u1">
+          <span class="sr-only">
+            "Linie"
+          "U1"
+        <div class="station">
+          "W"
+      <div class="destination">
+        "Norderstedt Mitte"
+        <span class="delay">
+          "Verspätung: +1 min"
+      <div class="time ">
+        <time datetime="2026-07-27T12:02:00+02:00">
+          "12:02"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u2">
+          <span class="sr-only">
+            "Linie"
+          "U2"
+        <div class="station">
+          "R"
+      <div class="destination">
+        "Niendorf Nord"
+      <div class="time ">
+        <time datetime="2026-07-27T12:03:00+02:00">
+          "12:03"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u3">
+          <span class="sr-only">
+            "Linie"
+          "U3"
+        <div class="station">
+          "R"
+      <div class="destination">
+        "Barmbek"
+        <span class="delay">
+          "Verspätung: +1 min"
+      <div class="time ">
+        <time datetime="2026-07-27T12:05:30+02:00">
+          "12:05"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u4">
+          <span class="sr-only">
+            "Linie"
+          "U4"
+        <div class="station">
+          "W"
+      <div class="destination">
+        "Elbbrücken"
+      <div class="time cancelled">
+        <span class="cancelled">
+          "Ausfall"
+
+== 2. GET /api/departures
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [
+      {
+        "line": "5",
+        "product": "BUS",
+        "destination": "Burgwedel",
+        "station": "W",
+        "time": "12:00",
+        "departure_time": "2026-07-27T12:00:00+02:00",
+        "display_time": "sofort",
+        "minutes": 0,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U1",
+        "product": "UBAHN",
+        "destination": "Norderstedt Mitte",
+        "station": "W",
+        "time": "12:02",
+        "departure_time": "2026-07-27T12:02:00+02:00",
+        "display_time": "2 min",
+        "minutes": 2,
+        "time_mode": "countdown",
+        "delay_seconds": 60,
+        "cancelled": false
+      },
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord",
+        "station": "R",
+        "time": "12:03",
+        "departure_time": "2026-07-27T12:03:00+02:00",
+        "display_time": "3 min",
+        "minutes": 3,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U3",
+        "product": "UBAHN",
+        "destination": "Barmbek",
+        "station": "R",
+        "time": "12:05",
+        "departure_time": "2026-07-27T12:05:30+02:00",
+        "display_time": "6 min",
+        "minutes": 6,
+        "time_mode": "countdown",
+        "delay_seconds": 30,
+        "cancelled": false
+      },
+      {
+        "line": "U4",
+        "product": "UBAHN",
+        "destination": "Elbbrücken",
+        "station": "W",
+        "time": "12:09",
+        "departure_time": "2026-07-27T12:09:00+02:00",
+        "display_time": "AUS",
+        "minutes": 9,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "signal": "[[\"U1\", \"Norderstedt Mitte\", \"12:02\", 60, false], [\"U3\", \"Barmbek\", \"12:05\", 30, false], [\"U4\", \"Elbbr\\u00fccken\", \"12:09\", 0, true]]",
+    "change_summary": "Abfahrtsstatus geändert: 1 Ausfälle, 2 Verspätungen."
+  }
+
+== 3. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/abfahrten-269955da326d.txt
+  title: "Abfahrten · HVV-Anzeiger"
+
+== 4. GET /display
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/displaymodus-83ee15b03e07.txt
+  title: "Displaymodus · HVV-Anzeiger"
+  body class: "display-page"
+
+== 5. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "ok",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "data_age_seconds": 0,
+    "stale": false,
+    "night_shutdown": false,
+    "departures": [
+      {
+        "line": "5",
+        "product": "BUS",
+        "destination": "Burgwedel",
+        "station": "W",
+        "time": "12:00",
+        "departure_time": "2026-07-27T12:00:00+02:00",
+        "display_time": "sofort",
+        "minutes": 0,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U1",
+        "product": "UBAHN",
+        "destination": "Norderstedt Mitte",
+        "station": "W",
+        "time": "12:02",
+        "departure_time": "2026-07-27T12:02:00+02:00",
+        "display_time": "2 min",
+        "minutes": 2,
+        "time_mode": "countdown",
+        "delay_seconds": 60,
+        "cancelled": false
+      },
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord",
+        "station": "R",
+        "time": "12:03",
+        "departure_time": "2026-07-27T12:03:00+02:00",
+        "display_time": "3 min",
+        "minutes": 3,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U3",
+        "product": "UBAHN",
+        "destination": "Barmbek",
+        "station": "R",
+        "time": "12:05",
+        "departure_time": "2026-07-27T12:05:30+02:00",
+        "display_time": "6 min",
+        "minutes": 6,
+        "time_mode": "countdown",
+        "delay_seconds": 30,
+        "cancelled": false
+      },
+      {
+        "line": "U4",
+        "product": "UBAHN",
+        "destination": "Elbbrücken",
+        "station": "W",
+        "time": "12:09",
+        "departure_time": "2026-07-27T12:09:00+02:00",
+        "display_time": "AUS",
+        "minutes": 9,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      }
+    ],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"ok\",\"valid_for_seconds\":300,\"time_mode\":\"countdown\",\"minute_unit\":\"min\",\"departures\":[{\"line\":\"5\",\"destination\":\"Burgwedel\",\"station\":\"W\",\"time\":\"12:00\",\"departure_epoch\":1785146400,\"cancelled\":false,\"delay_seconds\":0,\"background\":13970223,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"U1\",\"destination\":\"Norderstedt Mitte\",\"station\":\"W\",\"time\":\"12:02\",\"departure_epoch\":1785146520,\"cancelled\":false,\"delay_seconds\":60,\"background\":1930680,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"U2\",\"destination\":\"Niendorf Nord\",\"station\":\"R\",\"time\":\"12:03\",\"departure_epoch\":1785146580,\"cancelled\":false,\"delay_seconds\":0,\"background\":13970223,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"U3\",\"destination\":\"Barmbek\",\"station\":\"R\",\"time\":\"12:05\",\"departure_epoch\":1785146730,\"cancelled\":false,\"delay_seconds\":30,\"background\":16040461,\"foreground\":592653,\"shape\":\"rectangle\"},{\"line\":\"U4\",\"destination\":\"Elbbrücken\",\"station\":\"W\",\"time\":\"12:09\",\"departure_epoch\":1785146940,\"cancelled\":true,\"delay_seconds\":0,\"background\":42710,\"foreground\":16777215,\"shape\":\"rectangle\"}]}"
+  }
+
+== 6. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "5",
+        "destination": "Burgwedel",
+        "station": "W",
+        "time": "12:00",
+        "departure_epoch": 1785146400,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "U1",
+        "destination": "Norderstedt Mitte",
+        "station": "W",
+        "time": "12:02",
+        "departure_epoch": 1785146520,
+        "cancelled": false,
+        "delay_seconds": 60,
+        "background": 1930680,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "U2",
+        "destination": "Niendorf Nord",
+        "station": "R",
+        "time": "12:03",
+        "departure_epoch": 1785146580,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "U3",
+        "destination": "Barmbek",
+        "station": "R",
+        "time": "12:05",
+        "departure_epoch": 1785146730,
+        "cancelled": false,
+        "delay_seconds": 30,
+        "background": 16040461,
+        "foreground": 592653,
+        "shape": "rectangle"
+      },
+      {
+        "line": "U4",
+        "destination": "Elbbrücken",
+        "station": "W",
+        "time": "12:09",
+        "departure_epoch": 1785146940,
+        "cancelled": true,
+        "delay_seconds": 0,
+        "background": 42710,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      }
+    ]
+  }

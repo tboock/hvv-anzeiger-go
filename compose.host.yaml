@@ -1,0 +1,18 @@
+# Runs the backend on the network of the host with your own certificate, so
+# that Home Assistant finds it through mDNS. Linux only; data/tls.crt and
+# data/tls.key must exist.
+#
+#   docker compose -f compose.yaml -f compose.host.yaml up -d
+#
+# docs/container.md explains the certificate and the discovery.
+services:
+  hvv:
+    network_mode: host
+    ports: !reset []
+    environment:
+      HVV_WEB_PLAIN_HTTP: "0"
+      HVV_WEB_TLS_CERTFILE: /data/tls.crt
+      HVV_WEB_TLS_KEYFILE: /data/tls.key
+      HVV_WEB_PORT: ${HVV_PORT:-8080}
+      HVV_WEB_DISCOVERY: "1"
+      HVV_WEB_DISCOVERY_HOSTNAME: ${HVV_WEB_DISCOVERY_HOSTNAME:-}

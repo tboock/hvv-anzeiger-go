@@ -1,0 +1,16 @@
+{{define "main"}}<div class="display-shell" data-display-mode data-retry="{{.RetryIn}}" data-age="{{.AgeSeconds}}" data-max-age="{{.MaxAge}}" data-expired="{{if .Board.Expired}}true{{else}}false{{end}}" data-signal="{{.Signal}}">
+<div class="toolbar display-toolbar"><div><h1>Abfahrten</h1><div class="subtle">Lesende Anzeige · automatische Aktualisierung</div></div>
+<nav class="display-controls" aria-label="Anzeigesteuerung"><a class="display-exit" href="/">Standardansicht</a>
+<button id="display-fullscreen" type="button" aria-pressed="false" hidden>Vollbild</button>
+<button id="display-pause" type="button" aria-pressed="false" hidden>Aktualisierung pausieren</button></nav></div>
+<section class="display-status" aria-labelledby="status-heading"><h2 id="status-heading">Datenstatus</h2>
+<p id="display-state">{{.State}}</p>
+<p>Letzter erfolgreicher Abruf: <span id="display-updated">{{.LastUpdated}}</span><br>
+Datenalter: <span id="display-age">{{.Age}}</span><br>
+<span id="display-retry">Nächster Versuch in {{.RetryIn}} Sekunden.</span></p></section>
+<section class="board display-board" aria-labelledby="departures-heading"><h2 id="departures-heading" class="sr-only">Nächste Abfahrten</h2>
+<div id="display-board">{{template "board" .Board}}</div></section>
+<p id="display-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="display-refresh subtle">Vollbild verlassen: Esc oder F11. Rückkehr über „Standardansicht“.</p>
+<noscript><p class="notice">Automatische Aktualisierung benötigt JavaScript. Diese Ansicht bleibt statisch; zum Aktualisieren die Seite neu laden.</p></noscript>
+</div><script>{{.Script}}</script>{{end}}

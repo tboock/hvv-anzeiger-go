@@ -1,0 +1,28 @@
+{
+  "payload": {
+    "schema_version": 1,
+    "generated_at": 1792058880,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "123456",
+        "destination": "Überseequartier – Universität Hamburg",
+        "station": "Ö",
+        "time": "14:11",
+        "departure_epoch": 1792066260,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 5858158,
+        "foreground": 16777215,
+        "shape": "rounded"
+      }
+    ]
+  },
+  "clock": "12:08",
+  "no_clock": false,
+  "disabled": false,
+  "elapsed": 0
+}

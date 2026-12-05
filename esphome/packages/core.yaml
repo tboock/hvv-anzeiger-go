@@ -1,37 +1,43 @@
+substitutions:
+  # The characters every font of the board renders; packages/fonts-large.yaml
+  # uses the same set.
+  hvv_glyphs: " !\"%&'()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüß–…"
+
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
   min_version: 2026.9.1
   on_boot:
-    priority: 800
-    then:
-      - lambda: |-
-          hvv::board_fonts.regular[10] = id(hvv_small_font);
-          hvv::board_fonts.regular[13] = id(hvv_regular_13);
-          hvv::board_fonts.regular[14] = id(hvv_regular_14);
-          hvv::board_fonts.regular[15] = id(hvv_regular_15);
-          hvv::board_fonts.regular[16] = id(hvv_regular_16);
-          hvv::board_fonts.regular[17] = id(hvv_regular_17);
-          hvv::board_fonts.regular[18] = id(hvv_font);
-          hvv::board_fonts.bold[8] = id(hvv_bold_8);
-          hvv::board_fonts.bold[9] = id(hvv_bold_9);
-          hvv::board_fonts.bold[10] = id(hvv_bold_10);
-          hvv::board_fonts.bold[11] = id(hvv_bold_11);
-          hvv::board_fonts.bold[12] = id(hvv_bold_12);
-          hvv::board_fonts.bold[13] = id(hvv_bold_13);
-          hvv::board_fonts.bold[14] = id(hvv_bold_14);
-          hvv::board_fonts.bold[15] = id(hvv_bold_15);
-          hvv::board_fonts.bold[16] = id(hvv_bold_16);
-          hvv::board_fonts.bold[17] = id(hvv_bold_17);
-          hvv::board_fonts.bold[18] = id(hvv_bold_18);
-          hvv::board_fonts.bold[19] = id(hvv_bold_19);
-          hvv::board_fonts.bold[20] = id(hvv_bold_20);
-          hvv::board_fonts.bold[21] = id(hvv_bold_21);
-          hvv::board_fonts.bold[22] = id(hvv_bold_22);
-          hvv::board_fonts.bold[25] = id(hvv_bold_25);
+    - priority: 800
+      then:
+        - lambda: |-
+            hvv::board_fonts.regular[10] = id(hvv_small_font);
+            hvv::board_fonts.regular[13] = id(hvv_regular_13);
+            hvv::board_fonts.regular[14] = id(hvv_regular_14);
+            hvv::board_fonts.regular[15] = id(hvv_regular_15);
+            hvv::board_fonts.regular[16] = id(hvv_regular_16);
+            hvv::board_fonts.regular[17] = id(hvv_regular_17);
+            hvv::board_fonts.regular[18] = id(hvv_font);
+            hvv::board_fonts.bold[8] = id(hvv_bold_8);
+            hvv::board_fonts.bold[9] = id(hvv_bold_9);
+            hvv::board_fonts.bold[10] = id(hvv_bold_10);
+            hvv::board_fonts.bold[11] = id(hvv_bold_11);
+            hvv::board_fonts.bold[12] = id(hvv_bold_12);
+            hvv::board_fonts.bold[13] = id(hvv_bold_13);
+            hvv::board_fonts.bold[14] = id(hvv_bold_14);
+            hvv::board_fonts.bold[15] = id(hvv_bold_15);
+            hvv::board_fonts.bold[16] = id(hvv_bold_16);
+            hvv::board_fonts.bold[17] = id(hvv_bold_17);
+            hvv::board_fonts.bold[18] = id(hvv_bold_18);
+            hvv::board_fonts.bold[19] = id(hvv_bold_19);
+            hvv::board_fonts.bold[20] = id(hvv_bold_20);
+            hvv::board_fonts.bold[21] = id(hvv_bold_21);
+            hvv::board_fonts.bold[22] = id(hvv_bold_22);
+            hvv::board_fonts.bold[25] = id(hvv_bold_25);
   includes:
     - hvv_board.h
     - hvv_geofox.h
+    - hvv_linestyle.h
 
 logger:
 
@@ -63,7 +69,7 @@ font:
     id: hvv_small_font
     size: 10
     bpp: 4
-    glyphs: &hvv_glyphs " !\"%&'()+,-./0123456789:;=?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüß–…"
+    glyphs: &hvv_glyphs ${hvv_glyphs}
   - file: fonts/DejaVuSans.ttf
     id: hvv_regular_13
     size: 13

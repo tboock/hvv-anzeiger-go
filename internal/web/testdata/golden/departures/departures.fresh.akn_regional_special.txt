@@ -1,0 +1,411 @@
+# departures.fresh.akn_regional_special
+# Line style families 'akn_regional_special': countdown without unit.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [
+      {
+        "line": "A1",
+        "product": "AKN",
+        "destination": "Kaltenkirchen",
+        "station": "W",
+        "time": "12:02",
+        "departure_time": "2026-07-27T12:02:00+02:00",
+        "display_time": "2",
+        "minutes": 2,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "RE7",
+        "product": "RBAHN",
+        "destination": "Kiel Hbf",
+        "station": "W",
+        "time": "12:08",
+        "departure_time": "2026-07-27T12:08:00+02:00",
+        "display_time": "8",
+        "minutes": 8,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "X35",
+        "product": "XPRESSBUS",
+        "destination": "Hauptbahnhof",
+        "station": "R",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "600",
+        "product": "NACHTBUS",
+        "destination": "Rathausmarkt",
+        "station": "R",
+        "time": "12:20",
+        "departure_time": "2026-07-27T12:20:00+02:00",
+        "display_time": "20",
+        "minutes": 20,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "62",
+        "product": "FAEHRE",
+        "destination": "Finkenwerder",
+        "station": "W",
+        "time": "12:31",
+        "departure_time": "2026-07-27T12:31:00+02:00",
+        "display_time": "31",
+        "minutes": 31,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "board_html": "see below",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+board_html:
+  <ul class="departure-list">
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-akn">
+          <span class="sr-only">
+            "Linie"
+          "A1"
+        <div class="station">
+          "W"
+      <div class="destination">
+        "Kaltenkirchen"
+      <div class="time ">
+        <time datetime="2026-07-27T12:02:00+02:00">
+          "12:02"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-regional">
+          <span class="sr-only">
+            "Linie"
+          "RE7"
+        <div class="station">
+          "W"
+      <div class="destination">
+        "Kiel Hbf"
+      <div class="time ">
+        <time datetime="2026-07-27T12:08:00+02:00">
+          "12:08"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-xpress">
+          <span class="sr-only">
+            "Linie"
+          "X35"
+        <div class="station">
+          "R"
+      <div class="destination">
+        "Hauptbahnhof"
+      <div class="time ">
+        <time datetime="2026-07-27T12:12:00+02:00">
+          "12:12"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-night">
+          <span class="sr-only">
+            "Linie"
+          "600"
+        <div class="station">
+          "R"
+      <div class="destination">
+        "Rathausmarkt"
+      <div class="time ">
+        <time datetime="2026-07-27T12:20:00+02:00">
+          "12:20"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-ferry">
+          <span class="sr-only">
+            "Linie"
+          "62"
+        <div class="station">
+          "W"
+      <div class="destination">
+        "Finkenwerder"
+      <div class="time ">
+        <time datetime="2026-07-27T12:31:00+02:00">
+          "12:31"
+
+== 2. GET /api/departures
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [
+      {
+        "line": "A1",
+        "product": "AKN",
+        "destination": "Kaltenkirchen",
+        "station": "W",
+        "time": "12:02",
+        "departure_time": "2026-07-27T12:02:00+02:00",
+        "display_time": "2",
+        "minutes": 2,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "RE7",
+        "product": "RBAHN",
+        "destination": "Kiel Hbf",
+        "station": "W",
+        "time": "12:08",
+        "departure_time": "2026-07-27T12:08:00+02:00",
+        "display_time": "8",
+        "minutes": 8,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "X35",
+        "product": "XPRESSBUS",
+        "destination": "Hauptbahnhof",
+        "station": "R",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "600",
+        "product": "NACHTBUS",
+        "destination": "Rathausmarkt",
+        "station": "R",
+        "time": "12:20",
+        "departure_time": "2026-07-27T12:20:00+02:00",
+        "display_time": "20",
+        "minutes": 20,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "62",
+        "product": "FAEHRE",
+        "destination": "Finkenwerder",
+        "station": "W",
+        "time": "12:31",
+        "departure_time": "2026-07-27T12:31:00+02:00",
+        "display_time": "31",
+        "minutes": 31,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+
+== 3. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/abfahrten-e8cbebd4c155.txt
+  title: "Abfahrten · HVV-Anzeiger"
+
+== 4. GET /display
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/displaymodus-05ad7ad01c65.txt
+  title: "Displaymodus · HVV-Anzeiger"
+  body class: "display-page"
+
+== 5. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "ok",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "data_age_seconds": 0,
+    "stale": false,
+    "night_shutdown": false,
+    "departures": [
+      {
+        "line": "A1",
+        "product": "AKN",
+        "destination": "Kaltenkirchen",
+        "station": "W",
+        "time": "12:02",
+        "departure_time": "2026-07-27T12:02:00+02:00",
+        "display_time": "2",
+        "minutes": 2,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "RE7",
+        "product": "RBAHN",
+        "destination": "Kiel Hbf",
+        "station": "W",
+        "time": "12:08",
+        "departure_time": "2026-07-27T12:08:00+02:00",
+        "display_time": "8",
+        "minutes": 8,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "X35",
+        "product": "XPRESSBUS",
+        "destination": "Hauptbahnhof",
+        "station": "R",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "600",
+        "product": "NACHTBUS",
+        "destination": "Rathausmarkt",
+        "station": "R",
+        "time": "12:20",
+        "departure_time": "2026-07-27T12:20:00+02:00",
+        "display_time": "20",
+        "minutes": 20,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "62",
+        "product": "FAEHRE",
+        "destination": "Finkenwerder",
+        "station": "W",
+        "time": "12:31",
+        "departure_time": "2026-07-27T12:31:00+02:00",
+        "display_time": "31",
+        "minutes": 31,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"ok\",\"valid_for_seconds\":300,\"time_mode\":\"countdown\",\"minute_unit\":\"none\",\"departures\":[{\"line\":\"A1\",\"destination\":\"Kaltenkirchen\",\"station\":\"W\",\"time\":\"12:02\",\"departure_epoch\":1785146520,\"cancelled\":false,\"delay_seconds\":0,\"background\":16156434,\"foreground\":16777215,\"shape\":\"circle\"},{\"line\":\"RE7\",\"destination\":\"Kiel Hbf\",\"station\":\"W\",\"time\":\"12:08\",\"departure_epoch\":1785146880,\"cancelled\":false,\"delay_seconds\":0,\"background\":5858158,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"X35\",\"destination\":\"Hauptbahnhof\",\"station\":\"R\",\"time\":\"12:12\",\"departure_epoch\":1785147120,\"cancelled\":false,\"delay_seconds\":0,\"background\":27291,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"600\",\"destination\":\"Rathausmarkt\",\"station\":\"R\",\"time\":\"12:20\",\"departure_epoch\":1785147600,\"cancelled\":false,\"delay_seconds\":0,\"background\":4668303,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"62\",\"destination\":\"Finkenwerder\",\"station\":\"W\",\"time\":\"12:31\",\"departure_epoch\":1785148260,\"cancelled\":false,\"delay_seconds\":0,\"background\":31889,\"foreground\":16777215,\"shape\":\"pointed\"}]}"
+  }
+
+== 6. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "none",
+    "departures": [
+      {
+        "line": "A1",
+        "destination": "Kaltenkirchen",
+        "station": "W",
+        "time": "12:02",
+        "departure_epoch": 1785146520,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 16156434,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "RE7",
+        "destination": "Kiel Hbf",
+        "station": "W",
+        "time": "12:08",
+        "departure_epoch": 1785146880,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 5858158,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "X35",
+        "destination": "Hauptbahnhof",
+        "station": "R",
+        "time": "12:12",
+        "departure_epoch": 1785147120,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 27291,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "600",
+        "destination": "Rathausmarkt",
+        "station": "R",
+        "time": "12:20",
+        "departure_epoch": 1785147600,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 4668303,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "62",
+        "destination": "Finkenwerder",
+        "station": "W",
+        "time": "12:31",
+        "departure_epoch": 1785148260,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 31889,
+        "foreground": 16777215,
+        "shape": "pointed"
+      }
+    ]
+  }

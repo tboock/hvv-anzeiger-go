@@ -1,0 +1,52 @@
+# Guition JC3248W535: ESP32-S3 with 16 MB flash and 8 MB octal PSRAM, and an
+# integrated 3.5-inch 320x480 IPS panel with an AXS15231B controller on QSPI.
+# The capacitive touch controller (I2C, SDA GPIO4/SCL GPIO8) is not used.
+substitutions:
+  # The AXS15231B cannot swap axes, so ESPHome rotates the image in software.
+  display_rotation: '90'
+
+packages:
+  # The board draws the layout scaled to 480x320 and needs the larger fonts.
+  fonts: !include ../packages/fonts-large.yaml
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+spi:
+  type: quad
+  clk_pin: GPIO47
+  data_pins: [GPIO21, GPIO48, GPIO40, GPIO39]
+
+output:
+  - platform: ledc
+    pin: GPIO1
+    id: hvv_backlight_output
+
+light:
+  - platform: monochromatic
+    name: Hintergrundbeleuchtung
+    id: hvv_backlight
+    output: hvv_backlight_output
+    restore_mode: ALWAYS_ON
+    default_transition_length: 0s
+
+display:
+  - platform: mipi_spi
+    id: hvv_screen
+    # The ESPHome preset sets 320x480, CS GPIO45, 40 MHz and the AXS15231B
+    # initialization; it requires PSRAM.
+    model: JC3248W535
+    rotation: ${display_rotation}
+    # With PSRAM the driver keeps a full 16-bit frame buffer there.
+    color_depth: 16
+    update_interval: 1s
+    lambda: |-
+      hvv_board.draw(it, id(hvv_font), id(hvv_small_font), millis(),
+                     id(hvv_display_enabled), true);

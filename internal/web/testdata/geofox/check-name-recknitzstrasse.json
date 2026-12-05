@@ -1,0 +1,19 @@
+{
+  "returnCode": "OK",
+  "results": [
+    {
+      "id": "Master:82015",
+      "name": "Recknitzstraße",
+      "city": "Hamburg",
+      "combinedName": "Hamburg, Recknitzstraße",
+      "type": "STATION",
+      "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+      },
+      "serviceTypes": [
+        "bus"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,26 @@
-import { expect, test } from "@playwright/test";
+import { expect, test as base } from "@playwright/test";
+import { startService } from "./service.mjs";
+
+// Each worker runs its own "hvv-anzeiger serve" with the fixture configuration
+// and without Geofox credentials. Set HVV_BROWSER_BASE_URL to test a service
+// that is already running instead.
+const test = base.extend({
+  service: [
+    async ({}, use) => {
+      if (process.env.HVV_BROWSER_BASE_URL) {
+        await use({ base: process.env.HVV_BROWSER_BASE_URL });
+        return;
+      }
+      const service = await startService();
+      await use(service);
+      await service.stop();
+    },
+    { scope: "worker" },
+  ],
+  baseURL: async ({ service }, use) => {
+    await use(service.base);
+  },
+});
 
 test("diagnostics is reachable from the dashboard and readable on mobile", async ({ page }) => {
   await page.goto("/");
@@ -12,7 +34,8 @@ test("diagnostics is reachable from the dashboard and readable on mobile", async
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const response = await page.request.get("/api/health");
   expect(response.status()).toBe(500);
-  expect(await response.json()).toMatchObject({ schema_version: 1, status: "unavailable", snapshot_available: false });
+  // Without Geofox credentials the backend reports itself as unavailable.
+  expect(await response.json()).toMatchObject({ schema_version: 2, status: "unavailable", credentials_configured: false });
   await page.getByRole("link", { name: "← Abfahrten" }).click();
   await expect(page.getByRole("heading", { name: "Abfahrten" })).toBeVisible();
 });
@@ -51,7 +74,7 @@ test("dashboard, display mode, and settings have stable product surfaces", async
     }),
   ]);
   await expect(
-    page.locator("summary", { hasText: "Legacy-Konfiguration" }),
+    page.locator("summary", { hasText: "Route von Hand eintragen" }),
   ).toHaveCount(2);
   await expect(page).toHaveScreenshot("settings-desktop.png", {
     animations: "disabled",

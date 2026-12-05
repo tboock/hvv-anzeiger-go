@@ -1,0 +1,27 @@
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>
+        "Abfahrten"
+      <div class="subtle">
+        "Lokale HVV-Anzeige · aktualisiert beim Öffnen"
+    <div>
+      <a href="/display">
+        "Displaymodus"
+      "·"
+      <a href="/settings">
+        "Einstellungen"
+      "·"
+      <a href="/diagnostics">
+        "Gesundheit & Diagnose"
+      "·"
+      <a href="/">
+        "Aktualisieren"
+  <p class="subtle">
+    "Daten veraltet. Geofox-Anmeldung fehlgeschlagen. Letzter erfolgreicher Abruf: Noch kein erfolgreicher Abruf · Datenalter: unbekannt Sekunden · Nächster Versuch in 30 Sekunden."
+  <section aria-label="Abfahrtsanzeige" class="board">
+    <div class="empty">
+      "Keine passende Abfahrt verfügbar."
+  <p>
+    <a href="/config-backup">
+      "Sicherung & Wiederherstellung"

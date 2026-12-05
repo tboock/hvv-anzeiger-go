@@ -1,4 +1,7 @@
 *
-!hvv_display/
-!hvv_display/*.py
-!requirements-container.txt
+!go.mod
+!go.sum
+!cmd/
+!internal/
+**/testdata/
+**/*_test.go

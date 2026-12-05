@@ -1,0 +1,31 @@
+# auth.healthz
+# /_healthz from loopback and from a simulated LAN client (192.0.2.10).
+
+== 1. GET /_healthz
+status: 204
+body: none
+
+== 2. GET /_healthz
+status: 204
+body: none
+
+== 3. GET /_healthz
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 4. GET /_healthz
+status: 404
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-e37129efb723.txt
+  title: "Fehler · HVV-Anzeiger"
+
+== 5. POST /_healthz
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

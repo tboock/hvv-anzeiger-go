@@ -1,0 +1,9 @@
+{
+  "format": "hvv-anzeiger-config",
+  "schema_version": 1,
+  "config": {
+    "api": {"base_url": "https://gti.geofox.de/gti/public", "token": "secret"},
+    "display": {"rotate": 0},
+    "stations": [{"name": "Historische Haltestelle", "routes": [{"line": "21", "destination": "U Niendorf Nord"}]}]
+  }
+}

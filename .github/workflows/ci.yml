@@ -14,6 +14,240 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  go:
+    name: Go tests and quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      # The commands live in the Makefile, so that CI and a developer's
+      # machine run the same ones.
+      - name: Check formatting, go vet and Staticcheck
+        run: make lint
+
+      - name: Run tests with race detector and enforce coverage floors
+        run: make coverage
+
+      - name: Upload coverage profile
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: go-coverage
+          path: coverage.out
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Scan for known vulnerabilities
+        run: make vuln
+
+      - name: Build the backend
+        run: make build
+
+  container:
+    name: Backend container
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Build backend image
+        run: make image ENGINE=docker
+
+      - name: Validate the Compose files
+        run: make compose-config ENGINE=docker
+
+      - name: Check the command line of the image
+        run: docker run --rm hvv-backend version
+
+      - name: Report image size
+        run: |
+          docker image inspect --format '{{.Size}}' hvv-backend \
+            | awk '{ printf "Image size: %.1f MB\n", $1 / 1000000 }'
+
+      - name: Exercise installation, first login and recreate
+        run: make smoke
+
+  browser:
+    name: Browser smoke and visual regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: browser/package-lock.json
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Install browser test dependencies
+        run: |
+          npm ci --prefix browser
+          npm audit --audit-level=high --prefix browser
+          browser/node_modules/.bin/playwright install --with-deps chromium
+
+      # The suite builds the service and the fixture server itself and
+      # starts and stops both.
+      - name: Run browser smoke and visual regression
+        run: make browser
+
+      - name: Upload browser report and accessibility screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-accessibility-report
+          path: |
+            browser/playwright-report/
+            browser/test-results/
+          retention-days: 7
+
+  esphome:
+    name: ESP32 firmware ${{ matrix.firmware }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware:
+          - hvv-display.yaml
+          - hvv-cyd.yaml
+          - hvv-cyd-ha.yaml
+          - hvv-s3-ili9488.yaml
+          - hvv-direct.yaml
+          - hvv-jc3248w535.yaml
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install ESPHome
+        run: pip install esphome==2026.9.1
+
+      - name: Validate all profiles and compile firmware
+        run: make esphome ARGS="--compile ${{ matrix.firmware }}"
+
+  firmware:
+    name: ESP32 display logic on host
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Install ArduinoJson for host tests
+        run: git clone --depth 1 --branch v7.4.3 https://github.com/bblanchon/ArduinoJson.git /tmp/arduinojson
+
+      - name: Build and run firmware host programs
+        env:
+          HVV_ARDUINOJSON: /tmp/arduinojson/src
+        run: make firmware
+
+  ha-package:
+    name: Home Assistant package
+    runs-on: ubuntu-latest
+    env:
+      # Home Assistant itself validates the package. Raise the version together
+      # with the Home Assistant release the guides were last checked against.
+      HA_IMAGE: ghcr.io/home-assistant/home-assistant:2026.11.3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Assemble a minimal configuration
+        run: |
+          config="${RUNNER_TEMP}/ha-config"
+          mkdir -p "${config}/packages"
+          cp home-assistant/hvv.yaml "${config}/packages/hvv.yaml"
+          cp home-assistant/secrets.example.yaml "${config}/secrets.yaml"
+          {
+            echo "homeassistant:"
+            echo "  packages: !include_dir_named packages"
+          } >"${config}/configuration.yaml"
+          # The container runs as another user and writes its own state.
+          chmod -R a+rwX "${config}"
+
+      - name: Check the configuration with Home Assistant
+        run: |
+          set +e
+          docker run --rm --entrypoint python \
+            -v "${RUNNER_TEMP}/ha-config:/config" \
+            "${HA_IMAGE}" \
+            -m homeassistant --script check_config --config /config --info all \
+            >"${RUNNER_TEMP}/ha-check.log" 2>&1
+          status=$?
+          set -e
+          cat "${RUNNER_TEMP}/ha-check.log"
+          if [ "${status}" -ne 0 ]; then
+            echo "check_config ended with status ${status}"
+            exit 1
+          fi
+          if grep -Eq 'Failed config|Incorrect config|Invalid config' "${RUNNER_TEMP}/ha-check.log"; then
+            echo "check_config reported problems in home-assistant/hvv.yaml"
+            exit 1
+          fi
+          # The check must have loaded the package, not an empty configuration:
+          # "--info all" prints the accepted settings of every integration.
+          for sensor in hvv_board hvv_diagnostics; do
+            if ! grep -q "${sensor}" "${RUNNER_TEMP}/ha-check.log"; then
+              echo "check_config did not list ${sensor}; was the package loaded?"
+              exit 1
+            fi
+          done
+
+  python-helpers:
+    name: Python helpers and Home Assistant integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install test tools
+        run: python -m pip install --require-hashes --requirement requirements-dev.txt
+
+      - name: Run Ruff and the tests
+        run: make python
+
+  shell:
+    name: Shell scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check Bash syntax and run ShellCheck
+        run: make shell
+
   esp32-setup-script:
     name: ESP32 setup script
     runs-on: windows-latest
@@ -33,225 +267,3 @@ jobs:
             $parseErrors | ForEach-Object { Write-Error $_ }
             exit 1
           }
-
-  esphome:
-    name: ESP32 firmware ${{ matrix.firmware }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        firmware:
-          - hvv-display.yaml
-          - hvv-cyd.yaml
-          - hvv-cyd-ha.yaml
-          - hvv-s3-ili9488.yaml
-          - hvv-direct.yaml
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-      - name: Install ESPHome
-        run: pip install esphome==2026.9.1
-      - name: Validate all profiles and compile firmware
-        run: python scripts/check_esphome.py --compile ${{ matrix.firmware }}
-      - name: Check Home Assistant package templates
-        if: matrix.firmware == 'hvv-display.yaml'
-        run: python scripts/check_home_assistant.py
-      - name: Install ArduinoJson for host protocol tests
-        if: matrix.firmware == 'hvv-display.yaml'
-        run: git clone --depth 1 --branch v7.4.3 https://github.com/bblanchon/ArduinoJson.git /tmp/arduinojson
-      - name: Run ESP32 display logic on host
-        if: matrix.firmware == 'hvv-display.yaml'
-        run: |
-          python tests/firmware/make_snapshot.py /tmp/hvv-snapshot.json
-          g++ -std=c++17 -Wall -Wextra -Werror -I tests/firmware -I /tmp/arduinojson/src tests/firmware/test_board.cpp -o /tmp/test-board
-          /tmp/test-board /tmp/hvv-snapshot.json
-          g++ -std=c++17 -Wall -Wextra -Werror -I tests/firmware -I /tmp/arduinojson/src tests/firmware/test_geofox.cpp -o /tmp/test-geofox
-          /tmp/test-geofox
-          python tests/firmware/visual_board.py /tmp/arduinojson/src --output /tmp/hvv-visual --check-esphome-fonts
-      - name: Upload ESP32 visual comparison
-        if: always() && matrix.firmware == 'hvv-display.yaml'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: esp32-pi-visual-comparison
-          path: /tmp/hvv-visual/*.png
-          if-no-files-found: ignore
-
-  backend-container:
-    name: Backend container
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Build backend without GPIO dependencies
-        run: docker build -t hvv-backend .
-      - name: Validate Compose configuration
-        run: |
-          mkdir -p data
-          touch data/web.env
-          docker compose config --quiet
-      - name: Check backend imports and CLI
-        run: docker run --rm hvv-backend python -m hvv_display.web --help
-      - name: Exercise Compose installation and recreate with private files
-        run: python3 tests/container_smoke.py
-
-  tests:
-    name: Pi and backend Python ${{ matrix.python-version }} tests and quality
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.13", "3.15.2"]
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-
-      - name: Install project and test tools
-        run: |
-          python -m pip install --require-hashes --requirement requirements-dev.txt
-          python -m pip install --no-build-isolation --no-deps --editable .
-
-      - name: Compile Python sources
-        run: python -m compileall -q hvv_display tests
-
-      - name: Run tests with coverage
-        run: |
-          coverage run -m unittest discover -s tests -v
-          coverage json -o coverage.json
-          coverage report
-
-      - name: Upload coverage details
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: python-coverage-${{ matrix.python-version }}
-          path: coverage.json
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Run Ruff
-        run: ruff check .
-
-      - name: Audit runtime dependencies
-        run: |
-          pip-audit --requirement requirements.txt --disable-pip
-          pip-audit --requirement requirements-container.txt --disable-pip
-
-      - name: Build package
-        run: python -m build --no-isolation
-
-      - name: Render display preview on primary version
-        run: hvv-preview /tmp/hvv-anzeiger-preview.png
-
-  required-python-status:
-    # Required by main branch protection; actual tests run on Python 3.13 and 3.15.2 above.
-    name: Python 3.11 tests and quality
-    needs: tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Confirm supported Python matrix
-        run: echo "Python 3.13 and 3.15.2 tests and quality checks passed."
-
-  shell:
-    name: Shell installer
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.13"
-
-      - name: Check Bash syntax
-        run: bash -n install.sh update.sh configure-credentials.sh configure-web.sh diagnose.sh
-
-      - name: Run ShellCheck
-        run: shellcheck install.sh update.sh configure-credentials.sh configure-web.sh diagnose.sh tests/install-smoke.sh
-
-      - name: Run transactional installer smoke test
-        run: tests/install-smoke.sh
-
-      - name: Verify systemd units
-        run: |
-          sudo install -d /opt/hvv-anzeiger/.venv/bin
-          sudo ln -s /usr/bin/python3 /opt/hvv-anzeiger/.venv/bin/python
-          systemd-analyze verify \
-            systemd/hvv-anzeiger.service \
-            systemd/hvv-anzeiger-web.service \
-            systemd/hvv-anzeiger-log-cleanup.service \
-            systemd/hvv-anzeiger-log-cleanup.timer
-
-  browser:
-    name: Browser smoke and visual regression
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: browser/package-lock.json
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.13"
-          cache: pip
-
-      - name: Install project
-        run: |
-          python -m pip install --require-hashes --requirement requirements-dev.txt
-          python -m pip install --no-build-isolation --no-deps --editable .
-
-      - name: Install browser test dependencies
-        run: |
-          npm ci --prefix browser
-          npm audit --audit-level=high --prefix browser
-          browser/node_modules/.bin/playwright install --with-deps chromium
-
-      - name: Start local web application
-        run: |
-          python -m hvv_display.web \
-            --host 127.0.0.1 \
-            --port 18080 \
-            --config browser/fixtures/config-filtered.json \
-            --cache /tmp/hvv-anzeiger-stations.json > /tmp/hvv-anzeiger-web.log 2>&1 &
-          echo $! > /tmp/hvv-anzeiger-web.pid
-          for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:18080/ > /dev/null; then
-              break
-            fi
-            sleep 1
-          done
-
-      - name: Run browser smoke and visual regression
-        run: npm test --prefix browser
-
-      - name: Show web log on failure
-        if: failure()
-        run: cat /tmp/hvv-anzeiger-web.log
-
-      - name: Upload browser report and accessibility screenshots
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: browser-accessibility-report
-          path: |
-            browser/playwright-report/
-            browser/test-results/
-          retention-days: 7

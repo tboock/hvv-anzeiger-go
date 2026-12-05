@@ -1,0 +1,76 @@
+{
+  "returnCode": "OK",
+  "departures": [
+    {
+      "line": {
+        "name": "S1",
+        "direction": "Wedel",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 1,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "S2",
+        "direction": "Altona",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": -6,
+      "delay": 600
+    },
+    {
+      "line": {
+        "name": "S3",
+        "direction": "Pinneberg",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 6,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "S5",
+        "direction": "Stade",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 9,
+      "delay": 120,
+      "cancelled": true
+    },
+    {
+      "line": {
+        "name": "S7",
+        "direction": "Bergedorf",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 15,
+      "delay": 0
+    }
+  ]
+}

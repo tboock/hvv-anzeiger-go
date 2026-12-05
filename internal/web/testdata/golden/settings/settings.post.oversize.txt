@@ -1,0 +1,14 @@
+# settings.post.oversize
+# Content-Length above 1 000 000 bytes.
+
+== 1. POST /settings
+status: 413
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Anfrage ist zu groß"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

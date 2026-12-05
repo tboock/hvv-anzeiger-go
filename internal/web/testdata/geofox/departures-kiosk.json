@@ -1,0 +1,48 @@
+{
+  "returnCode": "OK",
+  "departures": [
+    {
+      "line": {
+        "name": "U2",
+        "direction": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "type": {
+          "simpleType": "UBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 1,
+      "delay": 180
+    },
+    {
+      "line": {
+        "name": "S1",
+        "direction": "Hamburg Airport",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 7,
+      "delay": 0,
+      "cancelled": true
+    },
+    {
+      "line": {
+        "name": "BuslinieMitSehrLangemNamen12345",
+        "direction": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "type": {
+          "simpleType": "BUS"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 12,
+      "delay": 0
+    }
+  ]
+}

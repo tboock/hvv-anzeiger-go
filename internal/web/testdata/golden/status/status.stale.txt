@@ -1,0 +1,308 @@
+# status.stale
+# Geofox becomes unreachable while someone watches the board: degraded. Once nobody watches any more, old data is no fault.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_time": "2026-07-27T12:04:00+02:00",
+        "display_time": "4 min",
+        "minutes": 4,
+        "time_mode": "countdown",
+        "delay_seconds": 180,
+        "cancelled": false
+      },
+      {
+        "line": "S1",
+        "product": "SBAHN",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_time": "2026-07-27T12:07:00+02:00",
+        "display_time": "AUS",
+        "minutes": 7,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      },
+      {
+        "line": "BuslinieMitSehrLangemNamen12345",
+        "product": "BUS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12 min",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "board_html": "see below",
+    "signal": "[[\"U2\", \"Niendorf Nord \\u00fcber eine sehr lange Umsteigehaltestelle\", \"12:04\", 180, false], [\"S1\", \"Hamburg Airport\", \"12:07\", 0, true]]",
+    "change_summary": "Abfahrtsstatus geändert: 1 Ausfälle, 1 Verspätungen."
+  }
+board_html:
+  <ul class="departure-list">
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u2">
+          <span class="sr-only">
+            "Linie"
+          "U2"
+        <div class="station">
+          "WEI"
+      <div class="destination">
+        "Niendorf Nord über eine sehr lange Umsteigehaltestelle"
+        <span class="delay">
+          "Verspätung: +3 min"
+      <div class="time ">
+        <time datetime="2026-07-27T12:04:00+02:00">
+          "12:04"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-sbahn">
+          <span class="sr-only">
+            "Linie"
+          "S1"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "Hamburg Airport"
+      <div class="time cancelled">
+        <span class="cancelled">
+          "Ausfall"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-bus">
+          <span class="sr-only">
+            "Linie"
+          "BuslinieMitSehrLangemNamen12345"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "ZielMitSehrLangemUnunterbrochenemText123456789"
+      <div class="time ">
+        <time datetime="2026-07-27T12:12:00+02:00">
+          "12:12"
+
+== 2. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_time": "2026-07-27T12:04:00+02:00",
+        "display_time": "4 min",
+        "minutes": 4,
+        "time_mode": "countdown",
+        "delay_seconds": 180,
+        "cancelled": false
+      },
+      {
+        "line": "S1",
+        "product": "SBAHN",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_time": "2026-07-27T12:07:00+02:00",
+        "display_time": "AUS",
+        "minutes": 7,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      },
+      {
+        "line": "BuslinieMitSehrLangemNamen12345",
+        "product": "BUS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12 min",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": "Geofox ist nicht erreichbar – letzter Stand wird verwendet.",
+    "data_age_seconds": 20,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 30,
+    "expired": false,
+    "stale": true,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten veraltet. Geofox ist nicht erreichbar – letzter Stand wird verwendet.",
+    "board_html": "see below",
+    "signal": "[[\"U2\", \"Niendorf Nord \\u00fcber eine sehr lange Umsteigehaltestelle\", \"12:04\", 180, false], [\"S1\", \"Hamburg Airport\", \"12:07\", 0, true]]",
+    "change_summary": "Abfahrtsstatus geändert: 1 Ausfälle, 1 Verspätungen."
+  }
+board_html:
+  <ul class="departure-list">
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u2">
+          <span class="sr-only">
+            "Linie"
+          "U2"
+        <div class="station">
+          "WEI"
+      <div class="destination">
+        "Niendorf Nord über eine sehr lange Umsteigehaltestelle"
+        <span class="delay">
+          "Verspätung: +3 min"
+      <div class="time ">
+        <time datetime="2026-07-27T12:04:00+02:00">
+          "12:04"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-sbahn">
+          <span class="sr-only">
+            "Linie"
+          "S1"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "Hamburg Airport"
+      <div class="time cancelled">
+        <span class="cancelled">
+          "Ausfall"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-bus">
+          <span class="sr-only">
+            "Linie"
+          "BuslinieMitSehrLangemNamen12345"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "ZielMitSehrLangemUnunterbrochenemText123456789"
+      <div class="time ">
+        <time datetime="2026-07-27T12:12:00+02:00">
+          "12:12"
+
+== 3. GET /api/health
+status: 503
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "degraded",
+    "uptime_seconds": 20,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 0,
+    "last_successful_fetch": "2026-07-27T10:00:00Z",
+    "data_age_seconds": 20,
+    "stale": true,
+    "consecutive_failures": 1,
+    "error_kind": "temporary",
+    "retry_in_seconds": 30,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 4. GET /api/diagnostics
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "degraded",
+    "uptime_seconds": 20,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 0,
+    "last_successful_fetch": "2026-07-27T10:00:00Z",
+    "data_age_seconds": 20,
+    "stale": true,
+    "consecutive_failures": 1,
+    "error_kind": "temporary",
+    "retry_in_seconds": 30,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 5. GET /diagnostics
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/gesundheit-diagnose-3225c9e3937d.txt
+  title: "Gesundheit & Diagnose · HVV-Anzeiger"
+
+== 6. GET /api/health
+note: Nobody asked for the board for more than 90 seconds.
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 220,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 200,
+    "last_successful_fetch": "2026-07-27T10:00:00Z",
+    "data_age_seconds": 220,
+    "stale": true,
+    "consecutive_failures": 1,
+    "error_kind": "temporary",
+    "retry_in_seconds": 0,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 7. GET /api/diagnostics
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 220,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 200,
+    "last_successful_fetch": "2026-07-27T10:00:00Z",
+    "data_age_seconds": 220,
+    "stale": true,
+    "consecutive_failures": 1,
+    "error_kind": "temporary",
+    "retry_in_seconds": 0,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }

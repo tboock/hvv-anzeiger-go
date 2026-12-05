@@ -1,0 +1,75 @@
+{
+  "returnCode": "OK",
+  "departures": [
+    {
+      "line": {
+        "name": "A1",
+        "direction": "Kaltenkirchen",
+        "type": {
+          "simpleType": "AKN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 2,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "RE7",
+        "direction": "Kiel Hbf",
+        "type": {
+          "simpleType": "RBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 8,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "X35",
+        "direction": "Hauptbahnhof",
+        "type": {
+          "simpleType": "XPRESSBUS"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 12,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "600",
+        "direction": "Rathausmarkt",
+        "type": {
+          "simpleType": "NACHTBUS"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 20,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "62",
+        "direction": "Finkenwerder",
+        "type": {
+          "simpleType": "FAEHRE"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 31,
+      "delay": 0
+    }
+  ]
+}

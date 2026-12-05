@@ -1,0 +1,16 @@
+# settings.post.geofox_500
+# Geofox HTTP 500 during validation.
+
+== 1. POST /settings
+status: 503
+Content-Type: text/html; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weistritzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Geofox ist aktuell nicht erreichbar."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

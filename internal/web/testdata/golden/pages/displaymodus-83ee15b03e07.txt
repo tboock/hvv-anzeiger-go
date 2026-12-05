@@ -1,0 +1,112 @@
+<main>
+  <div class="display-shell" data-age="0" data-display-mode="" data-expired="false" data-max-age="300" data-retry="15" data-signal="[[\"U1\", \"Norderstedt Mitte\", \"12:02\", 60, false], [\"U3\", \"Barmbek\", \"12:05\", 30, false], [\"U4\", \"Elbbr\\u00fccken\", \"12:09\", 0, true]]">
+    <div class="toolbar display-toolbar">
+      <div>
+        <h1>
+          "Abfahrten"
+        <div class="subtle">
+          "Lesende Anzeige · automatische Aktualisierung"
+      <nav aria-label="Anzeigesteuerung" class="display-controls">
+        <a class="display-exit" href="/">
+          "Standardansicht"
+        <button aria-pressed="false" hidden="" id="display-fullscreen" type="button">
+          "Vollbild"
+        <button aria-pressed="false" hidden="" id="display-pause" type="button">
+          "Aktualisierung pausieren"
+    <section aria-labelledby="status-heading" class="display-status">
+      <h2 id="status-heading">
+        "Datenstatus"
+      <p id="display-state">
+        "Daten aktuell."
+      <p>
+        "Letzter erfolgreicher Abruf:"
+        <span id="display-updated">
+          "27.07.2026 12:00:00"
+        <br>
+        "Datenalter:"
+        <span id="display-age">
+          "0 Sekunden"
+        <br>
+        <span id="display-retry">
+          "Nächster Versuch in 15 Sekunden."
+    <section aria-labelledby="departures-heading" class="board display-board">
+      <h2 class="sr-only" id="departures-heading">
+        "Nächste Abfahrten"
+      <div id="display-board">
+        <ul class="departure-list">
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-bus">
+                <span class="sr-only">
+                  "Linie"
+                "5"
+              <div class="station">
+                "W"
+            <div class="destination">
+              "Burgwedel"
+            <div class="time ">
+              <time datetime="2026-07-27T12:00:00+02:00">
+                "12:00"
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-u1">
+                <span class="sr-only">
+                  "Linie"
+                "U1"
+              <div class="station">
+                "W"
+            <div class="destination">
+              "Norderstedt Mitte"
+              <span class="delay">
+                "Verspätung: +1 min"
+            <div class="time ">
+              <time datetime="2026-07-27T12:02:00+02:00">
+                "12:02"
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-u2">
+                <span class="sr-only">
+                  "Linie"
+                "U2"
+              <div class="station">
+                "R"
+            <div class="destination">
+              "Niendorf Nord"
+            <div class="time ">
+              <time datetime="2026-07-27T12:03:00+02:00">
+                "12:03"
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-u3">
+                <span class="sr-only">
+                  "Linie"
+                "U3"
+              <div class="station">
+                "R"
+            <div class="destination">
+              "Barmbek"
+              <span class="delay">
+                "Verspätung: +1 min"
+            <div class="time ">
+              <time datetime="2026-07-27T12:05:30+02:00">
+                "12:05"
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-u4">
+                <span class="sr-only">
+                  "Linie"
+                "U4"
+              <div class="station">
+                "W"
+            <div class="destination">
+              "Elbbrücken"
+            <div class="time cancelled">
+              <span class="cancelled">
+                "Ausfall"
+    <p aria-atomic="true" aria-live="polite" class="sr-only" id="display-announcement" role="status">
+    <p class="display-refresh subtle">
+      "Vollbild verlassen: Esc oder F11. Rückkehr über „Standardansicht“."
+    <noscript>
+      "<p class=\"notice\">Automatische Aktualisierung benötigt JavaScript. Diese Ansicht bleibt statisch; zum Aktualisieren die Seite neu laden.</p>"
+  <script>
+    "assets/display.js"

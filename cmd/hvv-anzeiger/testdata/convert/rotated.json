@@ -1,0 +1,14 @@
+{
+  "api": {"base_url": "https://gti.geofox.de/gti/public"},
+  "display": {
+    "spi_port": 0,
+    "spi_device": 1,
+    "gpio_dc": 24,
+    "gpio_reset": 25,
+    "rotate": 2,
+    "bus_speed_hz": 16000000,
+    "bgr": true,
+    "show_station_label": false
+  },
+  "stations": [{"name": "Historische Haltestelle", "routes": [{"line": "21", "destination": "U Niendorf Nord"}]}]
+}

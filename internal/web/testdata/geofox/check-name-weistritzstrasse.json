@@ -1,0 +1,26 @@
+{
+  "returnCode": "OK",
+  "results": [
+    {
+      "id": "Master:82039",
+      "name": "Weistritzstraße",
+      "city": "Hamburg",
+      "combinedName": "Hamburg, Weistritzstraße",
+      "type": "STATION",
+      "coordinate": {
+        "x": 9.9,
+        "y": 53.6
+      },
+      "serviceTypes": [
+        "bus"
+      ]
+    },
+    {
+      "id": "Address:1",
+      "name": "Weistritzstraße 12",
+      "city": "Hamburg",
+      "combinedName": "Hamburg, Weistritzstraße 12",
+      "type": "ADDRESS"
+    }
+  ]
+}

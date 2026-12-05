@@ -1,0 +1,39 @@
+# config_backup.missing_config
+# No config.json: backup routes.
+
+== 1. GET /config-backup
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+
+== 2. GET /config/export
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Export nicht möglich: Konfiguration oder Sicherung ist ungültig oder nicht lesbar."
+
+== 3. POST /config/backup
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Dateizugriff fehlgeschlagen; bestehende Konfiguration bleibt erhalten."
+files:
+  config.json: none
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 4. POST /config/preview
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Dateizugriff fehlgeschlagen; bestehende Konfiguration bleibt erhalten."
+files:
+  config.json: none
+  credentials.env: as at the start
+  web.env: none
+  backups: none

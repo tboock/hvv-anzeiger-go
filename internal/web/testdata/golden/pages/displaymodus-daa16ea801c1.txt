@@ -1,0 +1,84 @@
+<main>
+  <div class="display-shell" data-age="0" data-display-mode="" data-expired="false" data-max-age="300" data-retry="15" data-signal="[[\"U2\", \"Niendorf Nord \\u00fcber eine sehr lange Umsteigehaltestelle\", \"12:04\", 180, false], [\"S1\", \"Hamburg Airport\", \"12:07\", 0, true]]">
+    <div class="toolbar display-toolbar">
+      <div>
+        <h1>
+          "Abfahrten"
+        <div class="subtle">
+          "Lesende Anzeige · automatische Aktualisierung"
+      <nav aria-label="Anzeigesteuerung" class="display-controls">
+        <a class="display-exit" href="/">
+          "Standardansicht"
+        <button aria-pressed="false" hidden="" id="display-fullscreen" type="button">
+          "Vollbild"
+        <button aria-pressed="false" hidden="" id="display-pause" type="button">
+          "Aktualisierung pausieren"
+    <section aria-labelledby="status-heading" class="display-status">
+      <h2 id="status-heading">
+        "Datenstatus"
+      <p id="display-state">
+        "Daten aktuell."
+      <p>
+        "Letzter erfolgreicher Abruf:"
+        <span id="display-updated">
+          "27.07.2026 12:11:40"
+        <br>
+        "Datenalter:"
+        <span id="display-age">
+          "0 Sekunden"
+        <br>
+        <span id="display-retry">
+          "Nächster Versuch in 15 Sekunden."
+    <section aria-labelledby="departures-heading" class="board display-board">
+      <h2 class="sr-only" id="departures-heading">
+        "Nächste Abfahrten"
+      <div id="display-board">
+        <ul class="departure-list">
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-u2">
+                <span class="sr-only">
+                  "Linie"
+                "U2"
+              <div class="station">
+                "WEI"
+            <div class="destination">
+              "Niendorf Nord über eine sehr lange Umsteigehaltestelle"
+              <span class="delay">
+                "Verspätung: +3 min"
+            <div class="time ">
+              <time datetime="2026-07-27T12:04:00+02:00">
+                "12:04"
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-sbahn">
+                <span class="sr-only">
+                  "Linie"
+                "S1"
+              <div class="station">
+                "REC"
+            <div class="destination">
+              "Hamburg Airport"
+            <div class="time cancelled">
+              <span class="cancelled">
+                "Ausfall"
+          <li class="row">
+            <div>
+              <div class="line line-badge line-badge-bus">
+                <span class="sr-only">
+                  "Linie"
+                "BuslinieMitSehrLangemNamen12345"
+              <div class="station">
+                "REC"
+            <div class="destination">
+              "ZielMitSehrLangemUnunterbrochenemText123456789"
+            <div class="time ">
+              <time datetime="2026-07-27T12:12:00+02:00">
+                "12:12"
+    <p aria-atomic="true" aria-live="polite" class="sr-only" id="display-announcement" role="status">
+    <p class="display-refresh subtle">
+      "Vollbild verlassen: Esc oder F11. Rückkehr über „Standardansicht“."
+    <noscript>
+      "<p class=\"notice\">Automatische Aktualisierung benötigt JavaScript. Diese Ansicht bleibt statisch; zum Aktualisieren die Seite neu laden.</p>"
+  <script>
+    "assets/display.js"

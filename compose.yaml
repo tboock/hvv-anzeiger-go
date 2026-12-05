@@ -1,26 +1,40 @@
+# The backend on its own, reachable from this machine only:
+#
+#   http://127.0.0.1:8080
+#
+# For access from the network add one of the other files:
+#
+#   compose.traefik.yaml  HTTPS through Traefik with a certificate from
+#                         Let's Encrypt
+#   compose.host.yaml     host network with your own certificate and
+#                         discovery by Home Assistant (Linux only)
+#
+# docs/container.md explains all three ways.
 services:
   hvv:
     build: .
     restart: unless-stopped
-    # mDNS multicast discovery needs the container on the host network.
-    network_mode: host
+    # Rootless Podman needs HVV_USERNS=keep-id:uid=10001,gid=10001 so that the
+    # service can use ./data; see docs/container.md. Docker leaves it empty.
+    userns_mode: ${HVV_USERNS:-}
     environment:
-      HVV_WEB_DISCOVERY_HOSTNAME: ${HVV_WEB_DISCOVERY_HOSTNAME:-}
+      # The service answers plain HTTP. That is acceptable only because the
+      # port below is bound to this machine, or because a reverse proxy in
+      # front of the service terminates TLS.
+      HVV_WEB_PLAIN_HTTP: "1"
+    ports:
+      - "127.0.0.1:${HVV_PORT:-8080}:8080"
     volumes:
-      - ./data:/data
+      # "z" lets the container use the directory on hosts with SELinux.
+      - ./data:/data:z
     read_only: true
-    tmpfs:
-      - /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test:
-        - CMD
-        - python
-        - -c
-        - "import ssl, urllib.request; urllib.request.urlopen('https://127.0.0.1:8080/_healthz', context=ssl._create_unverified_context(), timeout=2).read()"
+      # Asks /_healthz on 127.0.0.1 inside the container.
+      test: ["CMD", "/hvv-anzeiger", "healthcheck"]
       interval: 30s
       timeout: 3s
       retries: 3

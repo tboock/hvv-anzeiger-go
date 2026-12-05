@@ -1,0 +1,101 @@
+# auth.get.bearer_wrong_token
+# Every GET route with credentials: bearer_wrong_token.
+
+== 1. GET /
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 2. GET /display
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 3. GET /settings
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 4. GET /config-backup
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 5. GET /config/export
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 6. GET /change-password
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 7. GET /diagnostics
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 8. GET /api/health
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 9. GET /api/diagnostics
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 10. GET /api/smart-home
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 11. GET /api/esphome
+status: 401
+WWW-Authenticate: Bearer realm="hvv-anzeiger-cyd"
+body: none
+
+== 12. GET /api/departures
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 13. GET /api/display
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 14. GET /api/stations?q=Weis&city=Hamburg
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 15. GET /api/lines?station_id=Master%3A82039
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 16. GET /api/line-routes?station_id=Master%3A82039&line_id=line%3A186
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 17. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=oth
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 18. GET /_healthz
+status: 204
+body: none
+
+== 19. GET /unknown
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 20. GET /settings/
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none

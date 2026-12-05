@@ -1,0 +1,588 @@
+# auth.open_loopback
+# No password hash configured (loopback only): web routes need no credentials, the device feed still does.
+
+== 1. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+page: pages/abfahrten-c9d8268553ca.txt
+  title: "Abfahrten · HVV-Anzeiger"
+
+== 2. GET /display
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/displaymodus-cd1c11ee047e.txt
+  title: "Displaymodus · HVV-Anzeiger"
+  body class: "display-page"
+
+== 3. GET /settings
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-0b32b8154f01.txt
+  title: "Einstellungen · HVV-Anzeiger"
+
+== 4. GET /config-backup
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+
+== 5. GET /config/export
+status: 200
+Content-Type: application/json; charset=utf-8
+Content-Disposition: attachment; filename="hvv-konfiguration.json"
+json:
+  {
+    "format": "hvv-anzeiger-config",
+    "schema_version": 2,
+    "config": {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 15,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "countdown",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": false,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "WEI",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "U2",
+              "destination": "Niendorf Nord",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "REC",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "S1",
+              "destination": "Hamburg Airport",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "BuslinieMitSehrLangemNamen12345",
+              "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+
+== 6. GET /change-password
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/erstpasswort-aendern-c5eb074cef00.txt
+  title: "Erstpasswort ändern · HVV-Anzeiger"
+
+== 7. GET /diagnostics
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/gesundheit-diagnose-daf55ebee833.txt
+  title: "Gesundheit & Diagnose · HVV-Anzeiger"
+
+== 8. GET /api/health
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 0,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 0,
+    "last_successful_fetch": "2026-07-27T10:00:00Z",
+    "data_age_seconds": 0,
+    "stale": false,
+    "consecutive_failures": 0,
+    "error_kind": "none",
+    "retry_in_seconds": 15,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 9. GET /api/diagnostics
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 0,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": 0,
+    "last_successful_fetch": "2026-07-27T10:00:00Z",
+    "data_age_seconds": 0,
+    "stale": false,
+    "consecutive_failures": 0,
+    "error_kind": "none",
+    "retry_in_seconds": 15,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 10. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "ok",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "data_age_seconds": 0,
+    "stale": false,
+    "night_shutdown": false,
+    "departures": [
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_time": "2026-07-27T12:04:00+02:00",
+        "display_time": "4 min",
+        "minutes": 4,
+        "time_mode": "countdown",
+        "delay_seconds": 180,
+        "cancelled": false
+      },
+      {
+        "line": "S1",
+        "product": "SBAHN",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_time": "2026-07-27T12:07:00+02:00",
+        "display_time": "AUS",
+        "minutes": 7,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      },
+      {
+        "line": "BuslinieMitSehrLangemNamen12345",
+        "product": "BUS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12 min",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"ok\",\"valid_for_seconds\":300,\"time_mode\":\"countdown\",\"minute_unit\":\"min\",\"departures\":[{\"line\":\"U2\",\"destination\":\"Niendorf Nord über eine sehr lange Umsteigehaltestelle\",\"station\":\"WEI\",\"time\":\"12:04\",\"departure_epoch\":1785146640,\"cancelled\":false,\"delay_seconds\":180,\"background\":13970223,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"S1\",\"destination\":\"Hamburg Airport\",\"station\":\"REC\",\"time\":\"12:07\",\"departure_epoch\":1785146820,\"cancelled\":true,\"delay_seconds\":0,\"background\":1475655,\"foreground\":16777215,\"shape\":\"circle\"},{\"line\":\"BuslinieMitS\",\"destination\":\"ZielMitSehrLangemUnunterbrochenemText123456789\",\"station\":\"REC\",\"time\":\"12:12\",\"departure_epoch\":1785147120,\"cancelled\":false,\"delay_seconds\":0,\"background\":13970223,\"foreground\":16777215,\"shape\":\"pointed\"}]}"
+  }
+
+== 11. GET /api/esphome
+status: 401
+WWW-Authenticate: Bearer realm="hvv-anzeiger-cyd"
+body: none
+
+== 12. GET /api/departures
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_time": "2026-07-27T12:04:00+02:00",
+        "display_time": "4 min",
+        "minutes": 4,
+        "time_mode": "countdown",
+        "delay_seconds": 180,
+        "cancelled": false
+      },
+      {
+        "line": "S1",
+        "product": "SBAHN",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_time": "2026-07-27T12:07:00+02:00",
+        "display_time": "AUS",
+        "minutes": 7,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      },
+      {
+        "line": "BuslinieMitSehrLangemNamen12345",
+        "product": "BUS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12 min",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "signal": "[[\"U2\", \"Niendorf Nord \\u00fcber eine sehr lange Umsteigehaltestelle\", \"12:04\", 180, false], [\"S1\", \"Hamburg Airport\", \"12:07\", 0, true]]",
+    "change_summary": "Abfahrtsstatus geändert: 1 Ausfälle, 1 Verspätungen."
+  }
+
+== 13. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_time": "2026-07-27T12:04:00+02:00",
+        "display_time": "4 min",
+        "minutes": 4,
+        "time_mode": "countdown",
+        "delay_seconds": 180,
+        "cancelled": false
+      },
+      {
+        "line": "S1",
+        "product": "SBAHN",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_time": "2026-07-27T12:07:00+02:00",
+        "display_time": "AUS",
+        "minutes": 7,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      },
+      {
+        "line": "BuslinieMitSehrLangemNamen12345",
+        "product": "BUS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "12 min",
+        "minutes": 12,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "board_html": "see below",
+    "signal": "[[\"U2\", \"Niendorf Nord \\u00fcber eine sehr lange Umsteigehaltestelle\", \"12:04\", 180, false], [\"S1\", \"Hamburg Airport\", \"12:07\", 0, true]]",
+    "change_summary": "Abfahrtsstatus geändert: 1 Ausfälle, 1 Verspätungen."
+  }
+board_html:
+  <ul class="departure-list">
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u2">
+          <span class="sr-only">
+            "Linie"
+          "U2"
+        <div class="station">
+          "WEI"
+      <div class="destination">
+        "Niendorf Nord über eine sehr lange Umsteigehaltestelle"
+        <span class="delay">
+          "Verspätung: +3 min"
+      <div class="time ">
+        <time datetime="2026-07-27T12:04:00+02:00">
+          "12:04"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-sbahn">
+          <span class="sr-only">
+            "Linie"
+          "S1"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "Hamburg Airport"
+      <div class="time cancelled">
+        <span class="cancelled">
+          "Ausfall"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-bus">
+          <span class="sr-only">
+            "Linie"
+          "BuslinieMitSehrLangemNamen12345"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "ZielMitSehrLangemUnunterbrochenemText123456789"
+      <div class="time ">
+        <time datetime="2026-07-27T12:12:00+02:00">
+          "12:12"
+
+== 14. GET /api/stations?q=Weis&city=Hamburg
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weis","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": [
+      {
+        "name": "Weistritzstraße",
+        "city": "Hamburg",
+        "id": "Master:82039",
+        "combinedName": "Hamburg, Weistritzstraße",
+        "serviceTypes": [
+          "bus"
+        ]
+      }
+    ]
+  }
+
+== 15. GET /api/lines?station_id=Master%3A82039
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "lines": [
+      {
+        "id": "line:186",
+        "name": "186",
+        "product": "BUS",
+        "productLabel": "Bus",
+        "carrier": "VHH"
+      },
+      {
+        "id": "line:184",
+        "name": "184",
+        "product": "BUS",
+        "productLabel": "Bus",
+        "carrier": "VHH"
+      },
+      {
+        "id": "line:384",
+        "name": "384",
+        "product": "STADTBUS",
+        "productLabel": "Stadtbus",
+        "carrier": "Verkehrsbetriebe Hamburg-Holstein GmbH"
+      },
+      {
+        "id": "line:odd",
+        "name": "Sonderfahrt <Test> & Co",
+        "product": "UNKNOWN",
+        "productLabel": "Unbekanntes Verkehrsmittel",
+        "carrier": ""
+      }
+    ]
+  }
+
+== 16. GET /api/line-routes?station_id=Master%3A82039&line_id=line%3A186
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "routes": [
+      {
+        "label": "Richtung S Othmarschen",
+        "stationIds": [
+          "Master:1",
+          "Master:2"
+        ],
+        "stations": [
+          {
+            "id": "Master:1",
+            "name": "Rugenbarg (Nord)"
+          },
+          {
+            "id": "Master:2",
+            "name": "S Othmarschen"
+          }
+        ]
+      },
+      {
+        "label": "Richtung Schenefelder Platz",
+        "stationIds": [
+          "Master:90001"
+        ],
+        "stations": [
+          {
+            "id": "Master:90001",
+            "name": "Schenefelder Platz"
+          }
+        ]
+      },
+      {
+        "label": "Richtung Rugenbarg (Nord)",
+        "stationIds": [
+          "Master:1"
+        ],
+        "stations": [
+          {
+            "id": "Master:1",
+            "name": "Rugenbarg (Nord)"
+          }
+        ]
+      }
+    ]
+  }
+
+== 17. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=oth
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [
+      {
+        "id": "Master:2",
+        "name": "S Othmarschen"
+      }
+    ]
+  }
+
+== 18. GET /_healthz
+status: 204
+body: none
+
+== 19. GET /unknown
+status: 404
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-e37129efb723.txt
+  title: "Fehler · HVV-Anzeiger"
+
+== 20. GET /settings/
+status: 404
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-e37129efb723.txt
+  title: "Fehler · HVV-Anzeiger"
+
+== 21. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "U2",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_epoch": 1785146640,
+        "cancelled": false,
+        "delay_seconds": 180,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "S1",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_epoch": 1785146820,
+        "cancelled": true,
+        "delay_seconds": 0,
+        "background": 1475655,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "BuslinieMitS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_epoch": 1785147120,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      }
+    ]
+  }
+
+== 22. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/abfahrten-c9d8268553ca.txt
+  title: "Abfahrten · HVV-Anzeiger"
+
+== 23. POST /config/backup
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1555 bytes, revision befef74ba12a53de

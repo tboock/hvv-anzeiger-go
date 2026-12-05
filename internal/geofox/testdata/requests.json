@@ -1,0 +1,566 @@
+[
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"theName\":{\"name\":\"Jungfernstieg\",\"city\":\"Hamburg\",\"type\":\"STATION\"},\"maxList\":10,\"coordinateType\":\"EPSG_4326\"}",
+  "city": "Hamburg",
+  "endpoint": "checkName",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "Qe5a01XxdxoAwYCfAc7ninJb8UE=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "method": "POST",
+  "name": "checkName 'Jungfernstieg'",
+  "password": "tëst-secret/+=",
+  "station_name": "Jungfernstieg",
+  "url": "https://gti.geofox.de/gti/public/checkName",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"theName\":{\"name\":\"Weistritzstraße\",\"city\":\"Hamburg\",\"type\":\"STATION\"},\"maxList\":10,\"coordinateType\":\"EPSG_4326\"}",
+  "city": "Hamburg",
+  "endpoint": "checkName",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "alqFJ24mHfpi6cxLs4YZFXt//2Y=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "method": "POST",
+  "name": "checkName 'Weistritzstraße'",
+  "password": "tëst-secret/+=",
+  "station_name": "Weistritzstraße",
+  "url": "https://gti.geofox.de/gti/public/checkName",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"theName\":{\"name\":\"Straße \\\"A\\\" <b>&\\\\ \\t Ünïcödé 🚍 日本\",\"city\":\"Köln\",\"type\":\"STATION\"},\"maxList\":10,\"coordinateType\":\"EPSG_4326\"}",
+  "city": "Köln",
+  "endpoint": "checkName",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "bs1r4bg8VAgxoMEE/oB5opWSuqk=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "method": "POST",
+  "name": "checkName 'Straße \"A\" <b>&\\\\ \\t Ünïcödé 🚍 日本'",
+  "password": "tëst-secret/+=",
+  "station_name": "Straße \"A\" <b>&\\ \t Ünïcödé 🚍 日本",
+  "url": "https://gti.geofox.de/gti/public/checkName",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"theName\":{\"name\":\"\",\"city\":\"\",\"type\":\"STATION\"},\"maxList\":10,\"coordinateType\":\"EPSG_4326\"}",
+  "city": "",
+  "endpoint": "checkName",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "wSk9rx6cUf3NVylLK4FHTSFeJ18=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "method": "POST",
+  "name": "checkName ''",
+  "password": "tëst-secret/+=",
+  "station_name": "",
+  "url": "https://gti.geofox.de/gti/public/checkName",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":99,\"language\":\"de\",\"theName\":{\"name\":\"Markt\",\"city\":\"Hamburg\",\"type\":\"STATION\"},\"maxList\":10,\"coordinateType\":\"EPSG_4326\"}",
+  "city": "Hamburg",
+  "endpoint": "checkName",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "AhmfVob5qVItPLzcsklXKqbJqT8=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "üser",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "method": "POST",
+  "name": "checkName version 99 other credentials",
+  "password": "p",
+  "station_name": "Markt",
+  "url": "https://gti.geofox.de/gti/public/checkName",
+  "user": "üser",
+  "version": 99
+ },
+ {
+  "body": "{\"language\":\"de\",\"version\":63,\"dataReleaseID\":\"\",\"modificationTypes\":[\"MAIN\",\"SEQUENCE\"],\"withSublines\":true}",
+  "endpoint": "listLines",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "L7USBsmyBMofcrIJXsiX2MMQcec=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "method": "POST",
+  "name": "listLines",
+  "password": "tëst-secret/+=",
+  "url": "https://gti.geofox.de/gti/public/listLines",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"27.07.2026\",\"time\":\"12:00\"},\"maxList\":30,\"maxTimeOffset\":90,\"useRealtime\":true,\"station\":{\"name\":\"Recknitzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82015\",\"type\":\"STATION\"}}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "LduCgdCX3Vf13ohUmL/rC0FDdJI=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 90,
+  "method": "POST",
+  "name": "departureList single station",
+  "now": "2026-07-27T12:00:00+02:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"27.07.2026\",\"time\":\"12:34\"},\"maxList\":30,\"maxTimeOffset\":90,\"useRealtime\":true,\"station\":{\"name\":\"Recknitzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82015\",\"type\":\"STATION\"}}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "IBoCXTB7Drbepyb+ivV/hoPBOq8=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 90,
+  "method": "POST",
+  "name": "departureList seconds are zeroed",
+  "now": "2026-07-27T12:34:56.789012+02:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"01.01.2027\",\"time\":\"00:30\"},\"maxList\":5,\"maxTimeOffset\":15,\"useRealtime\":true,\"station\":{\"name\":\"Recknitzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82015\",\"type\":\"STATION\"}}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "OkJM/huk3E696S6+yHvsptk+EM0=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 5,
+  "max_time_offset": 15,
+  "method": "POST",
+  "name": "departureList utc input is converted",
+  "now": "2026-12-31T23:30:00+00:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"05.01.2026\",\"time\":\"06:07\"},\"maxList\":30,\"maxTimeOffset\":90,\"useRealtime\":true,\"stations\":[{\"name\":\"Weistritzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82039\",\"type\":\"STATION\"},{\"name\":\"Recknitzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82015\",\"type\":\"STATION\"}]}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "nMUgJJ3AhqpPclEcN0aQ1xZ70rI=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 90,
+  "method": "POST",
+  "name": "departureList multiple stations",
+  "now": "2026-01-05T06:07:00+01:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82039",
+    "label": "W",
+    "name": "Weistritzstraße",
+    "routes": [
+     {
+      "destination": "S Othmarschen",
+      "filter_station_ids": [],
+      "line": "186",
+      "line_id": ""
+     },
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "184",
+      "line_id": ""
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":64,\"language\":\"de\",\"time\":{\"date\":\"27.07.2026\",\"time\":\"12:00\"},\"maxList\":30,\"maxTimeOffset\":120,\"useRealtime\":true,\"filter\":[{\"serviceID\":\"line:U2\",\"serviceName\":\"U2\"},{\"serviceID\":\"line:5\",\"serviceName\":\"5\"}],\"station\":{\"name\":\"Jungfernstieg\",\"city\":\"Hamburg\",\"id\":\"Master:1\",\"type\":\"STATION\"}}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "IFtaLTmQN8Nv+fdj5vXE0PLbUck=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 120,
+  "method": "POST",
+  "name": "departureList line ids without filters",
+  "now": "2026-07-27T12:00:00+02:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "J",
+    "name": "Jungfernstieg",
+    "routes": [
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "U2",
+      "line_id": "line:U2"
+     },
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "5",
+      "line_id": "line:5"
+     },
+     {
+      "destination": "Ohne ID",
+      "filter_station_ids": [],
+      "line": "6",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 64
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"27.07.2026\",\"time\":\"12:00\"},\"maxList\":30,\"maxTimeOffset\":90,\"useRealtime\":true,\"filter\":[{\"serviceID\":\"line:U2\",\"serviceName\":\"U2\",\"stationIDs\":[\"Master:2\",\"Master:3\"]},{\"serviceID\":\"line:U2\",\"serviceName\":\"U2\",\"stationIDs\":[\"Master:2\"]},{\"serviceID\":\"line:U1\",\"serviceName\":\"U1\"}],\"stations\":[{\"name\":\"Jungfernstieg\",\"city\":\"Hamburg\",\"id\":\"Master:1\",\"type\":\"STATION\"},{\"name\":\"Hauptbahnhof Süd\",\"city\":\"Hamburg\",\"id\":\"Master:9\",\"type\":\"STATION\"}]}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "DERSkRjMjzsokWliMwC8ErX6kyE=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 90,
+  "method": "POST",
+  "name": "departureList filters deduplicated across stations",
+  "now": "2026-07-27T12:00:00+02:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "J",
+    "name": "Jungfernstieg",
+    "routes": [
+     {
+      "destination": "Richtung Niendorf Nord",
+      "filter_station_ids": [
+       "Master:2",
+       "Master:3"
+      ],
+      "line": "U2",
+      "line_id": "line:U2"
+     },
+     {
+      "destination": "Niendorf Markt",
+      "filter_station_ids": [
+       "Master:2"
+      ],
+      "line": "U2",
+      "line_id": "line:U2"
+     },
+     {
+      "destination": "Richtung Niendorf Nord",
+      "filter_station_ids": [
+       "Master:2",
+       "Master:3"
+      ],
+      "line": "U2",
+      "line_id": "line:U2"
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:9",
+    "label": "H",
+    "name": "Hauptbahnhof Süd",
+    "routes": [
+     {
+      "destination": "Richtung Niendorf Nord",
+      "filter_station_ids": [
+       "Master:2",
+       "Master:3"
+      ],
+      "line": "U2",
+      "line_id": "line:U2"
+     },
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "U1",
+      "line_id": "line:U1"
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"27.07.2026\",\"time\":\"12:00\"},\"maxList\":30,\"maxTimeOffset\":90,\"useRealtime\":true,\"stations\":[]}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "KYOkn0tN6s7tyxzLiICR21gX6W4=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 90,
+  "method": "POST",
+  "name": "departureList no stations",
+  "now": "2026-07-27T12:00:00+02:00",
+  "password": "tëst-secret/+=",
+  "stations": [],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"29.03.2026\",\"time\":\"01:59\"},\"maxList\":1,\"maxTimeOffset\":1,\"useRealtime\":true,\"filter\":[{\"serviceID\":\"line:<x>\",\"serviceName\":\"X<1>\"}],\"station\":{\"name\":\"Straße \\\"A\\\" <b>&\\\\ \\t Ünïcödé 🚍 日本\",\"city\":\"Ham\\\"burg\",\"id\":\"Master:\\\\1\",\"type\":\"STATION\"}}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "Wx+KMAqUBQO3Y5f7oIx+XBqUeUI=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 1,
+  "max_time_offset": 1,
+  "method": "POST",
+  "name": "departureList escaping",
+  "now": "2026-03-29T01:59:59+01:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Ham\"burg",
+    "id": "Master:\\1",
+    "label": "Ö",
+    "name": "Straße \"A\" <b>&\\ \t Ünïcödé 🚍 日本",
+    "routes": [
+     {
+      "destination": "Zi&el",
+      "filter_station_ids": [],
+      "line": "X<1>",
+      "line_id": "line:<x>"
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"29.03.2026\",\"time\":\"03:00\"},\"maxList\":30,\"maxTimeOffset\":90,\"useRealtime\":true,\"station\":{\"name\":\"Recknitzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82015\",\"type\":\"STATION\"}}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "M4fz7+mz5rVOAJoV3O/GfQ6JjVE=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 90,
+  "method": "POST",
+  "name": "departureList spring forward",
+  "now": "2026-03-29T03:00:00+02:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ },
+ {
+  "body": "{\"version\":63,\"language\":\"de\",\"time\":{\"date\":\"25.10.2026\",\"time\":\"02:30\"},\"maxList\":30,\"maxTimeOffset\":90,\"useRealtime\":true,\"station\":{\"name\":\"Recknitzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82015\",\"type\":\"STATION\"}}",
+  "endpoint": "departureList",
+  "headers": {
+   "accept": "application/json",
+   "content-type": "application/json;charset=UTF-8",
+   "geofox-auth-signature": "Qm5eFKkq8oz0SiorYpxzuAmdR0E=",
+   "geofox-auth-type": "HmacSHA1",
+   "geofox-auth-user": "test-user",
+   "user-agent": "hvv-anzeiger/0.1",
+   "x-platform": "mobile"
+  },
+  "max_list": 30,
+  "max_time_offset": 90,
+  "method": "POST",
+  "name": "departureList fall back second pass",
+  "now": "2026-10-25T02:30:00+01:00",
+  "password": "tëst-secret/+=",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "url": "https://gti.geofox.de/gti/public/departureList",
+  "user": "test-user",
+  "version": 63
+ }
+]

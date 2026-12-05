@@ -1,0 +1,297 @@
+[
+ {
+  "direction": "S Elbgaustraße",
+  "line_id": "",
+  "line_name": "384",
+  "routes": [
+   {
+    "destination": "Elbgaustrasse",
+    "filter_station_ids": [],
+    "line": "384",
+    "line_id": ""
+   },
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "S Elbgaustraße",
+  "line_id": "",
+  "line_name": "184",
+  "routes": [
+   {
+    "destination": "Elbgaustrasse",
+    "filter_station_ids": [],
+    "line": "384",
+    "line_id": ""
+   },
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": false
+ },
+ {
+  "direction": "Niendorf Nord",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Elbgaustrasse",
+    "filter_station_ids": [],
+    "line": "384",
+    "line_id": ""
+   },
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Niendorf Nord",
+  "line_id": "line:5",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": "line:U2"
+   }
+  ],
+  "want": false
+ },
+ {
+  "direction": "Niendorf Nord",
+  "line_id": "line:U2",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": "line:U2"
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Niendorf Nord",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": "line:U2"
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Niendorf Nord",
+  "line_id": "line:U2",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Niendorf Nord",
+  "line_id": "line:U2",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Niendorf Nord",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": "line:U2"
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Niendorf",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Nord",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Niendorf Nord",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Süd",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Niendorf Nord",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": false
+ },
+ {
+  "direction": "Süd",
+  "line_id": "line:U2",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Niendorf Nord",
+    "filter_station_ids": [
+     "Master:2"
+    ],
+    "line": "U2",
+    "line_id": "line:U2"
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "Süd",
+  "line_id": "line:U9",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Niendorf Nord",
+    "filter_station_ids": [
+     "Master:2"
+    ],
+    "line": "U2",
+    "line_id": "line:U2"
+   }
+  ],
+  "want": false
+ },
+ {
+  "direction": "Süd",
+  "line_id": "line:U2",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Niendorf Nord",
+    "filter_station_ids": [
+     "Master:2"
+    ],
+    "line": "U3",
+    "line_id": "line:U2"
+   }
+  ],
+  "want": false
+ },
+ {
+  "direction": "x",
+  "line_id": "",
+  "line_name": "u 2",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "U  2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "x",
+  "line_id": "",
+  "line_name": "",
+  "routes": [
+   {
+    "destination": "",
+    "filter_station_ids": [],
+    "line": "",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ },
+ {
+  "direction": "x",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [],
+  "want": false
+ },
+ {
+  "direction": "Süd",
+  "line_id": "",
+  "line_name": "U2",
+  "routes": [
+   {
+    "destination": "Nord",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   },
+   {
+    "destination": "sued",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   },
+   {
+    "destination": "Süd",
+    "filter_station_ids": [],
+    "line": "U2",
+    "line_id": ""
+   }
+  ],
+  "want": true
+ }
+]

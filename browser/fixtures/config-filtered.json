@@ -9,13 +9,6 @@
     "max_stale_age_minutes": 5
   },
   "display": {
-    "spi_port": 0,
-    "spi_device": 0,
-    "gpio_dc": 24,
-    "gpio_reset": 25,
-    "rotate": 0,
-    "bus_speed_hz": 16000000,
-    "bgr": false,
     "show_station_label": true,
     "time_mode": "countdown",
     "minute_unit": "min"

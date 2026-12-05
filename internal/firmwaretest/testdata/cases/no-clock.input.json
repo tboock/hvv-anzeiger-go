@@ -1,0 +1,76 @@
+{
+  "payload": {
+    "schema_version": 1,
+    "generated_at": 1792058880,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "U1",
+        "destination": "Hauptbahnhof",
+        "station": "J",
+        "time": "12:10",
+        "departure_epoch": 1792059000,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 1930680,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "S1",
+        "destination": "Hauptbahnhof",
+        "station": "J",
+        "time": "12:13",
+        "departure_epoch": 1792059180,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 1475655,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "4",
+        "destination": "Hauptbahnhof",
+        "station": "J",
+        "time": "12:16",
+        "departure_epoch": 1792059360,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "U4",
+        "destination": "Hauptbahnhof",
+        "station": "J",
+        "time": "12:20",
+        "departure_epoch": 1792059600,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 42710,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "5",
+        "destination": "Hauptbahnhof",
+        "station": "J",
+        "time": "12:25",
+        "departure_epoch": 1792059900,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      }
+    ]
+  },
+  "clock": "12:08",
+  "no_clock": true,
+  "disabled": false,
+  "elapsed": 0
+}

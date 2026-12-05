@@ -2,9 +2,15 @@
 
 Das Profil `hvv-cyd` ist ein eigenständiges System: Das CYD fragt Geofox direkt
 ab, filtert die fest eingetragenen Haltestellen und zeigt die Abfahrten an.
-Es braucht dafür weder einen Raspberry Pi noch Python-Backend, Weboberfläche
+Es braucht dafür weder das Backend im Container noch dessen Weboberfläche
 oder Home Assistant. Änderungen an den Haltestellen werden in der lokalen
 ESPHome-Profilkopie gespeichert und mit einer neuen Firmware übernommen.
+
+Für das [Guition JC3248W535](esp32-setup.md#guition-jc3248w535) mit dem Profil
+`hvv-jc3248w535` gilt dasselbe. Ersetze in den folgenden Schritten `hvv-cyd`
+durch `hvv-jc3248w535`, also etwa
+`--profile .\esphome\hvv-jc3248w535.local.yaml` und
+`-Profile hvv-jc3248w535`.
 
 ## Eine Haltestelle eintragen
 
@@ -127,8 +133,8 @@ ob die eigenen Haltestellen, Linien, Ziele und Abfahrtszeiten sichtbar sind.
 ## Home Assistant
 
 Das CYD meldet sich mit ESPHome-API-Verschlüsselung selbst im LAN. Home
-Assistant erkennt es über seine integrierte ESPHome-Integration; ein Pi und die
-benutzerdefinierte Pi-Backend-Integration sind dafür nicht erforderlich. Beim
+Assistant erkennt es über seine integrierte ESPHome-Integration; das Backend und
+die benutzerdefinierte HVV-Integration sind dafür nicht erforderlich. Beim
 Hinzufügen von **HVV-Anzeiger** wird der Wert `api_encryption_key` aus der
 beim Flashen verwendeten `esphome/secrets.yaml` benötigt. ESPHome stellt Status
 und Abfahrten als Entitäten bereit. Die Einrichtung ist in der

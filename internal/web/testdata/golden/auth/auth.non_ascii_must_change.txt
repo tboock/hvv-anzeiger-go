@@ -1,0 +1,14 @@
+# auth.non_ascii_must_change
+# Non-ASCII CSRF token on the password change form.
+
+== 1. POST /change-password
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/erstpasswort-aendern-c5eb074cef00.txt
+  title: "Erstpasswort ändern · HVV-Anzeiger"
+  notice: "Ungültige Sitzungsbestätigung"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

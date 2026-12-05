@@ -1,0 +1,637 @@
+{
+  "group": "station_api",
+  "scenarios": [
+    {
+      "id": "station_api.success",
+      "description": "Station search, lines, route options and target stations.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {"method": "GET", "path": "/api/stations?q=Weis&city=Hamburg", "password": "korrektes-testpasswort"},
+          "geofox": [{"endpoint": "checkName", "file": "geofox/check-name-weistritzstrasse.json"}]
+        },
+        {
+          "request": {"method": "GET", "path": "/api/stations?q=Weistritzstra%C3%9Fe", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {"method": "GET", "path": "/api/stations?q=hauptbahnhof&city=Hamburg", "password": "korrektes-testpasswort"},
+          "geofox": [
+            {
+              "endpoint": "checkName",
+              "json": {
+                "returnCode": "OK",
+                "results": [
+                  {
+                    "id": "Master:9910910",
+                    "name": "Hauptbahnhof Süd",
+                    "city": "Hamburg",
+                    "combinedName": "Hamburg, Hauptbahnhof Süd",
+                    "type": "STATION",
+                    "coordinate": {"x": 9.9, "y": 53.6},
+                    "serviceTypes": ["u", "bus"]
+                  },
+                  {
+                    "id": "Master:9910950",
+                    "name": "Hauptbahnhof Nord",
+                    "city": "Hamburg",
+                    "combinedName": "Hamburg, Hauptbahnhof Nord",
+                    "type": "STATION",
+                    "coordinate": {"x": 9.9, "y": 53.6},
+                    "serviceTypes": ["u"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "request": {"method": "GET", "path": "/api/stations?q=zz", "password": "korrektes-testpasswort"},
+          "geofox": [{"endpoint": "checkName", "json": {"returnCode": "OK", "results": []}}]
+        },
+        {
+          "request": {"method": "GET", "path": "/api/stations?q=%20Weis%20&city=", "password": "korrektes-testpasswort"},
+          "geofox": [{"endpoint": "checkName", "file": "geofox/check-name-weistritzstrasse.json"}]
+        },
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"},
+          "geofox": [{"endpoint": "listLines", "file": "geofox/list-lines.json"}]
+        },
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82015", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A404", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82015&line_id=line%3A21",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=OTHMAR",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=zzz",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3Aodd",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.validation",
+      "description": "Query validation errors (HTTP 400).",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"request": {"method": "GET", "path": "/api/stations", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/stations?q=a", "password": "korrektes-testpasswort"}},
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/stations?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/stations?q=ab&city=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {"request": {"method": "GET", "path": "/api/lines", "password": "korrektes-testpasswort"}},
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/lines?station_id=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%0A1", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {"method": "GET", "path": "/api/line-routes?line_id=line%3A186", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3AU2",
+            "password": "korrektes-testpasswort"
+          },
+          "geofox": [{"endpoint": "listLines", "file": "geofox/list-lines.json"}]
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3AU2",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_401",
+      "description": "Geofox error mapping: HTTP 401.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 401}]},
+        {"geofox": [{"endpoint": "listLines", "status": 401}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_403",
+      "description": "Geofox error mapping: HTTP 403.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 403}]},
+        {"geofox": [{"endpoint": "listLines", "status": 403}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_429",
+      "description": "Geofox error mapping: HTTP 429 with Retry-After: 45.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 429, "headers": {"Retry-After": "45"}}]},
+        {"geofox": [{"endpoint": "listLines", "status": 429, "headers": {"Retry-After": "45"}}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_429_no_retry_after",
+      "description": "Geofox error mapping: HTTP 429 without Retry-After.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 429}]},
+        {"geofox": [{"endpoint": "listLines", "status": 429}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_500",
+      "description": "Geofox error mapping: HTTP 500.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 500}]},
+        {"geofox": [{"endpoint": "listLines", "status": 500}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_503",
+      "description": "Geofox error mapping: HTTP 503.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 503}]},
+        {"geofox": [{"endpoint": "listLines", "status": 503}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_404",
+      "description": "Geofox error mapping: HTTP 404.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 404}]},
+        {"geofox": [{"endpoint": "listLines", "status": 404}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_400_return_code",
+      "description": "Geofox error mapping: HTTP 400 with returnCode body.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "status": 400, "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\"}"}]},
+        {"geofox": [{"endpoint": "listLines", "status": 400, "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\"}"}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_unreachable",
+      "description": "Geofox error mapping: transport error.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"unreachable": true}]},
+        {"geofox": [{"unreachable": true}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_error_text",
+      "description": "Geofox error mapping: returnCode ERROR_TEXT.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "geofox": [{"endpoint": "checkName", "json": {"returnCode": "ERROR_TEXT", "errorText": "Fixture: Name zu kurz"}}]
+        },
+        {
+          "geofox": [{"endpoint": "listLines", "json": {"returnCode": "ERROR_TEXT", "errorText": "Fixture: Name zu kurz"}}]
+        },
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_error_comm",
+      "description": "Geofox error mapping: returnCode ERROR_COMM.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "json": {"returnCode": "ERROR_COMM"}}]},
+        {"geofox": [{"endpoint": "listLines", "json": {"returnCode": "ERROR_COMM"}}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.geofox_unknown_code",
+      "description": "Geofox error mapping: unknown returnCode.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "checkName", "json": {"returnCode": "SOMETHING_NEW"}}]},
+        {"geofox": [{"endpoint": "listLines", "json": {"returnCode": "SOMETHING_NEW"}}]},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-routes?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/line-stations?station_id=Master%3A82039&line_id=line%3A186",
+            "password": "korrektes-testpasswort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station_api.missing_credentials",
+      "description": "No credentials.env.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn"
+      },
+      "steps": [
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        }
+      ]
+    },
+    {
+      "id": "station_api.invalid_config",
+      "description": "config.json is not valid JSON.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/not-json.txt",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/lines?station_id=Master%3A82039", "password": "korrektes-testpasswort"}
+        }
+      ]
+    }
+  ]
+}

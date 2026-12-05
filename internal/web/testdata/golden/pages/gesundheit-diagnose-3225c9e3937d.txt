@@ -1,0 +1,84 @@
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>
+        "Gesundheit & Diagnose"
+      <p class="subtle">
+        "Status des Backends · ohne neuen Geofox-Abruf"
+    <div>
+      <a href="/">
+        "← Abfahrten"
+      "·"
+      <a href="/diagnostics">
+        "Aktualisieren"
+  <section aria-label="Gesundheitsstatus" class="card">
+    <h2>
+      "Veraltet / eingeschränkt"
+    <p>
+      "Unbekannt bedeutet: Dazu liegt noch kein Wert vor. Abfahrten werden nur abgerufen, wenn jemand sie anzeigt; ohne Abnehmer sind alte Daten kein Ausfall. Nachtruhe pausiert Abrufe für angeschlossene Anzeigen planmäßig."
+  <section aria-label="Diagnosedaten" class="status">
+    <div>
+      "Version"
+      <strong style="overflow-wrap:anywhere">
+        "test"
+    <div>
+      "Laufzeit des Dienstes"
+      <strong style="overflow-wrap:anywhere">
+        "20 Sekunden"
+    <div>
+      "Konfiguration gültig"
+      <strong style="overflow-wrap:anywhere">
+        "Ja"
+    <div>
+      "Geofox-Zugangsdaten hinterlegt"
+      <strong style="overflow-wrap:anywhere">
+        "Ja"
+    <div>
+      "Nachtruhe aktiv"
+      <strong style="overflow-wrap:anywhere">
+        "Nein"
+    <div>
+      "Zeit seit der letzten Abfrage der Abfahrten"
+      <strong style="overflow-wrap:anywhere">
+        "0 Sekunden"
+    <div>
+      "Letzter erfolgreicher Geofox-Abruf (UTC)"
+      <strong style="overflow-wrap:anywhere">
+        "27.07.2026, 10:00:00"
+    <div>
+      "Datenalter"
+      <strong style="overflow-wrap:anywhere">
+        "20 Sekunden"
+    <div>
+      "Daten veraltet"
+      <strong style="overflow-wrap:anywhere">
+        "Ja"
+    <div>
+      "Fehlgeschlagene Abrufe in Folge"
+      <strong style="overflow-wrap:anywhere">
+        "1"
+    <div>
+      "Letzter Abruffehler"
+      <strong style="overflow-wrap:anywhere">
+        "Vorübergehend nicht erreichbar"
+    <div>
+      "Nächster Abruf / Wiederholungsversuch"
+      <strong style="overflow-wrap:anywhere">
+        "30 Sekunden"
+    <div>
+      "Rate-Limit aktiv"
+      <strong style="overflow-wrap:anywhere">
+        "Nein"
+    <div>
+      "Verbleibende Rate-Limit-Pause"
+      <strong style="overflow-wrap:anywhere">
+        "0 Sekunden"
+  <section class="card">
+    <h2>
+      "Support-Diagnose"
+    <p>
+      "Diese JSON-Ausgabe enthält nur Statuswerte, keine Zugangsdaten, API-Antworten oder internen Pfade."
+    <a href="/api/health">
+      "JSON öffnen"
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere">
+      "{ \"schema_version\": 2, \"version\": \"test\", \"status\": \"degraded\", \"uptime_seconds\": 20, \"configuration_valid\": true, \"credentials_configured\": true, \"night_shutdown\": false, \"consumer_idle_seconds\": 0, \"last_successful_fetch\": \"2026-07-27T10:00:00Z\", \"data_age_seconds\": 20, \"stale\": true, \"consecutive_failures\": 1, \"error_kind\": \"temporary\", \"retry_in_seconds\": 30, \"rate_limit_active\": false, \"rate_limit_remaining_seconds\": 0 }"

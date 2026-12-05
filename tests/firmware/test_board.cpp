@@ -29,6 +29,18 @@ int main(int argc, char **argv) {
   root["departures"][0]["shape"] = std::string(17, 'x');
   assert(!board.accept(root, 1));
   root["departures"][0]["shape"] = original_shape;
+  // The full station name is optional. A wrong type or an oversized name
+  // rejects the snapshot like the other fields do.
+  assert(board.departure(0)->station_name.empty());
+  hvv::Board wrong_type, oversized, named;
+  root["departures"][0]["station_name"] = 7;
+  assert(!wrong_type.accept(root, 0));
+  root["departures"][0]["station_name"] = std::string(257, 'x');
+  assert(!oversized.accept(root, 0));
+  root["departures"][0]["station_name"] = "Eidelstedter Brook";
+  assert(named.accept(root, 0));
+  assert(named.departure(0)->station_name == "Eidelstedter Brook");
+  root["departures"][0].remove("station_name");
   board.draw(display, &font, &font, 0, true);
   assert(contains(display, "Warte auf Systemzeit"));
   board.tick(0, epoch, "23:59");
@@ -49,7 +61,17 @@ int main(int argc, char **argv) {
     board.draw(display, &font, &font, 0, true);
     assert(contains(display, "sofort"));
     assert(contains(display, "AUS"));
+    // The scaled layout shows the same departures on every display size.
+    board.draw(display, &font, &font, 0, true, true);
+    assert(contains(display, "sofort"));
+    assert(contains(display, "AUS"));
   }
+  // Only the scaled layout writes the full station name.
+  named.tick(0, epoch, "12:00");
+  named.draw(display, &font, &font, 0, true);
+  assert(!contains(display, "Eidelstedter Brook"));
+  named.draw(display, &font, &font, 0, true, true);
+  assert(contains(display, "Eidelstedter Brook"));
   assert(!board.accept(root, 40000));  // Replayed snapshot cannot renew lease.
   assert(board.has_problem(46000));
   assert(!board.expired(299000));

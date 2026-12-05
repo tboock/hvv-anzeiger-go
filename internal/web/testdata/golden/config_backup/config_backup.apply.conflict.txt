@@ -1,0 +1,86 @@
+# config_backup.apply.conflict
+# Active config changes between preview and apply.
+
+== 1. POST /config/preview
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-5c03770af485.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 2. POST /config/apply
+status: 409
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Konfiguration wurde inzwischen geändert; Vorschau erneut öffnen"
+files:
+  config.json:
+    {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 20,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "countdown",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": false,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "W",
+          "routes": [
+            {
+              "line": "186",
+              "destination": "S Othmarschen",
+              "line_id": "line:186",
+              "product": "BUS",
+              "filter_mode": "destination",
+              "filter_station_ids": [
+                "Master:2"
+              ]
+            },
+            {
+              "line": "184",
+              "destination": "S Halstenbek"
+            },
+            {
+              "line": "384",
+              "destination": "Elbgaustraße"
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "R",
+          "routes": [
+            {
+              "line": "21",
+              "destination": "U Niendorf Nord"
+            }
+          ]
+        }
+      ]
+    }
+  credentials.env: as at the start
+  web.env: none
+  backups: none

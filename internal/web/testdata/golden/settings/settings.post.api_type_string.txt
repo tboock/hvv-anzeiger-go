@@ -1,0 +1,15 @@
+# settings.post.api_type_string
+# api.refresh_seconds sent as a string.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Ungültiger Datentyp für refresh_seconds"
+  marker api.refresh_seconds: "Ungültiger Datentyp für refresh_seconds"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

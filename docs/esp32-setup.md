@@ -1,11 +1,8 @@
 # ESP32 mit ESPHome einrichten und flashen
 
 Mit dieser Anleitung bringst du ein CYD mit eingebautem Bildschirm per USB
-zum Laufen. Es holt die Abfahrten direkt von Geofox. Ein Raspberry Pi ist
-dafür nicht erforderlich. Codex und Home Assistant sind optional.
-
-Wenn du stattdessen einen Raspberry Pi mit einem separaten ILI9341-Display
-hast, folge der [Pi-Anleitung](../README.md#hier-anfangen).
+zum Laufen. Es holt die Abfahrten direkt von Geofox. Das Backend im Container
+ist dafür nicht erforderlich. Home Assistant ist optional.
 
 ## Schnellstart für Windows: CYD einrichten und flashen
 
@@ -33,20 +30,19 @@ zuverlässig. Für andere Displayrevisionen siehe
 ```powershell
 py -3.12 --version
 git --version
-git clone https://github.com/Ben1991/hvv-anzeiger.git
-cd hvv-anzeiger
+git clone https://github.com/tboock/hvv-anzeiger-go.git
+cd hvv-anzeiger-go
 ```
 
 Die erste Zeile sollte eine Versionsnummer wie **Python 3.12.10** anzeigen.
 Wenn `py` oder `git` unbekannt ist, schließe PowerShell nach der Installation
 und öffne sie erneut. Fehlt Python 3.12 weiterhin, ergänze die Version samt
 Launcher. Schlägt das Klonen fehl, prüfe die Internetverbindung und warte
-mit `cd hvv-anzeiger`, bis der Download abgeschlossen ist.
-Nach der letzten Zeile endet die Eingabeaufforderung auf `hvv-anzeiger>`.
+mit `cd hvv-anzeiger-go`, bis der Download abgeschlossen ist.
+Nach der letzten Zeile endet die Eingabeaufforderung auf `hvv-anzeiger-go>`.
 Ist der Projektordner bereits vorhanden, öffne ihn im Explorer, tippe
-`powershell` in die Adressleiste und drücke die Eingabetaste. Wenn du schon
-ein eingerichtetes CYD hast, sichere zuerst seine Einstellungen und folge der
-[Migration](#vorhandenes-cyd-vom-pi-backend-umstellen).
+`powershell` in die Adressleiste und drücke die Eingabetaste. Ein vorhandenes
+lokales Profil lässt das Setup-Skript unverändert.
 
 ### 2. Profil, Zugangsdaten und Haltestellen
 
@@ -130,21 +126,6 @@ Auf Linux oder macOS lautet der Befehl in der aktivierten Umgebung
 | Status `ok`, aber keine Abfahrt | Stations-ID, Linien- und Richtungsfilter nach der Stationsanleitung prüfen. |
 | Keine API- oder OTA-Verbindung | Gerätenamen, IP und WLAN prüfen. Bei Bedarf USB-Logs verwenden. Für API-Verbindungen muss der lokale Schlüssel zur installierten Firmware passen. |
 
-### Vorhandenes CYD vom Pi-Backend umstellen
-
-1. Lokale Haupt-YAML und `secrets.yaml` privat sichern. Bei Bedarf auch
-   das alte Backend-Zertifikat für eine Rückkehr zum alten Profil sichern.
-2. Gerätenamen, WLAN, API-Schlüssel und alle Display-/Pin-Overrides übernehmen.
-   Das Windows-Skript migriert das mitgelieferte alte lokale Profil und legt
-   eine `.pre-esp32-geofox-backend.bak` daneben ab. In einem eigenen Profil
-   unter `packages:` den Transport `packages/https.yaml` durch `packages/geofox.yaml`
-   ersetzen und eine eventuelle `board_entity`-Substitution des alten Transports
-   entfernen. Das Hardwarepaket und eigene Hardware-Einstellungen beibehalten.
-3. Die Geofox-Felder ergänzen und die bisherigen Stationen und Filter aus dem
-   Pi-Setup nach `hvv_stations_json` übertragen. Übernommene Beispielstationen
-   vor dem Flashen ersetzen. Anschließend validieren, per OTA oder USB
-   übertragen und den Funktionscheck durchführen.
-
 ### CYD in Home Assistant erkennen
 
 Das Profil `hvv-cyd` veröffentlicht die ESPHome-Native-API mit Verschlüsselung
@@ -171,13 +152,14 @@ Schlüssel abgelehnt, verwende den Schlüssel der tatsächlich geflashten Firmwa
 | `hvv-cyd-ha` | Dasselbe CYD-Board und Display | HA-Entität `sensor.hvv_board` als Datenquelle |
 | `hvv-display` | ESP32 DevKit + externes ILI9341, 320×240 quer | HA-Entität als Datenquelle |
 | `hvv-s3-ili9488` | ESP32-S3 DevKit + externes ILI9488, 480×320 quer | HA-Entität als Datenquelle |
-| `hvv-direct` | ESP32 DevKit + externes ILI9341 | Direkter HTTPS-Zugriff auf Pi-Backend |
+| `hvv-direct` | ESP32 DevKit + externes ILI9341 | Direkter HTTPS-Zugriff auf das Backend |
+| `hvv-jc3248w535` | Guition JC3248W535: ESP32-S3 mit integriertem 3,5-Zoll-Display, 320×480 nativ, AXS15231B über QSPI; Querformat 480×320 per Software-Rotation | Eigenständig wie `hvv-cyd`: fragt Geofox direkt ab; HA optional über ESPHome |
 
 Für ein anderes Board `-Profile` auf den Profilnamen setzen. Eigene Namen,
 Stationsdaten und Pin-Änderungen gehören nur in die zugehörige `*.local.yaml`.
 Gemeinsame Dateien in `boards/` und `packages/` nicht editieren. `hvv-cyd`
-verlangt Geofox-Zugangsdaten; `hvv-direct` benötigt Pi-Backend-URL, separaten
-CYD-Schlüssel und private CA.
+und `hvv-jc3248w535` verlangen Geofox-Zugangsdaten; `hvv-direct` benötigt
+Backend-URL, separaten CYD-Schlüssel und private CA.
 
 ### Wenn der Setup-Befehl nicht startet
 
@@ -237,17 +219,24 @@ esphome upload esphome/hvv-cyd.local.yaml
 Für OTA an den letzten Befehl `--device hvv-cyd.local` oder die Geräte-IP
 anhängen. Prüfe nach dem Upload die API und die Abfahrten wie oben.
 
-Für `hvv-direct` `backend_url` auf
-`https://hvv-anzeiger.local:8080/api/esphome` setzen und den zufälligen
-CYD-Schlüssel aus der Backend-Weboberfläche als `Bearer <Schlüssel>` in
-`backend_authorization` eintragen. `backend-ca.pem` muss das lokale
-Backendzertifikat enthalten. Die Profile `hvv-cyd` und `hvv-cyd-ha` benötigen
+Für das [Guition JC3248W535](#guition-jc3248w535) gelten dieselben Schritte
+mit `hvv-jc3248w535` statt `hvv-cyd`, also mit
+`esphome/hvv-jc3248w535.local.yaml` und für OTA
+`--device hvv-jc3248w535.local`. Die erste Installation muss per USB
+erfolgen, weil das Profil die Partitionen für 16 MB Flash anlegt.
+
+Für `hvv-direct` `backend_url` auf die HTTPS-Adresse des Backends mit dem Pfad
+`/api/esphome` setzen und den zufälligen CYD-Schlüssel aus der
+Backend-Weboberfläche als `Bearer <Schlüssel>` in `backend_authorization`
+eintragen. `backend-ca.pem` muss das Zertifikat enthalten, dem der ESP32
+vertrauen soll. Details stehen unter
+[Direkter HTTPS-Transport zum Backend](#direkter-https-transport-zum-backend). Die Profile `hvv-cyd` und `hvv-cyd-ha` benötigen
 diese Werte nicht. Das Profil `hvv-cyd` fragt Geofox direkt ab und hält seine
 Geofox-Zugangsdaten lokal.
 
 Im ESPHome Device Builder kopierst du den kompletten Ordner `esphome/` in den
-Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/` und `fonts/`.
-Der Header muss neben den Profil-YAML-Dateien liegen. Geheime Werte aus
+Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/`.
+Die Header müssen neben den Profil-YAML-Dateien liegen. Geheime Werte aus
 `secrets.example.yaml` in eine eigene `secrets.yaml` übernehmen; vorhandene
 Geheimnisse zusammenführen statt überschreiben. Das Format der Zugangsdaten vorab mit `python scripts/check_cyd_secrets.py <Pfad-zur-Profil-YAML>` aus einer ESPHome-Umgebung prüfen. Anschließend über den Builder per USB installieren.
 
@@ -283,9 +272,9 @@ Substitutionen im Hardwareprofil und können in der Hauptdatei überschrieben we
 Gemeinsame Masse und 3,3-V-Logik verwenden. Die Versorgungsspannung richtet sich
 nach dem Displaymodul; dessen Datenblatt prüfen. Eine nackte LED-Hinterleuchtung
 nicht direkt mit einem GPIO versorgen: nur einen geeigneten BL-Steuereingang
-oder eine passende Transistorstufe verwenden. Ein Pi-HAT mit Spezialadapter
-ist nicht automatisch direkt mit diesen Pins kompatibel. MISO ist für diese
-Anzeige nicht erforderlich.
+oder eine passende Transistorstufe verwenden. Ein Aufsteck-Display mit eigenem
+Adapter (HAT) ist nicht automatisch mit diesen Pins kompatibel. MISO ist für
+diese Anzeige nicht erforderlich.
 
 Andere SPI-Controller wie ST7789V/ST7796 sind über `display_model`, Rotation,
 Pins und gegebenenfalls `dimensions` im Hardwareprofil anpassbar. Andere
@@ -299,20 +288,79 @@ eigenes Layout nötig.
 Die DejaVu-Schriften liegen samt Lizenz im Repository; das Gerät
 benötigt dafür im Betrieb keinen Zugriff.
 
-## Darstellung wie auf dem Pi
+### Guition JC3248W535
 
-Bei 320 × 240 Pixeln nutzt die Firmware das Pi-Layout: Kopfzeile mit lokaler Uhr,
+Das Profil `hvv-jc3248w535` zielt auf das Guition JC3248W535: ein ESP32-S3 mit
+16 MB Flash und 8 MB Octal-PSRAM sowie ein integriertes 3,5-Zoll-IPS-Display
+mit 320×480 Pixeln und dem Controller AXS15231B, angeschlossen über QSPI.
+Das Hardwareprofil `boards/jc3248w535.yaml` verwendet das Board-Modell
+`JC3248W535` des ESPHome-Treibers `mipi_spi`. Es setzt Auflösung, CS-Pin und
+Initialisierung des Controllers und verlangt PSRAM; der Bildspeicher liegt
+vollständig mit 16 Bit Farbtiefe im PSRAM.
+
+| Signal | GPIO |
+|---|---:|
+| QSPI CLK | 47 |
+| QSPI D0–D3 | 21, 48, 40, 39 |
+| Display CS (aus dem ESPHome-Modell) | 45 |
+| Backlight PWM | 1 |
+| Touch I²C SDA / SCL (nicht verwendet) | 4 / 8 |
+
+Der AXS15231B kann die Achsen nicht tauschen. ESPHome dreht das Bild deshalb
+per Software ins Querformat (`display_rotation: '90'`). Für eine um 180°
+gedrehte Montage `display_rotation: '270'` in der eigenen
+`hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen wird nicht
+verwendet; die Abfahrtsanzeige läuft als reine Anzeige.
+
+Das Board zeichnet das Layout skaliert: Kopfzeile, Linienschilder, Schriften
+und die fünf Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320
+Pixel. Die zusätzliche Breite geht an das Fahrtziel. Statt des Kürzelschilds
+steht der volle Name der Haltestelle klein und grau unter dem Ziel; Ziel und
+Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die nötigen größeren
+Schriften bindet `boards/jc3248w535.yaml` über `packages/fonts-large.yaml` ein.
+
+Grenzen dieses Profils:
+
+- Den Haltestellennamen liefert nur der eigenständige Weg, bei dem das Board
+  Geofox selbst abfragt. Bezieht ein eigenes Profil mit diesem Board die Daten
+  vom Backend oder aus Home Assistant, bleibt es beim Kürzelschild.
+- Es gibt Berichte, dass einzelne Chargen des AXS15231B Befehle für
+  Teilbereiche des Bildes ignorieren. Bildfehler oder ein versetztes Bild nach
+  einigen Minuten Laufzeit deuten darauf hin.
+- Getestet ist ein Board mit ESP32-S3 (Revision v0.2), 8 MB PSRAM und 16 MB
+  Flash: per USB geflasht, Querformat, Farben, Uhr, Abfahrten und ein über
+  mehrere Minuten sauberes Bild. Das skalierte Layout mit Haltestellennamen
+  ist auf dieses Board geflasht und läuft laut Log fehlerfrei; die Anzeige
+  selbst ist noch nicht bestätigt. Noch nicht geprüft sind OTA-Updates,
+  Nachtabschaltung, Dimmen der Hintergrundbeleuchtung und der Dauerbetrieb.
+
+## Darstellung auf dem Display
+
+Bei 320 × 240 Pixeln nutzt die Firmware dieses Layout: Kopfzeile mit lokaler Uhr,
 fünf feste Abfahrtszeilen, dieselben Linienfarben und Logoformen, Stationskürzel
-und rechts Countdown plus absolute Abfahrtszeit. Im Modus `departure_time` wird
+und rechts Countdown plus absolute Abfahrtszeit. Profile, die Geofox selbst
+abfragen, bestimmen Farbe und Form eines Linienschilds mit denselben Regeln wie
+das Backend, zum Beispiel AKN als orangen Kreis und U3 gelb mit schwarzer
+Schrift. Die Firmware wertet dabei nur ASCII-Zeichen genau aus; ein Linienname
+mit anderen Zeichen, etwa einem Umlaut, kann ein anderes Schild als im Backend
+erhalten. Im Modus `departure_time` wird
 rechts nur die absolute Zeit dargestellt. Eine Verspätung steckt bereits in der
-prognostizierten Abfahrtszeit; es erscheint wie auf dem Pi keine zusätzliche
+prognostizierten Abfahrtszeit; es erscheint keine zusätzliche
 `+0 min`-/`+N min`-Zeile. Ausfälle bleiben rot mit `AUS` markiert.
 
 Die Schriften werden aus `fonts/` eingebunden. Diesen Ordner auch bei manuellen
 Updates im Device Builder übernehmen. Nachtabschaltung, Display-Schalter und
 Warnungen bei veralteten oder abgelaufenen Daten bleiben erhalten.
 
-[Reproduzierbarer visueller Vergleich und Testgrenzen](esp32-display-parity.md).
+Die Darstellung wird automatisch auf dem Host geprüft: Der Renderer aus
+`esphome/hvv_board.h` läuft als natives Programm, und seine Zeichenoperationen
+werden mit eingecheckten Sollwerten verglichen (siehe
+[Lokale Prüfung](../CONTRIBUTING.md#lokale-prüfung)). Das ist keine
+LCD-Emulation. Schrift-Antialiasing, Displayfarben, SPI-Übertragung,
+Panelrevision, OTA-Platz und Heap müssen mit der gebauten Firmware am Gerät
+geprüft werden. Skaliert zeichnet nur das Profil `hvv-jc3248w535`; bei anderen
+Auflösungen als 320×240, auch bei `hvv-s3-ili9488`, bleiben die festen Zeilen
+erhalten und die Darstellung wird nicht skaliert.
 
 ## Laufendes CYD konfigurieren
 
@@ -332,7 +380,7 @@ Warnungen bei veralteten oder abgelaufenen Daten bleiben erhalten.
 
 ### ESPHome Device Builder
 
-Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
+Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
 Repository übernehmen. Eigene Haupt-YAML, `secrets.yaml`, Gerätename, GPIOs und
 API-Schlüssel erhalten. Versionshinweise auf Änderungen am Beispielprofil prüfen.
 Das Profil validieren und über **Installieren → Drahtlos** neu bauen und übertragen.
@@ -377,18 +425,48 @@ und per USB übertragen.
    erneute Aktualisierung. Das ist ein Test am realen Aufbau und wird durch
    einen erfolgreichen Compilerlauf nicht ersetzt.
 
-## Direkter HTTPS-Transport zum Pi-Backend
+## Direkter HTTPS-Transport zum Backend
 
-Nur das generische Profil `hvv-direct.yaml` fragt das separate Pi-Backend per
-HTTPS ab. Das Standardprofil `hvv-cyd.yaml` nutzt diesen Transport nicht.
-`backend_url` auf
-`https://hvv-anzeiger.local:8080/api/esphome` und `backend_authorization` auf
-`Bearer <zufälliger CYD-Schlüssel>` setzen. Das lokale Backendzertifikat als
-`backend-ca.pem` neben die Haupt-YAML kopieren. Der Schlüssel ist vom
+Nur das generische Profil `hvv-direct.yaml` fragt das separate
+[Backend im Container](container.md) per HTTPS ab. Das Standardprofil
+`hvv-cyd.yaml` nutzt diesen Transport nicht.
+
+`backend_url` ist die HTTPS-Adresse des Backends mit dem Pfad `/api/esphome`,
+`backend_authorization` lautet `Bearer <zufälliger CYD-Schlüssel>`. Der
+Hostname muss im Zertifikat stehen und für den ESP32 auflösbar sein. Welches
+Zertifikat als `backend-ca.pem` neben die Haupt-YAML gehört, hängt von der
+[Betriebsart des Backends](container.md) ab:
+
+- **HTTPS über Traefik:** Die Adresse ist
+  `https://<dein Hostname>/api/esphome`. `backend-ca.pem` muss das
+  Stammzertifikat enthalten, auf das die Kette des Zertifikats zurückgeht, bei
+  Let's Encrypt also
+  [ISRG Root X1 oder X2](https://letsencrypt.org/certificates/). Das
+  Serverzertifikat selbst taugt nicht: Es wechselt bei jeder Erneuerung. Lege
+  die Datei an, bevor du das Windows-Setup-Skript startest; das Skript lädt
+  sonst das aktuelle Serverzertifikat.
+- **Host-Netzwerk mit eigenem Zertifikat:** Die Adresse ist
+  `https://<dein Hostname>:8080/api/esphome`. `backend-ca.pem` ist das
+  Zertifikat des Backends oder das seiner Zertifizierungsstelle. Das
+  Windows-Setup-Skript fragt für `hvv-direct` die Backend-Adresse ab, solange
+  in `secrets.yaml` noch der Platzhalter `hvv.example.com` steht, lädt das
+  Zertifikat und zeigt dessen SHA-256-Fingerabdruck. Vergleiche ihn auf dem
+  Rechner des Backends mit
+  `openssl x509 -in data/tls.crt -noout -fingerprint -sha256`; die
+  Doppelpunkte in dieser Ausgabe gehören nicht zum Wert.
+
+Den Schlüssel zeigt die
+Weboberfläche des Backends unter **Einstellungen**; im Container gibt ihn auch
+`hvv-anzeiger init --show_device_token` aus. Ohne hinterlegten Schlüssel
+beantwortet das Backend `/api/esphome` mit HTTP 401. Der Schlüssel ist vom
 Webpasswort getrennt und nur für den schreibgeschützten Abfahrtsfeed gültig.
 `verify_ssl: true` und `follow_redirects: false` bleiben aktiv.
 SNTP synchronisiert hier die Gerätezeit. Die ESPHome-API bleibt für
 Diagnose, Helligkeit und Updates verfügbar. Genau einen Transport einbinden.
+
+Dieser Transport ist mit dem Backend dieses Projekts noch nicht an einem ESP32
+geprüft, weder mit eigenem Zertifikat noch über Traefik. Das betrifft
+insbesondere den TLS-Handshake der Firmware.
 
 ## Fehlerverhalten und Prüfung
 
@@ -416,11 +494,9 @@ Vor dem produktiven Einsatz am konkreten Gerät prüfen:
 4. Zeitdarstellung, Stationslabels, reale Verspätung und `AUS`.
 5. Nachtbeginn/-ende und Rückkehr nach einer Nacht ohne Verbindung.
 
-Automatische Prüfungen: Python-Regressionen, HTTP-Authentifizierung und
-Protokolltests sowie ESPHome-Konfigurationsprüfung und Firmwarebau in CI.
-Diese ersetzen keinen Flash- und Sichttest des tatsächlich verwendeten Displays.
-Die tatsächlich ausgeführten Checks und ihre Grenzen stehen im
-[Prüfprotokoll](home-assistant-esphome-validation.md).
+Die CI prüft die Protokoll- und Darstellungslogik der Firmware auf dem Host,
+validiert alle sechs ESPHome-Profile und baut ihre Firmware. Das ersetzt keinen
+Flash- und Sichttest des tatsächlich verwendeten Displays.
 
 Offizielle Referenzen: [Compose env_file](https://docs.docker.com/reference/compose-file/services/#env_file),
 [HA REST-Sensor](https://www.home-assistant.io/integrations/sensor.rest/),

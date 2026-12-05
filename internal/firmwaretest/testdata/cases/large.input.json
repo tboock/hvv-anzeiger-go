@@ -1,0 +1,83 @@
+{
+  "payload": {
+    "schema_version": 1,
+    "generated_at": 1792058880,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "21",
+        "destination": "Teufelsbrück (Fähre)",
+        "station": "E",
+        "station_name": "Eidelstedter Brook",
+        "time": "12:14",
+        "departure_epoch": 1792059240,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "284",
+        "destination": "AK Altona (Eingang)",
+        "station": "W",
+        "station_name": "Wietersheim",
+        "time": "12:21",
+        "departure_epoch": 1792059660,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "A1",
+        "destination": "Eidelstedt",
+        "station": "H",
+        "station_name": "Hörgensweg",
+        "time": "12:23",
+        "departure_epoch": 1792059780,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 16156434,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "U3",
+        "destination": "Barmbek über Hauptbahnhof Süd, Landungsbrücken und Schlump",
+        "station": "B",
+        "station_name": "Bahnhof Barmbek Nord, Ausgang Fuhlsbüttler Straße und Busanlage",
+        "time": "12:24",
+        "departure_epoch": 1792059840,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 16040461,
+        "foreground": 592653,
+        "shape": "rectangle"
+      },
+      {
+        "line": "S7",
+        "destination": "Altona",
+        "station": "K",
+        "time": "12:36",
+        "departure_epoch": 1792060560,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 15234321,
+        "foreground": 16777215,
+        "shape": "circle"
+      }
+    ]
+  },
+  "clock": "12:08",
+  "no_clock": false,
+  "disabled": false,
+  "elapsed": 0,
+  "width": 480,
+  "height": 320,
+  "scaled": true
+}

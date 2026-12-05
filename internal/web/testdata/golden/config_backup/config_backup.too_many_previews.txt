@@ -1,0 +1,51 @@
+# config_backup.too_many_previews
+# Twenty open previews; the twenty-first is refused.
+
+== 1. POST /config/preview
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-d7ad21a11d31.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 2 to 19. POST /config/preview again
+status: 200, 18 times
+
+== 20. POST /config/preview
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-ed340c2eb415.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 21. POST /config/preview
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Zu viele offene Vorschauen; eine Vorschau abbrechen oder zehn Minuten warten"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 22. POST /config/preview
+note: Expired plans are pruned.
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-90174a50a419.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

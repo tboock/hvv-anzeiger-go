@@ -1,0 +1,97 @@
+[
+ {
+  "city": "Hamburg",
+  "name": "Weistritzstraße",
+  "key": "hamburg|weistritzstrasse"
+ },
+ {
+  "city": "Hamburg",
+  "name": "Hauptbahnhof Süd",
+  "key": "hamburg|hauptbahnhof süd"
+ },
+ {
+  "city": "HAMBURG",
+  "name": "U ÜBERSEEQUARTIER",
+  "key": "hamburg|u überseequartier"
+ },
+ {
+  "city": "Norderstedt",
+  "name": "Garstedt",
+  "key": "norderstedt|garstedt"
+ },
+ {
+  "city": "",
+  "name": "Ohne Stadt",
+  "key": "|ohne stadt"
+ },
+ {
+  "city": "Hamburg",
+  "name": "",
+  "key": "hamburg|"
+ },
+ {
+  "city": "Hamburg",
+  "name": "Straße|mit|Trennern",
+  "key": "hamburg|strasse|mit|trennern"
+ },
+ {
+  "city": "İstanbul",
+  "name": "IĞDIR ı",
+  "key": "i̇stanbul|iğdir ı"
+ },
+ {
+  "city": "Σίσυφος",
+  "name": "ΟΔΌΣ ς",
+  "key": "σίσυφοσ|οδόσ σ"
+ },
+ {
+  "city": "Hamburg",
+  "name": "ǅemal ǆ Ǆ",
+  "key": "hamburg|ǆemal ǆ ǆ"
+ },
+ {
+  "city": "Hamburg",
+  "name": "ﬁn ﬂ ﬃ ﬆ",
+  "key": "hamburg|fin fl ffi st"
+ },
+ {
+  "city": "Hamburg",
+  "name": "ẞ ß ŉ ǰ",
+  "key": "hamburg|ss ss ʼn ǰ"
+ },
+ {
+  "city": "Hamburg",
+  "name": "Ⅷ ⅷ Ⓐ ⓐ",
+  "key": "hamburg|ⅷ ⅷ ⓐ ⓐ"
+ },
+ {
+  "city": "Hamburg",
+  "name": "Zürich Zürich",
+  "key": "hamburg|zürich zürich"
+ },
+ {
+  "city": "Hamburg",
+  "name": "  Leerzeichen  bleiben  ",
+  "key": "hamburg|  leerzeichen  bleiben  "
+ },
+ {
+  "city": "Hamburg",
+  "name": "Tab\tund\nZeile",
+  "key": "hamburg|tab\tund\nzeile"
+ },
+ {
+  "city": "Hamburg",
+  "name": "😀 Emoji 𐐀𐐨",
+  "key": "hamburg|😀 emoji 𐐨𐐨"
+ },
+ {
+  "city": "Hamburg",
+  "name": "ΐ ΰ և ẖ ẗ ẘ ẙ ẚ",
+  "key": "hamburg|ΐ ΰ եւ ẖ ẗ ẘ ẙ aʾ"
+ },
+ {
+  "city": "Hamburg",
+  "name": "K Å µ ſ ͅ",
+  "key": "hamburg|k å μ s ι"
+ }
+]

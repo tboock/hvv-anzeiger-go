@@ -1,5 +1,5 @@
 # ESP32-2432S028 dual-USB CYD, 2.8-inch 240x320 ILI9342 display. This profile
-# requests Geofox directly; no Pi backend, web interface, or Home Assistant is required.
+# requests Geofox directly; no backend, web interface, or Home Assistant is required.
 substitutions:
   name: hvv-cyd
   friendly_name: HVV-Anzeiger
@@ -7,7 +7,7 @@ substitutions:
   display_rotation: '90'
   display_color_order: rgb
   # JSON array edited in hvv-cyd.local.yaml; see docs/esp32-stations.md.
-  hvv_stations_json: '[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","label":"W","routes":[{"line":"186","destination":"S Othmarschen"},{"line":"184","destination":"S Halstenbek"},{"line":"384","destination":"Elbgaustraße"}]},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","label":"R","routes":[{"line":"21","destination":"U Niendorf Nord"}]}]'
+  hvv_stations_json: '[{"name":"Wietersheim","city":"Hamburg","id":"Master:86028","label":"W","routes":[{"line":"284","destination":"AK Altona (Eingang)"},{"line":"284","destination":"Kressenweg"},{"line":"284","destination":"Rugenbarg (Nord)"}]},{"name":"Hörgensweg","city":"Hamburg","id":"Master:86962","label":"H","routes":[{"line":"A1","destination":"Eidelstedt"}]},{"name":"Eidelstedter Brook","city":"Hamburg","id":"Master:83019","label":"E","routes":[{"line":"21","destination":"Teufelsbrück (Fähre)"},{"line":"21","destination":"S Klein Flottbek"},{"line":"21","destination":"Immenbusch"},{"line":"21","destination":"S Elbgaustraße"},{"line":"21","destination":"Schenefeld, Schenefelder Platz"}]}]'
 
 packages:
   core: !include packages/core.yaml

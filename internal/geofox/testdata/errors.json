@@ -1,0 +1,764 @@
+[
+ {
+  "body": "{\"returnCode\":\"OK\",\"results\":[]}",
+  "headers": {},
+  "name": "ok empty results",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "",
+   "message": "",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"DEST_NOT_FOUND\"}",
+  "headers": {},
+  "name": "400 dest not found",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "validation",
+   "message": "Zielstation wurde nicht gefunden.",
+   "retry_after_seconds": 0,
+   "return_code": "DEST_NOT_FOUND"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"Ungültige\\nEingabe\\u0000 bitte prüfen \",\"errorDevInfo\":\"secret\"}",
+  "headers": {},
+  "name": "400 error text",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "validation",
+   "message": "Ungültige Eingabe  bitte prüfen",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_TEXT"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_TEXT\"}",
+  "headers": {},
+  "name": "400 error text missing",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "validation",
+   "message": "Geofox meldet einen Fehler",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_TEXT"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\"}",
+  "headers": {
+   "Retry-After": "12"
+  },
+  "name": "400 error text with retry after",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "validation",
+   "message": "Zu viele Treffer – bitte genauer eingeben.",
+   "retry_after_seconds": 12,
+   "return_code": "ERROR_CN_TOO_MANY"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"SOMETHING_NEW\"}",
+  "headers": {},
+  "name": "400 unknown return code",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "SOMETHING_NEW"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_COMM\"}",
+  "headers": {},
+  "name": "400 comm",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "temporary",
+   "message": "Geofox ist aktuell nicht erreichbar.",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_COMM"
+  }
+ },
+ {
+  "body": "backend details",
+  "headers": {},
+  "name": "400 without json",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 400",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "[1,2]",
+  "headers": {},
+  "name": "400 json array",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 400",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":5}",
+  "headers": {},
+  "name": "400 return code not a string",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 400",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"errorText\":\"x\"}",
+  "headers": {},
+  "name": "400 return code missing",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 400",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":",
+  "headers": {},
+  "name": "400 invalid utf8 like text",
+  "status": 400,
+  "want": {
+   "http_status": 400,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 400",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"errorDevInfo\":\"secret backend details\"}",
+  "headers": {},
+  "name": "401",
+  "status": 401,
+  "want": {
+   "http_status": 401,
+   "kind": "credentials",
+   "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {},
+  "name": "403",
+  "status": 403,
+  "want": {
+   "http_status": 403,
+   "kind": "credentials",
+   "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "30"
+  },
+  "name": "403 ignores retry after",
+  "status": 403,
+  "want": {
+   "http_status": 403,
+   "kind": "credentials",
+   "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "not found",
+  "headers": {},
+  "name": "404",
+  "status": 404,
+  "want": {
+   "http_status": 404,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 404",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {},
+  "name": "405",
+  "status": 405,
+  "want": {
+   "http_status": 405,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 405",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "3"
+  },
+  "name": "429 seconds",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 3,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "9000"
+  },
+  "name": "429 bounded",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 3600,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"ignored\"}",
+  "headers": {},
+  "name": "429 without header",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "soon"
+  },
+  "name": "429 invalid header",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "0"
+  },
+  "name": "429 zero",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "-5"
+  },
+  "name": "429 negative",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "  45 "
+  },
+  "name": "429 padded",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 45,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "1.5"
+  },
+  "name": "429 fractional",
+  "status": 429,
+  "want": {
+   "http_status": 429,
+   "kind": "rate_limit",
+   "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "backend details",
+  "headers": {},
+  "name": "500",
+  "status": 500,
+  "want": {
+   "http_status": 500,
+   "kind": "temporary",
+   "message": "Geofox ist aktuell nicht erreichbar.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {},
+  "name": "502",
+  "status": 502,
+  "want": {
+   "http_status": 502,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 502",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {
+   "Retry-After": "120"
+  },
+  "name": "503",
+  "status": 503,
+  "want": {
+   "http_status": 503,
+   "kind": "temporary",
+   "message": "Geofox ist aktuell nicht erreichbar.",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {},
+  "name": "504",
+  "status": 504,
+  "want": {
+   "http_status": 504,
+   "kind": "technical",
+   "message": "Geofox antwortet mit HTTP 504",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\",\"errorDevInfo\":\"internal stack\"}",
+  "headers": {},
+  "name": "200 too many",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Zu viele Treffer – bitte genauer eingeben.",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_CN_TOO_MANY"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_COMM\"}",
+  "headers": {},
+  "name": "200 comm",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "temporary",
+   "message": "Geofox ist aktuell nicht erreichbar.",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_COMM"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"START_NOT_FOUND\"}",
+  "headers": {},
+  "name": "200 start not found",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Haltestelle wurde nicht gefunden.",
+   "retry_after_seconds": 0,
+   "return_code": "START_NOT_FOUND"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"DEST_NOT_FOUND\"}",
+  "headers": {},
+  "name": "200 dest not found",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Zielstation wurde nicht gefunden.",
+   "retry_after_seconds": 0,
+   "return_code": "DEST_NOT_FOUND"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"VIA_NOT_FOUND\"}",
+  "headers": {},
+  "name": "200 via not found",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Zwischenhaltestelle wurde nicht gefunden.",
+   "retry_after_seconds": 0,
+   "return_code": "VIA_NOT_FOUND"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"FORCED_START_NOT_FOUND\"}",
+  "headers": {},
+  "name": "200 forced start",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Haltestelle wurde nicht eindeutig gefunden.",
+   "retry_after_seconds": 0,
+   "return_code": "FORCED_START_NOT_FOUND"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"FORCED_DEST_NOT_FOUND\"}",
+  "headers": {},
+  "name": "200 forced dest",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Zielstation wurde nicht eindeutig gefunden.",
+   "retry_after_seconds": 0,
+   "return_code": "FORCED_DEST_NOT_FOUND"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"Haltestelle ungültig\",\"errorDevInfo\":\"internal\"}",
+  "headers": {},
+  "name": "200 error text",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Haltestelle ungültig",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_TEXT"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"\"}",
+  "headers": {},
+  "name": "200 error text empty",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "Geofox meldet einen Fehler",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_TEXT"
+  }
+ },
+ {
+  "body": "{\"returnCode\": \"ERROR_TEXT\", \"errorText\": \"\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\\u00e4\"}",
+  "headers": {},
+  "name": "200 error text long",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "validation",
+   "message": "ääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääääää",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR_TEXT"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ERROR\\nFORGED\",\"errorText\":\"Fehler\\nFORGED\\u0000\"}",
+  "headers": {},
+  "name": "200 forged code",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "ERROR FORGED"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"WHATEVER\"}",
+  "headers": {},
+  "name": "200 unknown code",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "WHATEVER"
+  }
+ },
+ {
+  "body": "{\"results\":[]}",
+  "headers": {},
+  "name": "200 code missing",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "UNKNOWN"
+  }
+ },
+ {
+  "body": "{\"returnCode\":null}",
+  "headers": {},
+  "name": "200 code null",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "UNKNOWN"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"\"}",
+  "headers": {},
+  "name": "200 code empty",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "UNKNOWN"
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"ok\"}",
+  "headers": {},
+  "name": "200 code lower case ok",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "ok"
+  }
+ },
+ {
+  "body": "{\"returnCode\": \"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC\"}",
+  "headers": {},
+  "name": "200 long code",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox meldet einen unbekannten Fehler.",
+   "retry_after_seconds": 0,
+   "return_code": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  }
+ },
+ {
+  "body": "<html>not json</html>",
+  "headers": {},
+  "name": "200 invalid json",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert eine ungültige Antwort",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "headers": {},
+  "name": "200 empty body",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert eine ungültige Antwort",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"OK\"} trailing",
+  "headers": {},
+  "name": "200 trailing garbage",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert eine ungültige Antwort",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"OK\",\"results\":[]} \n\t ",
+  "headers": {},
+  "name": "200 trailing whitespace",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "",
+   "message": "",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "[]",
+  "headers": {},
+  "name": "200 array",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert kein Antwortobjekt",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "\"OK\"",
+  "headers": {},
+  "name": "200 string",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert kein Antwortobjekt",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "null",
+  "headers": {},
+  "name": "200 null",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert kein Antwortobjekt",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"OK\",\"results\":\"invalid\"}",
+  "headers": {},
+  "name": "200 results not a list",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert keine gültige Haltestellenliste",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"OK\",\"results\":{\"a\":1}}",
+  "headers": {},
+  "name": "200 results object",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert keine gültige Haltestellenliste",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "{\"returnCode\":\"OK\",\"results\":{}}",
+  "headers": {},
+  "name": "200 results empty object",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "",
+   "message": "",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ },
+ {
+  "body": "",
+  "body_bytes": 1048577,
+  "headers": {},
+  "name": "200 oversized",
+  "status": 200,
+  "want": {
+   "http_status": 0,
+   "kind": "technical",
+   "message": "Geofox liefert eine zu große Antwort",
+   "retry_after_seconds": 0,
+   "return_code": ""
+  }
+ }
+]

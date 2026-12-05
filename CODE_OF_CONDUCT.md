@@ -42,7 +42,7 @@ Ermahnung, die Entfernung eines Beitrags, eine vorübergehende Einschränkung
 der Mitwirkung oder ein dauerhafter Ausschluss sein.
 
 Melde Verstöße vertraulich über den Profilkontakt von
-[@Ben1991](https://github.com/Ben1991). Sicherheitslücken gehören ausschließlich
+[@tboock](https://github.com/tboock). Sicherheitslücken gehören ausschließlich
 in die privaten Meldewege aus [SECURITY.md](SECURITY.md), nicht in ein
 öffentliches Issue oder einen Pull Request.
 

@@ -12,6 +12,9 @@
 namespace hvv {
 struct Row {
   std::string line, destination, station, time, shape;
+  // station_name is the full name of the station; empty if the payload has
+  // only the short label in station.
+  std::string station_name;
   int64_t departure = 0;
   int delay = 0;
   bool cancelled = false;
@@ -20,11 +23,15 @@ struct Row {
 
 // Fonts live in flash; the registry contains only pointers, never a framebuffer.
 struct Fonts {
-  std::array<esphome::font::Font *, 26> regular{}, bold{};
+  std::array<esphome::font::Font *, 34> regular{}, bold{};
+  // get returns the font of the size, or else the next smaller registered
+  // size of the same weight, or else fallback.
   esphome::font::Font *get(int size, bool strong,
                            esphome::font::Font *fallback) const {
-    auto *font = (strong ? bold : regular)[size];
-    return font ? font : fallback;
+    const auto &fonts = strong ? bold : regular;
+    for (int s = std::min<int>(size, fonts.size() - 1); s >= 0; --s)
+      if (fonts[s]) return fonts[s];
+    return fallback;
   }
 };
 inline Fonts board_fonts;
@@ -71,8 +78,12 @@ class Board {
       r.station = item["station"].as<std::string>();
       r.time = item["time"].as<std::string>();
       r.shape = item["shape"].as<std::string>();
+      JsonVariant station_name = item["station_name"];
+      if (!station_name.isNull() && !station_name.is<const char *>()) return false;
+      r.station_name = station_name.isNull() ? "" : station_name.as<std::string>();
       if (r.line.size() > 48 || r.destination.size() > 256 || r.station.size() > 48 ||
-          r.time.size() != 5 || r.shape.size() > 16) return false;
+          r.station_name.size() > 256 || r.time.size() != 5 || r.shape.size() > 16)
+        return false;
       r.departure = item["departure_epoch"].as<int64_t>();
       r.cancelled = item["cancelled"].as<bool>();
       r.delay = item["delay_seconds"].as<int>();
@@ -138,13 +149,24 @@ class Board {
                   show_unit ? unit_.c_str() : "");
   }
 
+  // draw paints the board. The layout is laid out for 320x240. With scaled,
+  // every length and font size grows by the factor that fits the display, at
+  // least 1, the remaining width goes to the destination column, and a row
+  // with a full station name shows it under the destination instead of the
+  // short label.
   void draw(esphome::display::Display &it, esphome::font::Font *font,
-            esphome::font::Font *small, uint32_t now, bool enabled) const {
+            esphome::font::Font *small, uint32_t now, bool enabled,
+            bool scaled = false) const {
     using namespace esphome;
     const Color white(255, 255, 255), muted(185, 192, 199), red(213, 43, 47);
     it.fill(Color(9, 11, 13));
     if (!enabled || night(now)) { it.fill(Color::BLACK); return; }
     const int w = it.get_width(), h = it.get_height();
+    const double scale = scaled ? std::max(1.0, std::min(w / 320.0, h / 240.0)) : 1.0;
+    // sc returns a length of the 320x240 layout at the scale of this display.
+    auto sc = [scale](int v) { return static_cast<int>(std::lround(v * scale)); };
+    // extra is the width that the scaled layout leaves over for the destination.
+    const int extra = scaled ? std::max(0, w - sc(320)) : 0;
     auto face = [&](int size, bool bold = false) {
       return board_fonts.get(size, bold, size <= 12 ? small : font);
     };
@@ -168,94 +190,109 @@ class Board {
       }
       return std::string("…");
     };
-    it.filled_rectangle(0, 0, w, 42, Color(0, 60, 120));
-    it.filled_rectangle(0, 38, std::min(w, 211), 5, Color(29, 117, 184));
-    const int title_space = std::max(1, w - 30 - width(face(25, true), clock_label_));
-    it.print(10, 8, face(fit("HVV  ABFAHRT", title_space, 19, 10, true), true),
+    it.filled_rectangle(0, 0, w, sc(42), Color(0, 60, 120));
+    it.filled_rectangle(0, sc(38), std::min(w, sc(211)), sc(5), Color(29, 117, 184));
+    const int title_space = std::max(1, w - sc(30) - width(face(sc(25), true), clock_label_));
+    it.print(sc(10), sc(8), face(fit("HVV  ABFAHRT", title_space, sc(19), sc(10), true), true),
              white, "HVV  ABFAHRT");
-    it.print(w - 9, 5, face(25, true), white, display::TextAlign::TOP_RIGHT,
+    it.print(w - sc(9), sc(5), face(sc(25), true), white, display::TextAlign::TOP_RIGHT,
              clock_label_.c_str());
     if (!generated_ || !clock_epoch_ || expired(now)) {
       const char *text = !generated_ ? "Warte auf Abfahrtsdaten" :
           !clock_epoch_ ? "Warte auf Systemzeit" : "Letzter Stand zu alt";
-      auto *f = face(fit(text, w - 16, 22, 16, true), true);
-      it.print(w / 2, std::min(102, h - 30), f, muted,
+      auto *f = face(fit(text, w - sc(16), sc(22), sc(16), true), true);
+      it.print(w / 2, std::min(sc(102), h - sc(30)), f, muted,
                display::TextAlign::TOP_CENTER, text);
       return;
     }
-    const int shown = std::min<int>(count_, std::min(5, (h - 42) / 39));
+    const int header = sc(42), pitch = sc(39);
+    const int shown = std::min<int>(count_, std::min(5, (h - header) / pitch));
     for (int i = 0; i < shown; ++i) {
       const Row &r = rows_[i];
-      const int y = 42 + i * 39;
+      const int y = header + i * pitch;
       const Color bg((r.background >> 16) & 255, (r.background >> 8) & 255, r.background & 255);
       const Color fg((r.foreground >> 16) & 255, (r.foreground >> 8) & 255, r.foreground & 255);
       if (r.shape == "circle") {
         // True ellipse, including on drivers without a native ellipse primitive.
-        for (int dy = 0; dy <= 27; ++dy) {
-          const double v = (dy - 13.5) / 13.5;
-          const int radius = static_cast<int>(29 * std::sqrt(std::max(0.0, 1 - v * v)));
-          it.horizontal_line(38 - radius, y + 6 + dy, 2 * radius + 1, bg);
+        const int height = sc(27), half_width = sc(29);
+        const double half_height = height / 2.0;
+        for (int dy = 0; dy <= height; ++dy) {
+          const double v = (dy - half_height) / half_height;
+          const int radius = static_cast<int>(half_width * std::sqrt(std::max(0.0, 1 - v * v)));
+          it.horizontal_line(sc(38) - radius, y + sc(6) + dy, 2 * radius + 1, bg);
         }
       } else if (r.shape == "pointed") {
-        it.filled_triangle(17, y + 6, 67, y + 6, 59, y + 33, bg);
-        it.filled_triangle(17, y + 6, 59, y + 33, 9, y + 33, bg);
+        it.filled_triangle(sc(17), y + sc(6), sc(67), y + sc(6), sc(59), y + sc(33), bg);
+        it.filled_triangle(sc(17), y + sc(6), sc(59), y + sc(33), sc(9), y + sc(33), bg);
       } else if (r.shape == "rounded") {
-        it.filled_rectangle(14, y + 6, 49, 28, bg);
-        it.filled_rectangle(9, y + 11, 59, 18, bg);
-        for (int x : {14, 62}) for (int yy : {y + 11, y + 28})
-          it.filled_circle(x, yy, 5, bg);
+        it.filled_rectangle(sc(14), y + sc(6), sc(49), sc(28), bg);
+        it.filled_rectangle(sc(9), y + sc(11), sc(59), sc(18), bg);
+        for (int x : {sc(14), sc(62)}) for (int yy : {y + sc(11), y + sc(28)})
+          it.filled_circle(x, yy, sc(5), bg);
       } else {
-        it.filled_rectangle(9, y + 6, 59, 28, bg);
+        it.filled_rectangle(sc(9), y + sc(6), sc(59), sc(28), bg);
       }
-      const int logo_size = fit(r.line, 48, r.line.size() <= 3 ? 18 : 15, 10, true);
+      const int logo_size =
+          fit(r.line, sc(48), r.line.size() <= 3 ? sc(18) : sc(15), sc(10), true);
       auto *logo = face(logo_size, true);
-      const auto logo_text = shorten(r.line, 48, logo);
+      const auto logo_text = shorten(r.line, sc(48), logo);
       // Font coordinates use the ascender as origin, just like Pillow's default.
-      it.start_clipping(9, y + 6, 68, y + 34);
-      it.print(38, y + 6 + (27 - logo_size * 3 / 4) / 2 - 2,
+      it.start_clipping(sc(9), y + sc(6), sc(68), y + sc(34));
+      it.print(sc(38), y + sc(6) + (sc(27) - logo_size * 3 / 4) / 2 - sc(2),
                logo, fg, display::TextAlign::TOP_CENTER, logo_text.c_str());
       it.end_clipping();
-      const bool station = !r.station.empty();
-      if (station) {
+      // A scaled board writes the full station name under the destination;
+      // otherwise the short label stands in a badge before it.
+      const bool named = scaled && !r.station_name.empty();
+      const bool badge = !named && !r.station.empty();
+      if (badge) {
         const Color station_blue(0, 60, 120);
-        it.filled_rectangle(78, y + 10, 13, 18, station_blue);
-        it.filled_rectangle(75, y + 13, 19, 12, station_blue);
-        for (int xx : {78, 90}) for (int yy : {y + 13, y + 24})
-          it.filled_circle(xx, yy, 3, station_blue);
-        auto *sf = face(10, true);
-        const auto label = shorten(r.station, 16, sf);
-        it.print(84, y + 14, sf, white, display::TextAlign::TOP_CENTER, label.c_str());
+        it.filled_rectangle(sc(78), y + sc(10), sc(13), sc(18), station_blue);
+        it.filled_rectangle(sc(75), y + sc(13), sc(19), sc(12), station_blue);
+        for (int xx : {sc(78), sc(90)}) for (int yy : {y + sc(13), y + sc(24)})
+          it.filled_circle(xx, yy, sc(3), station_blue);
+        auto *sf = face(sc(10), true);
+        const auto label = shorten(r.station, sc(16), sf);
+        it.print(sc(84), y + sc(14), sf, white, display::TextAlign::TOP_CENTER, label.c_str());
       }
       char time[16];
       format_time(r, now, time, sizeof(time));
-      auto *tf = face(r.cancelled ? 18 : 17, true);
-      const int x = station ? 99 : 76;
-      const int available = std::max(1, std::min(station ? 143 : 164,
-                                               w - 12 - width(tf, time) - x));
-      auto *df = face(fit(r.destination, available, 18, 13));
+      auto *tf = face(r.cancelled ? sc(18) : sc(17), true);
+      const int x = badge ? sc(99) : sc(76);
+      const int available = std::max(1, std::min((badge ? sc(143) : sc(164)) + extra,
+                                                 w - sc(12) - width(tf, time) - x));
+      auto *df = face(fit(r.destination, available, sc(18), sc(13)));
       const auto destination = shorten(r.destination, available, df);
-      it.start_clipping(x, y, std::max(x + 1, w - 8 - width(tf, time)), y + 37);
-      it.print(x, y + 7, df, white, destination.c_str());
+      it.start_clipping(x, y, std::max(x + 1, w - sc(8) - width(tf, time)), y + sc(37));
+      it.print(x, y + (named ? sc(2) : sc(7)), df, white, destination.c_str());
+      if (named) {
+        auto *nf = face(sc(11));
+        const auto name = shorten(r.station_name, available, nf);
+        it.print(x, y + sc(23), nf, muted, name.c_str());
+      }
       it.end_clipping();
-      it.print(w - 8, y + 5, tf, r.cancelled ? red : white,
+      it.print(w - sc(8), y + sc(5), tf, r.cancelled ? red : white,
                display::TextAlign::TOP_RIGHT, time);
       // departure_epoch/time already include the forecast; never add delay twice.
       if (mode_ == "countdown")
-        it.print(w - 8, y + 25, face(10), muted,
+        it.print(w - sc(8), y + sc(25), face(sc(10)), muted,
                  display::TextAlign::TOP_RIGHT, r.time.c_str());
-      it.horizontal_line(8, y + 38, w - 16, Color(72, 81, 90));
+      it.horizontal_line(sc(8), y + sc(38), w - sc(16), Color(72, 81, 90));
     }
     if (!shown) {
       const char *message = "Keine passenden Abfahrten";
-      it.print(w / 2, std::min(102, h - 30), face(fit(message, w - 24, 22, 16, true), true),
+      it.print(w / 2, std::min(sc(102), h - sc(30)),
+               face(fit(message, w - sc(24), sc(22), sc(16), true), true),
                white, display::TextAlign::TOP_CENTER, message);
-      if (h >= 160) it.print(42, 136, face(14), muted, "Nächster Versuch automatisch");
+      if (h >= sc(160))
+        it.print(sc(42), sc(136), face(sc(14)), muted, "Nächster Versuch automatisch");
     }
     if (has_problem(now)) {
-      it.filled_rectangle(0, h - 14, w, 14, red);
+      it.filled_rectangle(0, h - sc(14), w, sc(14), red);
       const char *status = static_cast<uint32_t>(now - received_) > 45000 ?
           "Verbindung fehlt – letzter Stand" : "Veraltete Daten – letzter Stand";
-      it.print(7, h - 14, face(fit(status, w - 14, 10, 8, true), true), white, status);
+      it.print(sc(7), h - sc(14), face(fit(status, w - sc(14), sc(10), sc(8), true), true),
+               white, status);
     }
   }
 

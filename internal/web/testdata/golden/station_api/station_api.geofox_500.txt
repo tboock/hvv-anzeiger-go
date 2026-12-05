@@ -1,0 +1,42 @@
+# station_api.geofox_500
+# Geofox error mapping: HTTP 500.
+
+== 1. GET /api/stations?q=Weis
+status: 503
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weis","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": [],
+    "error": "Geofox ist aktuell nicht erreichbar."
+  }
+
+== 2. GET /api/lines?station_id=Master%3A82039
+status: 503
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "lines": [],
+    "error": "Geofox ist aktuell nicht erreichbar."
+  }
+
+== 3. GET /api/line-routes?station_id=Master%3A82039&line_id=line%3A186
+status: 503
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "routes": [],
+    "error": "Geofox ist aktuell nicht erreichbar."
+  }
+
+== 4. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186
+status: 503
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "stations": [],
+    "error": "Geofox ist aktuell nicht erreichbar."
+  }

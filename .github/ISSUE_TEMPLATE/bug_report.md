@@ -19,9 +19,10 @@ assignees: ""
 ## Umgebung
 
 - Version oder Commit:
-- Raspberry-Pi-Modell / Betriebssystem:
-- Python-Version:
-- Installationsweg:
+- Betroffener Teil (Backend im Container / ESP32-Profil / Home-Assistant-Integration / REST-Paket):
+- Backend: Host-Betriebssystem, Container-Engine (Docker, Podman, colima …) und deren Version:
+- ESP32: Board, Display und ESPHome-Version:
+- Home Assistant: Version und Installationsart:
 
 ## Relevante Logs oder Screenshots
 

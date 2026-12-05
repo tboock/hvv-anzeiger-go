@@ -1,28 +1,16 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { spawn } from 'node:child_process';
-import net from 'node:net';
-import { fileURLToPath } from 'node:url';
+import { startFixture } from './service.mjs';
 
-let server, base, log = '';
+// The display is tested against browser/fixtureserver: the real web service
+// with three deterministic departures behind a scripted Geofox stand-in.
+let server, base;
 test.beforeAll(async () => {
-  const reservation = net.createServer();
-  await new Promise(resolve => reservation.listen(0, '127.0.0.1', resolve));
-  const port = reservation.address().port;
-  await new Promise(resolve => reservation.close(resolve));
-  base = `http://127.0.0.1:${port}`;
-  server = spawn(process.env.HVV_BROWSER_PYTHON || 'python', ['-m', 'browser.kiosk_server', '--port', String(port)], {
-    cwd:fileURLToPath(new URL('../', import.meta.url)), windowsHide:true, stdio:'pipe'
-  });
-  server.on('error', error => { log += String(error); });
-  server.stderr.on('data', data => { log += data.toString(); });
+  server = await startFixture();
+  base = server.base;
 });
-test.afterAll(async () => { server?.kill(); });
+test.afterAll(async () => { await server?.stop(); });
 async function open(page) {
-  await expect.poll(async () => {
-    try { return (await page.request.get(base + '/display')).status(); }
-    catch { return log; }
-  }).toBe(200);
   await page.goto(base + '/display');
 }
 

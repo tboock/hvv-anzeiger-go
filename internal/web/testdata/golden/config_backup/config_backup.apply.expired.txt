@@ -1,0 +1,25 @@
+# config_backup.apply.expired
+# Preview token used after ten minutes.
+
+== 1. POST /config/preview
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-5c03770af485.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 2. POST /config/apply
+status: 409
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Vorschau ist abgelaufen oder wurde bereits verwendet; erneut prüfen"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

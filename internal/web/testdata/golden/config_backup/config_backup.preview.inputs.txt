@@ -1,0 +1,231 @@
+# config_backup.preview.inputs
+# Import preview for every input shape.
+
+== 1. POST /config/backup
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+
+== 2. POST /config/preview
+note: Export envelope with changes.
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-5c03770af485.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 3. POST /config/preview
+note: A configuration file that is not wrapped as an export is refused; nothing changes.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Datei ist eine Konfigurationsdatei und keine exportierte Sicherung. Sie kann config.json direkt ersetzen; ein früheres Format wandelt hvv-anzeiger config-convert vorher um"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 4. POST /config/preview
+note: No change.
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-c089d3501a0b.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 5. POST /config/preview
+note: Stored backup.
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-2b6b3bddf1c4.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 6. POST /config/preview
+note: Both inputs.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Genau eine Sicherungsdatei oder gespeicherte Sicherung auswählen"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 7. POST /config/preview
+note: No input.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Genau eine Sicherungsdatei oder gespeicherte Sicherung auswählen"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 8. POST /config/preview
+note: Not JSON.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Datei enthält kein gültiges UTF-8-JSON"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 9. POST /config/preview
+note: Newer schema version.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Unbekanntes Sicherungsschema; nicht angewendet"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 10. POST /config/preview
+note: Foreign format.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Keine unterstützte HVV-Konfigurationssicherung"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 11. POST /config/preview
+note: Unknown field.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Datei enthält unbekannte Felder oder Zugangsdaten"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 12. POST /config/preview
+note: Fails the start validation.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "api.refresh_seconds muss mindestens 15 sein"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 13. POST /config/preview
+note: Duplicate keys.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Datei enthält kein gültiges UTF-8-JSON"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 14. POST /config/preview
+note: Unknown backup.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Dateizugriff fehlgeschlagen; bestehende Konfiguration bleibt erhalten."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 15. POST /config/preview
+note: Path traversal attempt.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Ungültige Sicherungs-ID"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 16. POST /config/preview
+note: Wrong CSRF token.
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 17. POST /config/preview
+note: config_data above 256 KiB.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Datei ist zu groß (höchstens 256 KiB)"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
+
+== 18. POST /config/preview
+note: Form above the request limit.
+status: 413
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Import ist zu groß; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 1
