@@ -32,6 +32,7 @@ esphome:
   includes:
     - hvv_board.h
     - hvv_geofox.h
+    - hvv_linestyle.h
 
 logger:
 

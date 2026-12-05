@@ -90,6 +90,13 @@ func TestHostPrograms(t *testing.T) {
 			// configured with, see esphome/packages/geofox.yaml.
 			env: []string{"TZ=Europe/Berlin"},
 		},
+		{
+			name:   "line styles with the matrix of the backend",
+			source: "test_linestyle.cpp",
+			input: func(*testing.T) string {
+				return filepath.Join(repoRoot, "internal", "linestyle", "testdata", "styles.json")
+			},
+		},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {

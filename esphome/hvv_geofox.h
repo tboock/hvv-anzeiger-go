@@ -1,6 +1,7 @@
 #pragma once
 
 #include "esphome.h"
+#include "hvv_linestyle.h"
 #include <mbedtls/base64.h>
 #include <mbedtls/md.h>
 #include <algorithm>
@@ -20,6 +21,7 @@ struct DepartureCandidate {
   int64_t departure_epoch;
   bool cancelled;
   int delay_seconds;
+  const LineStyle *style;
 };
 
 inline std::string departure_text(size_t index, uint32_t now) {
@@ -96,6 +98,57 @@ inline std::string geofox_signature(const std::string &body,
   if (mbedtls_base64_encode(encoded, sizeof(encoded), &encoded_size, digest,
                             sizeof(digest)) != 0) return "";
   return std::string(reinterpret_cast<char *>(encoded), encoded_size);
+}
+
+// json_truthy reports whether a value counts as given, like isTruthy in
+// internal/geofox/text.go.
+inline bool json_truthy(JsonVariantConst value) {
+  if (value.isNull()) return false;
+  if (value.is<bool>()) return value.as<bool>();
+  if (value.is<const char *>()) return value.as<const char *>()[0] != '\0';
+  if (value.is<JsonArrayConst>()) return value.as<JsonArrayConst>().size() > 0;
+  if (value.is<JsonObjectConst>()) return value.as<JsonObjectConst>().size() > 0;
+  return value.as<double>() != 0;
+}
+
+// canonical_product returns the product code a vehicle type text stands for,
+// or "UNKNOWN", like canonicalProduct in internal/geofox/catalog.go.
+inline std::string canonical_product(const std::string &text) {
+  auto space = [](unsigned char c) { return std::isspace(c) || (c >= 0x1c && c <= 0x1f); };
+  size_t begin = 0, end = text.size();
+  while (begin < end && space(text[begin])) ++begin;
+  while (end > begin && space(text[end - 1])) --end;
+  std::string code;
+  for (size_t i = begin; i < end; ++i) {
+    const char c = text[i];
+    if (c == '-' || c == ' ' || c == '_') continue;
+    code += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+  }
+  static const char *const known[] = {
+      "UBAHN", "SBAHN", "ABAHN", "AKN", "RBAHN", "FBAHN", "ZUG", "TRAIN", "BUS",
+      "STADTBUS", "REGIONALBUS", "METROBUS", "SCHNELLBUS", "NACHTBUS", "XPRESSBUS",
+      "AST", "SCHIFF", "FAEHRE"};
+  for (const char *product : known)
+    if (code == product) return code;
+  return "UNKNOWN";
+}
+
+// line_product returns the product code of a departure's line, like the
+// backend does for a departure in internal/geofox/departures.go: from the
+// line's type, or else its vehicle type, either a code or an object that
+// carries the code in one of several fields.
+inline std::string line_product(JsonObjectConst line) {
+  JsonVariantConst type = line["type"];
+  if (!json_truthy(type)) type = line["vehicleType"];
+  auto text = [](JsonVariantConst value) {
+    return value.is<const char *>() ? value.as<std::string>() : std::string();
+  };
+  if (type.is<JsonObjectConst>()) {
+    for (const char *field : {"simpleType", "vehicleType", "shortInfo"})
+      if (json_truthy(type[field])) return canonical_product(text(type[field]));
+    return canonical_product("");
+  }
+  return canonical_product(text(type));
 }
 
 inline std::string normalize_station_text(std::string value) {
@@ -177,7 +230,8 @@ inline bool make_display_snapshot(const std::string &response_body,
     char clock[6];
     strftime(clock, sizeof(clock), "%H:%M", &local_departure);
     candidates.push_back({line, destination, label, clock, departure_epoch,
-                          item["cancelled"] | false, delay});
+                          item["cancelled"] | false, delay,
+                          &line_style(line, line_product(line_data))});
   }
   std::stable_sort(candidates.begin(), candidates.end(),
                    [](const DepartureCandidate &left,
@@ -194,9 +248,9 @@ inline bool make_display_snapshot(const std::string &response_body,
     row["departure_epoch"] = candidate.departure_epoch;
     row["cancelled"] = candidate.cancelled;
     row["delay_seconds"] = candidate.delay_seconds;
-    row["background"] = 0xD52B2F;
-    row["foreground"] = 0xFFFFFF;
-    row["shape"] = "pointed";
+    row["background"] = candidate.style->background;
+    row["foreground"] = candidate.style->foreground;
+    row["shape"] = candidate.style->shape;
   }
   std::string encoded;
   serializeJson(output_doc, encoded);

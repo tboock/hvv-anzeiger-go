@@ -122,4 +122,51 @@ int main(int argc, char **argv) {
   assert(hvv_board.accept(parsed.as<JsonObject>(), 1000));
   assert(!hvv::departure_text(0, 1000).empty());
   assert(hvv::departure_text(0, 302000).empty());
+
+  // Badges follow the backend's rules for the line and the product that its
+  // type reports: AKN orange circles, bus red, U3 yellow with black text, the
+  // ferry by its vehicle type, a bus by the first non-empty type field.
+  const std::string styled_response = R"json({"returnCode":"OK","departures":[
+    {"line":{"name":"A1","direction":"Kaltenkirchen",
+             "type":{"simpleType":"TRAIN","shortInfo":"A"}},"timeOffset":1},
+    {"line":{"name":"21","direction":"Teufelsbrück",
+             "type":{"simpleType":"BUS","shortInfo":"Bus"}},"timeOffset":2},
+    {"line":{"name":"U3","direction":"Barmbek",
+             "type":{"simpleType":"TRAIN","shortInfo":"U"}},"timeOffset":3},
+    {"line":{"name":"Fähre","direction":"Finkenwerder","vehicleType":"FAEHRE"},
+     "timeOffset":4},
+    {"line":{"name":"Shuttle","direction":"Messe",
+             "type":{"simpleType":"","vehicleType":"METROBUS"}},"timeOffset":5}
+  ]})json";
+  assert(hvv::make_display_snapshot(styled_response, stations, request_epoch,
+                                    response_epoch, snapshot));
+  assert(!deserializeJson(parsed, snapshot));
+  JsonArray styled = parsed["departures"].as<JsonArray>();
+  assert(styled.size() == 5);
+  struct Badge {
+    const char *line, *shape;
+    uint32_t background, foreground;
+  };
+  const Badge badges[] = {
+      {"A1", "circle", 0xf68712, 0xffffff},    {"21", "pointed", 0xd52b2f, 0xffffff},
+      {"U3", "rectangle", 0xf4c20d, 0x090b0d}, {"Fähre", "pointed", 0x007c91, 0xffffff},
+      {"Shuttle", "pointed", 0xd52b2f, 0xffffff},
+  };
+  for (size_t index = 0; index < styled.size(); ++index) {
+    assert(styled[index]["line"].as<std::string>() == badges[index].line);
+    assert(styled[index]["shape"].as<std::string>() == badges[index].shape);
+    assert(styled[index]["background"].as<uint32_t>() == badges[index].background);
+    assert(styled[index]["foreground"].as<uint32_t>() == badges[index].foreground);
+  }
+
+  // The product comes from the line's type like in the backend.
+  JsonDocument line_doc;
+  assert(!deserializeJson(line_doc, R"json({"type":{"shortInfo":"Schnell-Bus "}})json"));
+  assert(hvv::line_product(line_doc.as<JsonObjectConst>()) == "SCHNELLBUS");
+  assert(!deserializeJson(line_doc, R"json({"type":{},"vehicleType":"u-bahn"})json"));
+  assert(hvv::line_product(line_doc.as<JsonObjectConst>()) == "UBAHN");
+  assert(!deserializeJson(line_doc, R"json({"type":{"simpleType":"SHIP"}})json"));
+  assert(hvv::line_product(line_doc.as<JsonObjectConst>()) == "UNKNOWN");
+  assert(!deserializeJson(line_doc, R"json({"name":"L1"})json"));
+  assert(hvv::line_product(line_doc.as<JsonObjectConst>()) == "UNKNOWN");
 }
