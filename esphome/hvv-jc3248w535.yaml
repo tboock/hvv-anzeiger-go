@@ -1,0 +1,13 @@
+# Guition JC3248W535: ESP32-S3 with an integrated 3.5-inch 320x480 AXS15231B
+# display, shown in landscape at 480x320. This profile requests Geofox directly;
+# no backend, web interface, or Home Assistant is required.
+substitutions:
+  name: hvv-jc3248w535
+  friendly_name: HVV-Anzeiger
+  # JSON array edited in hvv-jc3248w535.local.yaml; see docs/esp32-stations.md.
+  hvv_stations_json: '[{"name":"Wietersheim","city":"Hamburg","id":"Master:86028","label":"W","routes":[{"line":"284","destination":"AK Altona (Eingang)"},{"line":"284","destination":"Kressenweg"},{"line":"284","destination":"Rugenbarg (Nord)"}]},{"name":"Hörgensweg","city":"Hamburg","id":"Master:86962","label":"H","routes":[{"line":"A1","destination":"Eidelstedt"}]},{"name":"Eidelstedter Brook","city":"Hamburg","id":"Master:83019","label":"E","routes":[{"line":"21","destination":"Teufelsbrück (Fähre)"},{"line":"21","destination":"S Klein Flottbek"},{"line":"21","destination":"Immenbusch"},{"line":"21","destination":"S Elbgaustraße"},{"line":"21","destination":"Schenefeld, Schenefelder Platz"}]}]'
+
+packages:
+  core: !include packages/core.yaml
+  transport: !include packages/geofox.yaml
+  hardware: !include boards/jc3248w535.yaml
