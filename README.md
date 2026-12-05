@@ -149,6 +149,7 @@ verschlüsselte ESPHome-API optional zur Anzeige der Gerätesensoren nutzen.
 | Hardware | Bezugsquelle | Profil |
 |---|---|---|
 | CYD mit integriertem Display | [ESP32-2432S028 (Affiliate-Link)](https://link.amazon/B05zqAOgp) | `hvv-cyd.yaml` zielt standardmäßig auf die getestete Dual-USB-Revision mit ILI9342, 2,8 Zoll, 320×240 Pixel im nativen Querformat; andere Revisionen brauchen ggf. einen anderen Controller |
+| ESP32-S3 mit integriertem 3,5-Zoll-Display | Guition JC3248W535 (kein Bezugslink hinterlegt) | `hvv-jc3248w535.yaml` fragt Geofox ebenfalls direkt ab; 320×480 Pixel nativ mit AXS15231B über QSPI, im Querformat 480×320 angezeigt. Details und Grenzen in der [ESP32-Anleitung](docs/esp32-setup.md#guition-jc3248w535) |
 | USB-Netzteil zum Betrieb | [USB-Ladeadapter (Affiliate-Link)](https://link.amazon/B06zFO9fd) | Versorgt die Anzeige über USB mit Strom; laut Lieferumfang des verlinkten ESP32-Referenzangebots ist das USB-Kabel enthalten. Bei einem anderen Angebot den Lieferumfang prüfen |
 
 1. Beantrage den [Geofox-Zugang](#geofox-zugang-beantragen).
@@ -1134,7 +1135,7 @@ Bei Pull Requests und Pushes auf `main` prüft GitHub Actions:
   Installationstest mit Anmeldung, Passwortwechsel und Neuerstellung des
   Containers, einmal mit lokalem Port und einmal im Host-Netzwerk mit TLS
 - Browser-Tests der Weboberfläche einschließlich Accessibility
-- die fünf ESPHome-Profile, die ESP32-Anzeigelogik auf dem Host und die
+- die sechs ESPHome-Profile, die ESP32-Anzeigelogik auf dem Host und die
   Geofox-Anfragen der Firmware gegen die Anfragetabelle des Backends
 - das Home-Assistant-Paket und seinen Feldvertrag mit den Daten des Backends
 - Ruff und die Tests für den Python-Code
@@ -1190,7 +1191,8 @@ Das Projekt heißt `hvv-anzeiger-go`, das Programm darin weiterhin
 `hvv-anzeiger`.
 Sie geht von Version 3.0.1 des ursprünglichen Projekts aus, dessen Versionen
 [seine Release-Seite](https://github.com/Ben1991/hvv-anzeiger/releases)
-beschreibt. Die ESP32-Profile und ihre Firmware sind unverändert übernommen.
+beschreibt. Die ESP32-Profile und ihre Firmware sind unverändert übernommen;
+neu hinzugekommen ist das Profil `hvv-jc3248w535`.
 
 **Neu**
 
@@ -1246,7 +1248,9 @@ beschreibt. Die ESP32-Profile und ihre Firmware sind unverändert übernommen.
   `/api/departures` und `/api/display`; das Display-Datenmodell für ESP32
   bleibt Schema 1.
 - `web.env`, `credentials.env` und das Datenverzeichnis.
-- Die native Home-Assistant-Integration und die fünf ESPHome-Profile.
+- Die native Home-Assistant-Integration und die sechs ESPHome-Profile.
+- Das Profil `hvv-jc3248w535` für das Guition JC3248W535, ein ESP32-S3 mit
+  integriertem 3,5-Zoll-Display. Es fragt Geofox wie `hvv-cyd` direkt ab.
 - Der Nachtmodus pausiert die Daten für Home Assistant und ESP32.
 
 **Noch nicht geprüft**
@@ -1256,6 +1260,7 @@ beschreibt. Die ESP32-Profile und ihre Firmware sind unverändert übernommen.
 - die Erkennung durch eine echte Home-Assistant-Instanz
 - ein ESP32 mit dem Profil `hvv-direct` gegen das Backend, mit eigenem
   Zertifikat oder über Traefik
+- das Profil `hvv-jc3248w535` an einem echten Guition JC3248W535
 - der Dauerbetrieb unter Linux sowie Docker Desktop und colima
 
 ## Haftungsausschluss

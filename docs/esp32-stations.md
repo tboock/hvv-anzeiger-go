@@ -6,6 +6,12 @@ Es braucht dafür weder das Backend im Container noch dessen Weboberfläche
 oder Home Assistant. Änderungen an den Haltestellen werden in der lokalen
 ESPHome-Profilkopie gespeichert und mit einer neuen Firmware übernommen.
 
+Für das [Guition JC3248W535](esp32-setup.md#guition-jc3248w535) mit dem Profil
+`hvv-jc3248w535` gilt dasselbe. Ersetze in den folgenden Schritten `hvv-cyd`
+durch `hvv-jc3248w535`, also etwa
+`--profile .\esphome\hvv-jc3248w535.local.yaml` und
+`-Profile hvv-jc3248w535`.
+
 ## Eine Haltestelle eintragen
 
 Für die erste Einrichtung kannst du die mitgelieferten Haltestellen zum Testen

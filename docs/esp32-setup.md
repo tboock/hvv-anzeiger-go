@@ -153,12 +153,13 @@ Schlüssel abgelehnt, verwende den Schlüssel der tatsächlich geflashten Firmwa
 | `hvv-display` | ESP32 DevKit + externes ILI9341, 320×240 quer | HA-Entität als Datenquelle |
 | `hvv-s3-ili9488` | ESP32-S3 DevKit + externes ILI9488, 480×320 quer | HA-Entität als Datenquelle |
 | `hvv-direct` | ESP32 DevKit + externes ILI9341 | Direkter HTTPS-Zugriff auf das Backend |
+| `hvv-jc3248w535` | Guition JC3248W535: ESP32-S3 mit integriertem 3,5-Zoll-Display, 320×480 nativ, AXS15231B über QSPI; Querformat 480×320 per Software-Rotation | Eigenständig wie `hvv-cyd`: fragt Geofox direkt ab; HA optional über ESPHome |
 
 Für ein anderes Board `-Profile` auf den Profilnamen setzen. Eigene Namen,
 Stationsdaten und Pin-Änderungen gehören nur in die zugehörige `*.local.yaml`.
 Gemeinsame Dateien in `boards/` und `packages/` nicht editieren. `hvv-cyd`
-verlangt Geofox-Zugangsdaten; `hvv-direct` benötigt Backend-URL, separaten
-CYD-Schlüssel und private CA.
+und `hvv-jc3248w535` verlangen Geofox-Zugangsdaten; `hvv-direct` benötigt
+Backend-URL, separaten CYD-Schlüssel und private CA.
 
 ### Wenn der Setup-Befehl nicht startet
 
@@ -217,6 +218,12 @@ esphome upload esphome/hvv-cyd.local.yaml
 
 Für OTA an den letzten Befehl `--device hvv-cyd.local` oder die Geräte-IP
 anhängen. Prüfe nach dem Upload die API und die Abfahrten wie oben.
+
+Für das [Guition JC3248W535](#guition-jc3248w535) gelten dieselben Schritte
+mit `hvv-jc3248w535` statt `hvv-cyd`, also mit
+`esphome/hvv-jc3248w535.local.yaml` und für OTA
+`--device hvv-jc3248w535.local`. Die erste Installation muss per USB
+erfolgen, weil das Profil die Partitionen für 16 MB Flash anlegt.
 
 Für `hvv-direct` `backend_url` auf die HTTPS-Adresse des Backends mit dem Pfad
 `/api/esphome` setzen und den zufälligen CYD-Schlüssel aus der
@@ -280,6 +287,41 @@ eigenes Layout nötig.
 
 Die DejaVu-Schriften liegen samt Lizenz im Repository; das Gerät
 benötigt dafür im Betrieb keinen Zugriff.
+
+### Guition JC3248W535
+
+Das Profil `hvv-jc3248w535` zielt auf das Guition JC3248W535: ein ESP32-S3 mit
+16 MB Flash und 8 MB Octal-PSRAM sowie ein integriertes 3,5-Zoll-IPS-Display
+mit 320×480 Pixeln und dem Controller AXS15231B, angeschlossen über QSPI.
+Das Hardwareprofil `boards/jc3248w535.yaml` verwendet das Board-Modell
+`JC3248W535` des ESPHome-Treibers `mipi_spi`. Es setzt Auflösung, CS-Pin und
+Initialisierung des Controllers und verlangt PSRAM; der Bildspeicher liegt
+vollständig mit 16 Bit Farbtiefe im PSRAM.
+
+| Signal | GPIO |
+|---|---:|
+| QSPI CLK | 47 |
+| QSPI D0–D3 | 21, 48, 40, 39 |
+| Display CS (aus dem ESPHome-Modell) | 45 |
+| Backlight PWM | 1 |
+| Touch I²C SDA / SCL (nicht verwendet) | 4 / 8 |
+
+Der AXS15231B kann die Achsen nicht tauschen. ESPHome dreht das Bild deshalb
+per Software ins Querformat (`display_rotation: '90'`). Für eine um 180°
+gedrehte Montage `display_rotation: '270'` in der eigenen
+`hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen wird nicht
+verwendet; die Abfahrtsanzeige läuft als reine Anzeige.
+
+Grenzen dieses Profils:
+
+- Das Layout ist für 320×240 Pixel gebaut und wird nicht skaliert. Auf
+  480×320 bleiben die fünf Abfahrtszeilen erhalten, die Zielangabe wird wie
+  beim CYD gekürzt, und zwischen Ziel und Abfahrtszeit bleibt Platz frei.
+- Es gibt Berichte, dass einzelne Chargen des AXS15231B Befehle für
+  Teilbereiche des Bildes ignorieren. Bildfehler oder ein versetztes Bild nach
+  einigen Minuten Laufzeit deuten darauf hin.
+- Das Profil ist mit ESPHome validiert und gebaut, aber noch nicht an einem
+  echten Board getestet.
 
 ## Darstellung auf dem Display
 
@@ -436,7 +478,7 @@ Vor dem produktiven Einsatz am konkreten Gerät prüfen:
 5. Nachtbeginn/-ende und Rückkehr nach einer Nacht ohne Verbindung.
 
 Die CI prüft die Protokoll- und Darstellungslogik der Firmware auf dem Host,
-validiert alle fünf ESPHome-Profile und baut ihre Firmware. Das ersetzt keinen
+validiert alle sechs ESPHome-Profile und baut ihre Firmware. Das ersetzt keinen
 Flash- und Sichttest des tatsächlich verwendeten Displays.
 
 Offizielle Referenzen: [Compose env_file](https://docs.docker.com/reference/compose-file/services/#env_file),

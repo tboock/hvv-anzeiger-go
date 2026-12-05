@@ -92,7 +92,7 @@ Je nach Änderung kommen weitere Prüfungen hinzu:
 - Anzeigedaten oder `esphome/hvv_board.h`: `make firmware`, die Host-Tests der
   Firmware. Sie brauchen einen C++17-Compiler und ArduinoJson v7.4.3, dessen
   Verzeichnis `src` die Variable `HVV_ARDUINOJSON` nennt.
-- ESPHome-Profile: `make esphome` prüft alle fünf Profile in einer isolierten
+- ESPHome-Profile: `make esphome` prüft alle sechs Profile in einer isolierten
   Kopie ohne eigene Geheimnisse; mit `ARGS="--compile <Profil>"` wird ein
   Profil zusätzlich gebaut. Dafür muss ESPHome installiert sein.
 - `Dockerfile` oder Compose-Dateien: `make image`, `make compose-config` und
