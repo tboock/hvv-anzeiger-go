@@ -5,6 +5,10 @@ substitutions:
   # The AXS15231B cannot swap axes, so ESPHome rotates the image in software.
   display_rotation: '90'
 
+packages:
+  # The board draws the layout scaled to 480x320 and needs the larger fonts.
+  fonts: !include ../packages/fonts-large.yaml
+
 esp32:
   board: esp32-s3-devkitc-1
   flash_size: 16MB
@@ -45,4 +49,4 @@ display:
     update_interval: 1s
     lambda: |-
       hvv_board.draw(it, id(hvv_font), id(hvv_small_font), millis(),
-                     id(hvv_display_enabled));
+                     id(hvv_display_enabled), true);

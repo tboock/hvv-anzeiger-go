@@ -1,0 +1,72 @@
+# Larger fonts for the scaled layout of Board::draw (esphome/hvv_board.h).
+# A board that calls draw(..., true) on a 480x320 display includes this
+# package. At the scale 4/3 the layout asks for these sizes in addition to
+# the ones packages/core.yaml registers; a size that no package registers
+# falls back to the next smaller one.
+esphome:
+  on_boot:
+    - priority: 800
+      then:
+        - lambda: |-
+            hvv::board_fonts.regular[19] = id(hvv_regular_19);
+            hvv::board_fonts.regular[20] = id(hvv_regular_20);
+            hvv::board_fonts.regular[21] = id(hvv_regular_21);
+            hvv::board_fonts.regular[22] = id(hvv_regular_22);
+            hvv::board_fonts.regular[23] = id(hvv_regular_23);
+            hvv::board_fonts.regular[24] = id(hvv_regular_24);
+            hvv::board_fonts.bold[23] = id(hvv_bold_23);
+            hvv::board_fonts.bold[24] = id(hvv_bold_24);
+            hvv::board_fonts.bold[29] = id(hvv_bold_29);
+            hvv::board_fonts.bold[33] = id(hvv_bold_33);
+
+font:
+  - file: fonts/DejaVuSans.ttf
+    id: hvv_regular_19
+    size: 19
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans.ttf
+    id: hvv_regular_20
+    size: 20
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans.ttf
+    id: hvv_regular_21
+    size: 21
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans.ttf
+    id: hvv_regular_22
+    size: 22
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans.ttf
+    id: hvv_regular_23
+    size: 23
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans.ttf
+    id: hvv_regular_24
+    size: 24
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans-Bold.ttf
+    id: hvv_bold_23
+    size: 23
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans-Bold.ttf
+    id: hvv_bold_24
+    size: 24
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans-Bold.ttf
+    id: hvv_bold_29
+    size: 29
+    bpp: 4
+    glyphs: ${hvv_glyphs}
+  - file: fonts/DejaVuSans-Bold.ttf
+    id: hvv_bold_33
+    size: 33
+    bpp: 4
+    glyphs: ${hvv_glyphs}
