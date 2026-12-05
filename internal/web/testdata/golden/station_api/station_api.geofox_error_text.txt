@@ -1,0 +1,42 @@
+# station_api.geofox_error_text
+# Geofox error mapping: returnCode ERROR_TEXT.
+
+== 1. GET /api/stations?q=Weis
+status: 400
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weis","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": [],
+    "error": "Fixture: Name zu kurz"
+  }
+
+== 2. GET /api/lines?station_id=Master%3A82039
+status: 400
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "lines": [],
+    "error": "Fixture: Name zu kurz"
+  }
+
+== 3. GET /api/line-routes?station_id=Master%3A82039&line_id=line%3A186
+status: 400
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "routes": [],
+    "error": "Fixture: Name zu kurz"
+  }
+
+== 4. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186
+status: 400
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "stations": [],
+    "error": "Fixture: Name zu kurz"
+  }

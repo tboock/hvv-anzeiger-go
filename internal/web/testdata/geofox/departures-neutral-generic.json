@@ -1,0 +1,72 @@
+{
+  "returnCode": "OK",
+  "departures": [
+    {
+      "line": {
+        "name": "IC 2310",
+        "direction": "Westerland (Sylt)",
+        "type": {
+          "simpleType": "ZUG"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 40,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "U5",
+        "direction": "Bramfeld",
+        "type": {
+          "simpleType": "UBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 45,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "S21",
+        "direction": "Aumühle",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 51,
+      "delay": -60
+    },
+    {
+      "line": {
+        "name": "112",
+        "direction": "Osdorf <Born> & \"Co\""
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 125,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "AST 7",
+        "direction": "Rufbus Rissen",
+        "type": {
+          "simpleType": "AST"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 200,
+      "delay": 0
+    }
+  ]
+}

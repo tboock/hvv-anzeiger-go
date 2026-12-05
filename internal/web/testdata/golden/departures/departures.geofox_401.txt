@@ -1,0 +1,114 @@
+# departures.geofox_401
+# Geofox rejects the credentials (HTTP 401), no earlier data.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [],
+    "error": "Geofox-Anmeldung fehlgeschlagen.",
+    "data_age_seconds": null,
+    "last_updated_label": "Noch kein erfolgreicher Abruf",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 30,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Geofox-Anmeldung fehlgeschlagen.",
+    "board_html": "see below",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+board_html:
+  <div class="empty">
+    "Keine passende Abfahrt verfügbar."
+
+== 2. GET /api/departures
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [],
+    "error": "Geofox-Anmeldung fehlgeschlagen.",
+    "data_age_seconds": null,
+    "last_updated_label": "Noch kein erfolgreicher Abruf",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 30,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Geofox-Anmeldung fehlgeschlagen.",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+
+== 3. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/abfahrten-6b5c3fccc550.txt
+  title: "Abfahrten · HVV-Anzeiger"
+  notice: "Geofox-Anmeldung fehlgeschlagen."
+
+== 4. GET /display
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/displaymodus-5f57302e9599.txt
+  title: "Displaymodus · HVV-Anzeiger"
+  body class: "display-page"
+
+== 5. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "unavailable",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "night_shutdown": false,
+    "departures": [],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"unavailable\",\"valid_for_seconds\":0,\"time_mode\":\"countdown\",\"minute_unit\":\"min\",\"departures\":[]}"
+  }
+
+== 6. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "unavailable",
+    "valid_for_seconds": 0,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": []
+  }
+
+== 7. GET /api/display
+note: Second failure after the first backoff.
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [],
+    "error": "Geofox-Anmeldung fehlgeschlagen.",
+    "data_age_seconds": null,
+    "last_updated_label": "Noch kein erfolgreicher Abruf",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 60,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Geofox-Anmeldung fehlgeschlagen.",
+    "board_html": "see below",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+board_html:
+  <div class="empty">
+    "Keine passende Abfahrt verfügbar."

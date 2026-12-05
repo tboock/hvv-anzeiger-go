@@ -1,0 +1,18 @@
+# settings.post.api_max_departures
+# api.max_departures out of range.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weistritzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Recknitzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: api.max_departures muss zwischen 1 und 5 liegen"
+  marker api.max_departures: "api.max_departures muss zwischen 1 und 5 liegen"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

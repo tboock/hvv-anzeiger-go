@@ -1,0 +1,406 @@
+# departures.fresh.neutral_generic
+# Line style families 'neutral_generic': departure_time, station labels hidden.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [
+      {
+        "line": "IC 2310",
+        "product": "ZUG",
+        "destination": "Westerland (Sylt)",
+        "station": "",
+        "time": "12:40",
+        "departure_time": "2026-07-27T12:40:00+02:00",
+        "display_time": "12:40",
+        "minutes": 40,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U5",
+        "product": "UBAHN",
+        "destination": "Bramfeld",
+        "station": "",
+        "time": "12:45",
+        "departure_time": "2026-07-27T12:45:00+02:00",
+        "display_time": "12:45",
+        "minutes": 45,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "S21",
+        "product": "SBAHN",
+        "destination": "Aumühle",
+        "station": "",
+        "time": "12:50",
+        "departure_time": "2026-07-27T12:50:00+02:00",
+        "display_time": "12:50",
+        "minutes": 50,
+        "time_mode": "departure_time",
+        "delay_seconds": -60,
+        "cancelled": false
+      },
+      {
+        "line": "112",
+        "product": "UNKNOWN",
+        "destination": "Osdorf <Born> & \"Co\"",
+        "station": "",
+        "time": "14:05",
+        "departure_time": "2026-07-27T14:05:00+02:00",
+        "display_time": "14:05",
+        "minutes": 125,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "AST 7",
+        "product": "AST",
+        "destination": "Rufbus Rissen",
+        "station": "",
+        "time": "15:20",
+        "departure_time": "2026-07-27T15:20:00+02:00",
+        "display_time": "15:20",
+        "minutes": 200,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "board_html": "see below",
+    "signal": "[[\"S21\", \"Aum\\u00fchle\", \"12:50\", -60, false]]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 1 Verspätungen."
+  }
+board_html:
+  <ul class="departure-list">
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-neutral">
+          <span class="sr-only">
+            "Linie"
+          "IC 2310"
+        <div class="station">
+      <div class="destination">
+        "Westerland (Sylt)"
+      <div class="time ">
+        <time datetime="2026-07-27T12:40:00+02:00">
+          "12:40"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u1">
+          <span class="sr-only">
+            "Linie"
+          "U5"
+        <div class="station">
+      <div class="destination">
+        "Bramfeld"
+      <div class="time ">
+        <time datetime="2026-07-27T12:45:00+02:00">
+          "12:45"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-sbahn">
+          <span class="sr-only">
+            "Linie"
+          "S21"
+        <div class="station">
+      <div class="destination">
+        "Aumühle"
+      <div class="time ">
+        <time datetime="2026-07-27T12:50:00+02:00">
+          "12:50"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-bus">
+          <span class="sr-only">
+            "Linie"
+          "112"
+        <div class="station">
+      <div class="destination">
+        "Osdorf <Born> & \"Co\""
+      <div class="time ">
+        <time datetime="2026-07-27T14:05:00+02:00">
+          "14:05"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-neutral">
+          <span class="sr-only">
+            "Linie"
+          "AST 7"
+        <div class="station">
+      <div class="destination">
+        "Rufbus Rissen"
+      <div class="time ">
+        <time datetime="2026-07-27T15:20:00+02:00">
+          "15:20"
+
+== 2. GET /api/departures
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [
+      {
+        "line": "IC 2310",
+        "product": "ZUG",
+        "destination": "Westerland (Sylt)",
+        "station": "",
+        "time": "12:40",
+        "departure_time": "2026-07-27T12:40:00+02:00",
+        "display_time": "12:40",
+        "minutes": 40,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U5",
+        "product": "UBAHN",
+        "destination": "Bramfeld",
+        "station": "",
+        "time": "12:45",
+        "departure_time": "2026-07-27T12:45:00+02:00",
+        "display_time": "12:45",
+        "minutes": 45,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "S21",
+        "product": "SBAHN",
+        "destination": "Aumühle",
+        "station": "",
+        "time": "12:50",
+        "departure_time": "2026-07-27T12:50:00+02:00",
+        "display_time": "12:50",
+        "minutes": 50,
+        "time_mode": "departure_time",
+        "delay_seconds": -60,
+        "cancelled": false
+      },
+      {
+        "line": "112",
+        "product": "UNKNOWN",
+        "destination": "Osdorf <Born> & \"Co\"",
+        "station": "",
+        "time": "14:05",
+        "departure_time": "2026-07-27T14:05:00+02:00",
+        "display_time": "14:05",
+        "minutes": 125,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "AST 7",
+        "product": "AST",
+        "destination": "Rufbus Rissen",
+        "station": "",
+        "time": "15:20",
+        "departure_time": "2026-07-27T15:20:00+02:00",
+        "display_time": "15:20",
+        "minutes": 200,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:00:00",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "state": "Daten aktuell.",
+    "signal": "[[\"S21\", \"Aum\\u00fchle\", \"12:50\", -60, false]]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 1 Verspätungen."
+  }
+
+== 3. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/abfahrten-b285c64935ad.txt
+  title: "Abfahrten · HVV-Anzeiger"
+
+== 4. GET /display
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/displaymodus-8ba15426f1ed.txt
+  title: "Displaymodus · HVV-Anzeiger"
+  body class: "display-page"
+
+== 5. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "ok",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": "2026-07-27T12:00:00+02:00",
+    "data_age_seconds": 0,
+    "stale": false,
+    "night_shutdown": false,
+    "departures": [
+      {
+        "line": "IC 2310",
+        "product": "ZUG",
+        "destination": "Westerland (Sylt)",
+        "station": "",
+        "time": "12:40",
+        "departure_time": "2026-07-27T12:40:00+02:00",
+        "display_time": "12:40",
+        "minutes": 40,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "U5",
+        "product": "UBAHN",
+        "destination": "Bramfeld",
+        "station": "",
+        "time": "12:45",
+        "departure_time": "2026-07-27T12:45:00+02:00",
+        "display_time": "12:45",
+        "minutes": 45,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "S21",
+        "product": "SBAHN",
+        "destination": "Aumühle",
+        "station": "",
+        "time": "12:50",
+        "departure_time": "2026-07-27T12:50:00+02:00",
+        "display_time": "12:50",
+        "minutes": 50,
+        "time_mode": "departure_time",
+        "delay_seconds": -60,
+        "cancelled": false
+      },
+      {
+        "line": "112",
+        "product": "UNKNOWN",
+        "destination": "Osdorf <Born> & \"Co\"",
+        "station": "",
+        "time": "14:05",
+        "departure_time": "2026-07-27T14:05:00+02:00",
+        "display_time": "14:05",
+        "minutes": 125,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      },
+      {
+        "line": "AST 7",
+        "product": "AST",
+        "destination": "Rufbus Rissen",
+        "station": "",
+        "time": "15:20",
+        "departure_time": "2026-07-27T15:20:00+02:00",
+        "display_time": "15:20",
+        "minutes": 200,
+        "time_mode": "departure_time",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"ok\",\"valid_for_seconds\":300,\"time_mode\":\"departure_time\",\"minute_unit\":\"m\",\"departures\":[{\"line\":\"IC 2310\",\"destination\":\"Westerland (Sylt)\",\"station\":\"\",\"time\":\"12:40\",\"departure_epoch\":1785148800,\"cancelled\":false,\"delay_seconds\":0,\"background\":5858158,\"foreground\":16777215,\"shape\":\"rounded\"},{\"line\":\"U5\",\"destination\":\"Bramfeld\",\"station\":\"\",\"time\":\"12:45\",\"departure_epoch\":1785149100,\"cancelled\":false,\"delay_seconds\":0,\"background\":1930680,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"S21\",\"destination\":\"Aumühle\",\"station\":\"\",\"time\":\"12:50\",\"departure_epoch\":1785149400,\"cancelled\":false,\"delay_seconds\":-60,\"background\":1475655,\"foreground\":16777215,\"shape\":\"circle\"},{\"line\":\"112\",\"destination\":\"Osdorf <Born> & \\\"Co\\\"\",\"station\":\"\",\"time\":\"14:05\",\"departure_epoch\":1785153900,\"cancelled\":false,\"delay_seconds\":0,\"background\":13970223,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"AST 7\",\"destination\":\"Rufbus Rissen\",\"station\":\"\",\"time\":\"15:20\",\"departure_epoch\":1785158400,\"cancelled\":false,\"delay_seconds\":0,\"background\":5858158,\"foreground\":16777215,\"shape\":\"rounded\"}]}"
+  }
+
+== 6. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "departure_time",
+    "minute_unit": "m",
+    "departures": [
+      {
+        "line": "IC 2310",
+        "destination": "Westerland (Sylt)",
+        "station": "",
+        "time": "12:40",
+        "departure_epoch": 1785148800,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 5858158,
+        "foreground": 16777215,
+        "shape": "rounded"
+      },
+      {
+        "line": "U5",
+        "destination": "Bramfeld",
+        "station": "",
+        "time": "12:45",
+        "departure_epoch": 1785149100,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 1930680,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "S21",
+        "destination": "Aumühle",
+        "station": "",
+        "time": "12:50",
+        "departure_epoch": 1785149400,
+        "cancelled": false,
+        "delay_seconds": -60,
+        "background": 1475655,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "112",
+        "destination": "Osdorf <Born> & \"Co\"",
+        "station": "",
+        "time": "14:05",
+        "departure_epoch": 1785153900,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "AST 7",
+        "destination": "Rufbus Rissen",
+        "station": "",
+        "time": "15:20",
+        "departure_epoch": 1785158400,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 5858158,
+        "foreground": 16777215,
+        "shape": "rounded"
+      }
+    ]
+  }

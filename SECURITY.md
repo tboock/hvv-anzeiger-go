@@ -4,23 +4,13 @@
 
 | Version | Unterstützt |
 |---|---|
-| `V1` (veröffentlicht am 10. August 2026) | Nein |
-| `V2` (veröffentlicht am 18. August 2026) | Ja |
-| `V2.1` (veröffentlicht am 18. August 2026) | Ja |
-| `V2.2` (veröffentlicht am 23. August 2026) | Ja |
-| `V2.2.1` und `V2.2.2` (veröffentlicht am 23. August 2026) | Ja |
-| `V2.3.0` (veröffentlicht am 13. Oktober 2026) | Ja |
-| `V2.4.0` (veröffentlicht am 24. Oktober 2026) | Ja |
-| `V2.5.0` (veröffentlicht am 14. November 2026) | Ja |
-| `V2.6.0` (veröffentlicht am 14. November 2026) | Ja |
-| `V2.7.0` (veröffentlicht am 17. November 2026) | Ja |
-| `V3.0.1` (veröffentlicht am 20. November 2026) | Ja |
-| `V3.0.0` | Ja |
+| `v0.1.x` (noch nicht veröffentlicht) | Ja, ab Veröffentlichung |
 | `main` (Entwicklungsstand) | Ja, sofern nicht anders angegeben |
 
-Die aktuelle Veröffentlichung ist
-[`V3.0.1`](https://github.com/Ben1991/hvv-anzeiger/releases/tag/V3.0.1).
-V1 bleibt als nicht mehr unterstützte Veröffentlichung dokumentiert.
+Dieses Repository ist ein Fork mit eigener Versionszählung. Die Versionen
+`V1` bis `V3.0.1` stammen aus dem Ursprungsprojekt
+[Ben1991/hvv-anzeiger](https://github.com/Ben1991/hvv-anzeiger/releases) und
+werden hier nicht unterstützt.
 Sicherheitskorrekturen werden für die in der Tabelle unterstützten Versionen und
 den aktuellen Stand von `main` bereitgestellt, soweit die jeweilige Korrektur auf
 diese Versionen anwendbar ist.
@@ -29,12 +19,18 @@ unterstützt.
 
 ## Abgedeckte Systeme
 
-Die Richtlinie umfasst den Python-Dienst auf Raspberry Pi und Linux-/NAS-Hosts,
-die ESPHome-Firmware für CYD und externe Displays sowie die mitgelieferte
-HVV-Integration und das REST-Paket für Home Assistant.
+Die Richtlinie umfasst das Backend im Container, die ESPHome-Firmware für CYD
+und externe Displays sowie die mitgelieferte HVV-Integration und das
+REST-Paket für Home Assistant.
 
-- Der Pi-/Container-Webdienst schützt lokale Konfiguration und Verwaltungszugriffe
-  mit Authentifizierung und TLS. Home Assistant prüft das Zertifikat des Backends.
+- Der Webdienst des Backends schützt Konfiguration und Verwaltungszugriffe mit
+  Authentifizierung. Aus dem Netz ist er nur über HTTPS erreichbar: entweder
+  spricht das Backend selbst TLS mit eigenem Zertifikat, oder ein
+  Reverse-Proxy davor übernimmt TLS. Unverschlüsselt spricht das Backend an
+  einer Netzadresse nur mit dem ausdrücklichen Schalter `--plain_http`, der
+  für die Strecke zwischen Proxy und Backend gedacht ist. Die mitgelieferten
+  Compose-Dateien veröffentlichen diesen Port nie im Netz. Home Assistant
+  prüft das Zertifikat.
 - Das eigenständige CYD ruft Geofox per HTTPS mit Zertifikatsprüfung ab. Die
   lokale ESPHome-API und OTA-Updates verwenden die konfigurierte Verschlüsselung.
 - Geofox- und WLAN-Zugangsdaten, API-Schlüssel und TLS-Privatschlüssel gehören
@@ -49,7 +45,7 @@ Diskussion oder einem Pull Request veröffentlichen. Stattdessen auf der
 GitHub-Seite dieses Repositorys unter **Security → Advisories → Report a
 vulnerability** einen privaten Bericht erstellen:
 
-<https://github.com/Ben1991/hvv-anzeiger/security/advisories/new>
+<https://github.com/tboock/hvv-anzeiger-go/security/advisories/new>
 
 Der Bericht sollte enthalten:
 
@@ -86,4 +82,4 @@ Fehler in Geofox, HVV-Daten oder fremder Hardware liegen außerhalb der Kontroll
 dieses Projekts. Sicherheitsprobleme dieser Anbieter bitte zusätzlich über deren
 offizielle Meldewege melden. Normale Programmfehler ohne Sicherheitsauswirkung
 gehören in ein öffentliches
-[GitHub-Issue](https://github.com/Ben1991/hvv-anzeiger/issues/new).
+[GitHub-Issue](https://github.com/tboock/hvv-anzeiger-go/issues/new).

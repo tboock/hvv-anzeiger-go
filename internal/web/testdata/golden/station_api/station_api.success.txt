@@ -1,0 +1,290 @@
+# station_api.success
+# Station search, lines, route options and target stations.
+
+== 1. GET /api/stations?q=Weis&city=Hamburg
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weis","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": [
+      {
+        "name": "Weistritzstraße",
+        "city": "Hamburg",
+        "id": "Master:82039",
+        "combinedName": "Hamburg, Weistritzstraße",
+        "serviceTypes": [
+          "bus"
+        ]
+      }
+    ]
+  }
+
+== 2. GET /api/stations?q=Weistritzstra%C3%9Fe
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weistritzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": [
+      {
+        "name": "Weistritzstraße",
+        "city": "Hamburg",
+        "id": "Master:82039",
+        "combinedName": "Hamburg, Weistritzstraße",
+        "serviceTypes": [
+          "bus"
+        ]
+      }
+    ]
+  }
+
+== 3. GET /api/stations?q=hauptbahnhof&city=Hamburg
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"hauptbahnhof","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": [
+      {
+        "name": "Hauptbahnhof Süd",
+        "city": "Hamburg",
+        "id": "Master:9910910",
+        "combinedName": "Hamburg, Hauptbahnhof Süd",
+        "serviceTypes": [
+          "u",
+          "bus"
+        ]
+      },
+      {
+        "name": "Hauptbahnhof Nord",
+        "city": "Hamburg",
+        "id": "Master:9910950",
+        "combinedName": "Hamburg, Hauptbahnhof Nord",
+        "serviceTypes": [
+          "u"
+        ]
+      }
+    ]
+  }
+
+== 4. GET /api/stations?q=zz
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"zz","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": []
+  }
+
+== 5. GET /api/stations?q=%20Weis%20&city=
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weis","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+json:
+  {
+    "stations": [
+      {
+        "name": "Weistritzstraße",
+        "city": "Hamburg",
+        "id": "Master:82039",
+        "combinedName": "Hamburg, Weistritzstraße",
+        "serviceTypes": [
+          "bus"
+        ]
+      }
+    ]
+  }
+
+== 6. GET /api/lines?station_id=Master%3A82039
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "lines": [
+      {
+        "id": "line:186",
+        "name": "186",
+        "product": "BUS",
+        "productLabel": "Bus",
+        "carrier": "VHH"
+      },
+      {
+        "id": "line:184",
+        "name": "184",
+        "product": "BUS",
+        "productLabel": "Bus",
+        "carrier": "VHH"
+      },
+      {
+        "id": "line:384",
+        "name": "384",
+        "product": "STADTBUS",
+        "productLabel": "Stadtbus",
+        "carrier": "Verkehrsbetriebe Hamburg-Holstein GmbH"
+      },
+      {
+        "id": "line:odd",
+        "name": "Sonderfahrt <Test> & Co",
+        "product": "UNKNOWN",
+        "productLabel": "Unbekanntes Verkehrsmittel",
+        "carrier": ""
+      }
+    ]
+  }
+
+== 7. GET /api/lines?station_id=Master%3A82015
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "lines": [
+      {
+        "id": "line:21",
+        "name": "21",
+        "product": "METROBUS",
+        "productLabel": "MetroBus",
+        "carrier": "HOCHBAHN"
+      }
+    ]
+  }
+
+== 8. GET /api/lines?station_id=Master%3A404
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "lines": []
+  }
+
+== 9. GET /api/line-routes?station_id=Master%3A82039&line_id=line%3A186
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "routes": [
+      {
+        "label": "Richtung S Othmarschen",
+        "stationIds": [
+          "Master:1",
+          "Master:2"
+        ],
+        "stations": [
+          {
+            "id": "Master:1",
+            "name": "Rugenbarg (Nord)"
+          },
+          {
+            "id": "Master:2",
+            "name": "S Othmarschen"
+          }
+        ]
+      },
+      {
+        "label": "Richtung Schenefelder Platz",
+        "stationIds": [
+          "Master:90001"
+        ],
+        "stations": [
+          {
+            "id": "Master:90001",
+            "name": "Schenefelder Platz"
+          }
+        ]
+      },
+      {
+        "label": "Richtung Rugenbarg (Nord)",
+        "stationIds": [
+          "Master:1"
+        ],
+        "stations": [
+          {
+            "id": "Master:1",
+            "name": "Rugenbarg (Nord)"
+          }
+        ]
+      }
+    ]
+  }
+
+== 10. GET /api/line-routes?station_id=Master%3A82015&line_id=line%3A21
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "routes": [
+      {
+        "label": "Richtung U Niendorf Nord",
+        "stationIds": [
+          "Master:6",
+          "Master:7"
+        ],
+        "stations": [
+          {
+            "id": "Master:6",
+            "name": "U Niendorf Markt"
+          },
+          {
+            "id": "Master:7",
+            "name": "U Niendorf Nord"
+          }
+        ]
+      }
+    ]
+  }
+
+== 11. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [
+      {
+        "id": "Master:1",
+        "name": "Rugenbarg (Nord)"
+      },
+      {
+        "id": "Master:2",
+        "name": "S Othmarschen"
+      },
+      {
+        "id": "Master:90001",
+        "name": "Schenefelder Platz"
+      }
+    ]
+  }
+
+== 12. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=OTHMAR
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [
+      {
+        "id": "Master:2",
+        "name": "S Othmarschen"
+      }
+    ]
+  }
+
+== 13. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=zzz
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": []
+  }
+
+== 14. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3Aodd
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [
+      {
+        "id": "Master:8",
+        "name": "Flughafen <Vorfeld>"
+      }
+    ]
+  }

@@ -1,0 +1,232 @@
+[
+ {
+  "in": "BUS",
+  "label": "Bus",
+  "product": "BUS"
+ },
+ {
+  "in": "bus",
+  "label": "Bus",
+  "product": "BUS"
+ },
+ {
+  "in": " Metro-Bus ",
+  "label": "MetroBus",
+  "product": "METROBUS"
+ },
+ {
+  "in": "metro bus",
+  "label": "MetroBus",
+  "product": "METROBUS"
+ },
+ {
+  "in": "METRO_BUS",
+  "label": "MetroBus",
+  "product": "METROBUS"
+ },
+ {
+  "in": "X_PRESS_BUS",
+  "label": "XpressBus",
+  "product": "XPRESSBUS"
+ },
+ {
+  "in": "UBAHN",
+  "label": "U-Bahn",
+  "product": "UBAHN"
+ },
+ {
+  "in": "u-bahn",
+  "label": "U-Bahn",
+  "product": "UBAHN"
+ },
+ {
+  "in": "SBAHN",
+  "label": "S-Bahn",
+  "product": "SBAHN"
+ },
+ {
+  "in": "ABAHN",
+  "label": "A-Bahn",
+  "product": "ABAHN"
+ },
+ {
+  "in": "AKN",
+  "label": "AKN",
+  "product": "AKN"
+ },
+ {
+  "in": "RBAHN",
+  "label": "Regionalbahn",
+  "product": "RBAHN"
+ },
+ {
+  "in": "FBAHN",
+  "label": "Fernbahn",
+  "product": "FBAHN"
+ },
+ {
+  "in": "ZUG",
+  "label": "Bahn",
+  "product": "ZUG"
+ },
+ {
+  "in": "TRAIN",
+  "label": "Bahn",
+  "product": "TRAIN"
+ },
+ {
+  "in": "STADTBUS",
+  "label": "Stadtbus",
+  "product": "STADTBUS"
+ },
+ {
+  "in": "REGIONALBUS",
+  "label": "Regionalbus",
+  "product": "REGIONALBUS"
+ },
+ {
+  "in": "SCHNELLBUS",
+  "label": "SchnellBus",
+  "product": "SCHNELLBUS"
+ },
+ {
+  "in": "NACHTBUS",
+  "label": "NachtBus",
+  "product": "NACHTBUS"
+ },
+ {
+  "in": "XPRESSBUS",
+  "label": "XpressBus",
+  "product": "XPRESSBUS"
+ },
+ {
+  "in": "AST",
+  "label": "Anruf-Sammeltaxi",
+  "product": "AST"
+ },
+ {
+  "in": "SCHIFF",
+  "label": "Fähre",
+  "product": "SCHIFF"
+ },
+ {
+  "in": "FAEHRE",
+  "label": "Fähre",
+  "product": "FAEHRE"
+ },
+ {
+  "in": "Fähre",
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": "",
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": "not-a-real-type",
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": "UNKNOWN",
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": {
+   "simpleType": "BUS"
+  },
+  "label": "Bus",
+  "product": "BUS"
+ },
+ {
+  "in": {
+   "simpleType": "",
+   "vehicleType": "SBAHN"
+  },
+  "label": "S-Bahn",
+  "product": "SBAHN"
+ },
+ {
+  "in": {
+   "shortInfo": "Schiff",
+   "vehicleType": ""
+  },
+  "label": "Fähre",
+  "product": "SCHIFF"
+ },
+ {
+  "in": {
+   "shortInfo": "A S T"
+  },
+  "label": "Anruf-Sammeltaxi",
+  "product": "AST"
+ },
+ {
+  "in": {
+   "simpleType": "Hubschrauber",
+   "vehicleType": "BUS"
+  },
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": {},
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": {
+   "other": "BUS"
+  },
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": null,
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": 0,
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": 7,
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": true,
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": false,
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": [],
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": [
+   "BUS"
+  ],
+  "label": "Unbekanntes Verkehrsmittel",
+  "product": "UNKNOWN"
+ },
+ {
+  "in": {
+   "simpleType": null,
+   "vehicleType": "ZUG"
+  },
+  "label": "Bahn",
+  "product": "ZUG"
+ }
+]

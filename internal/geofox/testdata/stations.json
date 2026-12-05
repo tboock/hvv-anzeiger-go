@@ -1,0 +1,774 @@
+[
+ {
+  "city": "Hamburg",
+  "name": "service types",
+  "query": "Jungfernstieg",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Jungfernstieg\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Jungfernstieg\", \"serviceTypes\": [\"BUS\", \"UBAHN\", \"SBAHN\"]}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Jungfernstieg",
+    "id": "Master:1",
+    "name": "Jungfernstieg",
+    "serviceTypes": [
+     "BUS",
+     "UBAHN",
+     "SBAHN"
+    ]
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Jungfernstieg",
+     "id": "Master:1",
+     "name": "Jungfernstieg",
+     "serviceTypes": [
+      "BUS",
+      "UBAHN",
+      "SBAHN"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "ambiguous exact",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt (Nord)\"}]}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Markt ist nicht eindeutig (Hamburg, Markt, Hamburg, Markt (Nord)); bitte auswählen.",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt (Nord)",
+     "id": "Master:2",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "unique exact beats partial",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Marktplatz\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Marktplatz\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt",
+    "id": "Master:1",
+    "name": "Markt",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "exact with other city is excluded",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Kiel\", \"combinedName\": \"Kiel, Markt\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt",
+    "id": "Master:2",
+    "name": "Markt",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt",
+     "id": "Master:2",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "exact without city counts",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"combinedName\": \"Markt\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Markt\", \"city\": \"\", \"combinedName\": \"Markt 2\"}]}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Markt ist nicht eindeutig (Markt, Markt 2); bitte auswählen.",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Markt",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Markt 2",
+     "id": "Master:2",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "HAMBURG",
+  "name": "city spelling variants",
+  "query": "Recknitzstrasse",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:82015\", \"name\": \"Recknitzstraße\", \"city\": \"hamburg\", \"combinedName\": \"Recknitzstraße\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "hamburg",
+    "combinedName": "Recknitzstraße",
+    "id": "Master:82015",
+    "name": "Recknitzstraße",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "hamburg",
+     "combinedName": "Recknitzstraße",
+     "id": "Master:82015",
+     "name": "Recknitzstraße",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "address is not a station",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"ADDRESS\", \"id\": \"Address:1\", \"name\": \"Markt\"}]}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Hamburg, Markt wurde nicht gefunden",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": []
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "combined name fallback",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"combinedName\": \"Hamburg, Markt Nord\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt Nord",
+    "id": "Master:1",
+    "name": "Markt",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt Nord",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "combined name fallback several",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Marktplatz\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Marktplatz\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Alter Markt\", \"city\": \"Kiel\", \"combinedName\": \"Kiel, Alter Markt\"}, {\"type\": \"STATION\", \"id\": \"Master:3\", \"name\": \"Bahnhof\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Bahnhof\"}]}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Markt ist nicht eindeutig (Hamburg, Marktplatz, Kiel, Alter Markt); bitte auswählen.",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Marktplatz",
+     "id": "Master:1",
+     "name": "Marktplatz",
+     "serviceTypes": []
+    },
+    {
+     "city": "Kiel",
+     "combinedName": "Kiel, Alter Markt",
+     "id": "Master:2",
+     "name": "Alter Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "no candidates",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": []}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Hamburg, Markt wurde nicht gefunden",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": []
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "results missing",
+  "query": "Markt",
+  "response": "{\"returnCode\":\"OK\"}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Hamburg, Markt wurde nicht gefunden",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": []
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "results null",
+  "query": "Markt",
+  "response": "{\"returnCode\":\"OK\",\"results\":null}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Hamburg, Markt wurde nicht gefunden",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": []
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "results invalid",
+  "query": "Markt",
+  "response": "{\"returnCode\":\"OK\",\"results\":\"invalid\"}",
+  "want": {
+   "error": {
+    "http_status": 0,
+    "kind": "technical",
+    "message": "Geofox liefert keine gültige Haltestellenliste",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "technical",
+    "message": "Geofox liefert keine gültige Haltestellenliste",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": []
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "ignores entries without id or type",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [\"text\", null, 5, {\"type\": \"STATION\", \"name\": \"Markt\"}, {\"type\": \"STATION\", \"id\": \"\", \"name\": \"Markt\"}, {\"id\": \"Master:3\", \"name\": \"Markt\"}, {\"type\": \"station\", \"id\": \"Master:4\", \"name\": \"Markt\"}, {\"type\": \"STATION\", \"id\": \"Master:5\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt",
+    "id": "Master:5",
+    "name": "Markt",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt",
+     "id": "Master:5",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "sanitizes and truncates",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"  Master:1\\n\", \"name\": \" Markt\\t\", \"city\": \"Ham\\u0000burg \", \"combinedName\": \"Hamburg,\\nMarkt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"serviceTypes\": [\"BUS\", \"\", \"  U BAHN  \", \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"line\\nbreak\"]}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Ham burg",
+    "combinedName": "Hamburg, Markt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "id": "Master:1",
+    "name": "Markt",
+    "serviceTypes": [
+     "BUS",
+     "",
+     "U BAHN",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "line break"
+    ]
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Ham burg",
+     "combinedName": "Hamburg, Markt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": [
+      "BUS",
+      "",
+      "U BAHN",
+      "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "line break"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "service type shapes",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\", \"serviceTypes\": [\"BUS\", 7, null, 1.5, [\"x\"], {\"a\": 1}, \"SBAHN\"]}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt",
+    "id": "Master:1",
+    "name": "Markt",
+    "serviceTypes": [
+     "BUS",
+     "7",
+     "SBAHN"
+    ]
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": [
+      "BUS",
+      "7",
+      "SBAHN"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "service types capped",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\", \"serviceTypes\": [\"T0\", \"T1\", \"T2\", \"T3\", \"T4\", \"T5\", \"T6\", \"T7\", \"T8\", \"T9\", \"T10\", \"T11\", \"T12\", \"T13\", \"T14\", \"T15\", \"T16\", \"T17\", \"T18\", \"T19\", \"T20\", \"T21\", \"T22\", \"T23\", \"T24\", \"T25\", \"T26\", \"T27\", \"T28\", \"T29\"]}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt",
+    "id": "Master:1",
+    "name": "Markt",
+    "serviceTypes": [
+     "T0",
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T5",
+     "T6",
+     "T7",
+     "T8",
+     "T9",
+     "T10",
+     "T11",
+     "T12",
+     "T13",
+     "T14",
+     "T15",
+     "T16",
+     "T17",
+     "T18",
+     "T19"
+    ]
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "service types null",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\", \"serviceTypes\": null}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt",
+    "id": "Master:1",
+    "name": "Markt",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "more than ten",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:0\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 0\"}, {\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 1\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 2\"}, {\"type\": \"STATION\", \"id\": \"Master:3\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 3\"}, {\"type\": \"STATION\", \"id\": \"Master:4\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 4\"}, {\"type\": \"STATION\", \"id\": \"Master:5\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 5\"}, {\"type\": \"STATION\", \"id\": \"Master:6\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 6\"}, {\"type\": \"STATION\", \"id\": \"Master:7\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 7\"}, {\"type\": \"STATION\", \"id\": \"Master:8\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 8\"}, {\"type\": \"STATION\", \"id\": \"Master:9\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 9\"}, {\"type\": \"STATION\", \"id\": \"Master:10\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 10\"}, {\"type\": \"STATION\", \"id\": \"Master:11\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 11\"}, {\"type\": \"STATION\", \"id\": \"Master:12\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 12\"}, {\"type\": \"STATION\", \"id\": \"Master:13\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 13\"}]}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Markt ist nicht eindeutig (Hamburg, Markt 0, Hamburg, Markt 1, Hamburg, Markt 2); bitte auswählen.",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 0",
+     "id": "Master:0",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 1",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 2",
+     "id": "Master:2",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 3",
+     "id": "Master:3",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 4",
+     "id": "Master:4",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 5",
+     "id": "Master:5",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 6",
+     "id": "Master:6",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 7",
+     "id": "Master:7",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 8",
+     "id": "Master:8",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 9",
+     "id": "Master:9",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "three shown in ambiguity message",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:0\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 0\"}, {\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 1\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 2\"}, {\"type\": \"STATION\", \"id\": \"Master:3\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 3\"}, {\"type\": \"STATION\", \"id\": \"Master:4\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt 4\"}]}",
+  "want": {
+   "error": null,
+   "station": null,
+   "station_error": {
+    "http_status": 0,
+    "kind": "validation",
+    "message": "Haltestelle Markt ist nicht eindeutig (Hamburg, Markt 0, Hamburg, Markt 1, Hamburg, Markt 2); bitte auswählen.",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   },
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 0",
+     "id": "Master:0",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 1",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 2",
+     "id": "Master:2",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 3",
+     "id": "Master:3",
+     "name": "Markt",
+     "serviceTypes": []
+    },
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt 4",
+     "id": "Master:4",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "missing combined name uses name",
+  "query": "Markt",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Markt",
+    "id": "Master:1",
+    "name": "Markt",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Markt",
+     "id": "Master:1",
+     "name": "Markt",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "empty values fall back to query",
+  "query": "Markt Nord",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"\", \"city\": \"\", \"combinedName\": \"Hamburg, Markt Nord Platz\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Markt Nord Platz",
+    "id": "Master:1",
+    "name": "Markt Nord",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Markt Nord Platz",
+     "id": "Master:1",
+     "name": "Markt Nord",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "unicode query",
+  "query": "Köhlbrandbrücke Süd",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Kohlbrandbrucke   Sud\", \"city\": \"Hamburg\", \"combinedName\": \"x\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"Köhlbrandbrücke\", \"city\": \"Hamburg\", \"combinedName\": \"y\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "x",
+    "id": "Master:1",
+    "name": "Kohlbrandbrucke   Sud",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "x",
+     "id": "Master:1",
+     "name": "Kohlbrandbrucke   Sud",
+     "serviceTypes": []
+    }
+   ]
+  }
+ },
+ {
+  "city": "Hamburg",
+  "name": "blank name query matches combined names",
+  "query": "",
+  "response": "{\"returnCode\": \"OK\", \"results\": [{\"type\": \"STATION\", \"id\": \"Master:1\", \"name\": \"Markt\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Markt\"}, {\"type\": \"STATION\", \"id\": \"Master:2\", \"name\": \"\", \"city\": \"Hamburg\", \"combinedName\": \"Hamburg, Ohne\"}]}",
+  "want": {
+   "error": null,
+   "station": {
+    "city": "Hamburg",
+    "combinedName": "Hamburg, Ohne",
+    "id": "Master:2",
+    "name": "",
+    "serviceTypes": []
+   },
+   "station_error": null,
+   "stations": [
+    {
+     "city": "Hamburg",
+     "combinedName": "Hamburg, Ohne",
+     "id": "Master:2",
+     "name": "",
+     "serviceTypes": []
+    }
+   ]
+  }
+ }
+]

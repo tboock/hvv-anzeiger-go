@@ -1,0 +1,40 @@
+{
+  "payload": {
+    "schema_version": 1,
+    "generated_at": 1792058880,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "U3",
+        "destination": "Barmbek",
+        "station": "W",
+        "time": "12:08",
+        "departure_epoch": 1792058880,
+        "cancelled": false,
+        "delay_seconds": 120,
+        "background": 16040461,
+        "foreground": 592653,
+        "shape": "rectangle"
+      },
+      {
+        "line": "S3",
+        "destination": "Altona",
+        "station": "",
+        "time": "12:13",
+        "departure_epoch": 1792059180,
+        "cancelled": true,
+        "delay_seconds": 0,
+        "background": 8077208,
+        "foreground": 16777215,
+        "shape": "circle"
+      }
+    ]
+  },
+  "clock": "12:08",
+  "no_clock": false,
+  "disabled": false,
+  "elapsed": 0
+}

@@ -1,0 +1,1254 @@
+{
+ "basic_password": "secret:with:colons-\u00fc???>>>",
+ "basic_hash": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$6FkjC7WLaoFaCWq_cxygQFEmQoeQ6dpwtMLRIrVpAaM=",
+ "basic": [
+  {
+   "name": "correct credentials",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": true
+  },
+  {
+   "name": "wrong password",
+   "header": "Basic aHZ2LWFuemVpZ2VyOndyb25n",
+   "authorized": false
+  },
+  {
+   "name": "empty password",
+   "header": "Basic aHZ2LWFuemVpZ2VyOg==",
+   "authorized": false
+  },
+  {
+   "name": "no separator",
+   "header": "Basic aHZ2LWFuemVpZ2Vy",
+   "authorized": false
+  },
+  {
+   "name": "wrong user",
+   "header": "Basic YWRtaW46c2VjcmV0OndpdGg6Y29sb25zLcO8Pz8/Pj4+",
+   "authorized": false
+  },
+  {
+   "name": "user in upper case",
+   "header": "Basic SFZWLUFOWkVJR0VSOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "empty user",
+   "header": "Basic OnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "user with trailing space",
+   "header": "Basic aHZ2LWFuemVpZ2VyIDpzZWNyZXQ6d2l0aDpjb2xvbnMtw7w/Pz8+Pj4=",
+   "authorized": false
+  },
+  {
+   "name": "empty header",
+   "header": "",
+   "authorized": false
+  },
+  {
+   "name": "scheme only",
+   "header": "Basic ",
+   "authorized": false
+  },
+  {
+   "name": "scheme without space",
+   "header": "Basic",
+   "authorized": false
+  },
+  {
+   "name": "lower-case scheme",
+   "header": "basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "upper-case scheme",
+   "header": "BASIC aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "bearer scheme",
+   "header": "Bearer aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "two spaces after scheme",
+   "header": "Basic  aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "leading space",
+   "header": " Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "trailing space",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg== ",
+   "authorized": false
+  },
+  {
+   "name": "trailing newline",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==\n",
+   "authorized": false
+  },
+  {
+   "name": "space inside value",
+   "header": "Basic aHZ2LW FuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  },
+  {
+   "name": "padding removed",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg",
+   "authorized": false
+  },
+  {
+   "name": "extra padding",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg===",
+   "authorized": false
+  },
+  {
+   "name": "url-safe alphabet",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8_Pz4-Pg==",
+   "authorized": false
+  },
+  {
+   "name": "not base64",
+   "header": "Basic !!!!",
+   "authorized": false
+  },
+  {
+   "name": "latin-1 password bytes",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy38Pz8/Pj4+",
+   "authorized": false
+  },
+  {
+   "name": "invalid UTF-8",
+   "header": "Basic aHZ2LWFuemVpZ2VyOv/+",
+   "authorized": false
+  },
+  {
+   "name": "password with trailing space",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+PiA=",
+   "authorized": false
+  },
+  {
+   "name": "nul in password",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+PgA=",
+   "authorized": true
+  }
+ ],
+ "device": [
+  {
+   "name": "correct token",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Bearer Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "authorized": true
+  },
+  {
+   "name": "wrong token",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Bearer Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWx",
+   "authorized": false
+  },
+  {
+   "name": "token prefix",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Bearer Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YW",
+   "authorized": false
+  },
+  {
+   "name": "token with suffix",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Bearer Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWIx",
+   "authorized": false
+  },
+  {
+   "name": "empty header",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "",
+   "authorized": false
+  },
+  {
+   "name": "scheme only",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Bearer ",
+   "authorized": false
+  },
+  {
+   "name": "lower-case scheme",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "bearer Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "authorized": false
+  },
+  {
+   "name": "basic scheme",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Basic Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "authorized": false
+  },
+  {
+   "name": "two spaces after scheme",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Bearer  Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "authorized": false
+  },
+  {
+   "name": "trailing space",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Bearer Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI ",
+   "authorized": false
+  },
+  {
+   "name": "no token configured",
+   "token": "",
+   "header": "Bearer Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "authorized": false
+  },
+  {
+   "name": "no token configured, empty bearer",
+   "token": "",
+   "header": "Bearer ",
+   "authorized": false
+  },
+  {
+   "name": "basic credentials on the device route",
+   "token": "Zm9vYmFyLWRldmljZS10b2tlbi0wMTIzNDU2Nzg5YWI",
+   "header": "Basic aHZ2LWFuemVpZ2VyOnNlY3JldDp3aXRoOmNvbG9ucy3DvD8/Pz4+Pg==",
+   "authorized": false
+  }
+ ],
+ "iterations": 600000,
+ "hashes": [
+  {
+   "password": "hvv-anzeiger",
+   "salt_base64": "AAECAwQFBgcICQoLDA0ODw==",
+   "iterations": 600000,
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$Agl_1NShA-C59kHFPQQDkAfslaK4v-_ziVh4YNxYAp8="
+  },
+  {
+   "password": "test-web-password",
+   "salt_base64": "yMnKy8zNzs/Q0dLT1NXW1w==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$yMnKy8zNzs_Q0dLT1NXW1w==$oYpjZvyBlbCEEnHYwssX1I6G67g0vsGKq30LY8FJ904="
+  },
+  {
+   "password": "correct horse battery staple",
+   "salt_base64": "AAECAwQFBgcICQoLDA0ODw==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$ppsXnjrdPB4KryJ6DrOqKqhkWrhv7PbKAMF1Eml8cZ4="
+  },
+  {
+   "password": "",
+   "salt_base64": "AAECAwQFBgcICQoLDA0ODw==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$xbMBsf1hvO1j8AZCojBOxnRRn7182DxLyD2v4XQ_mFU="
+  },
+  {
+   "password": "p\u00e4ssw\u00f6rd-mit-\u00fcmlauten-\u20ac",
+   "salt_base64": "yMnKy8zNzs/Q0dLT1NXW1w==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$yMnKy8zNzs_Q0dLT1NXW1w==$Dzy1yFvuJ5aRchhl8qJQZ9OF5MIAnbRwz5B7PffoW08="
+  },
+  {
+   "password": "\u65e5\u672c\u8a9e\u306e\u30d1\u30b9\u30ef\u30fc\u30c9\ud83d\udd12",
+   "salt_base64": "AAECAwQFBgcICQoLDA0ODw==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$51BUOyYmsVj339rFWGH3Kn2sN02ZlB0gIZQlZ6pGMXU="
+  },
+  {
+   "password": "colon:inside:password",
+   "salt_base64": "AAECAwQFBgcICQoLDA0ODw==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$Ll1Wo1HzZYV1jwxEiwpS9js-EyqObaIqvTIYeczYqA0="
+  },
+  {
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "salt_base64": "AAECAwQFBgcICQoLDA0ODw==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$YhvBmwQyCikMiiikpDjk30wPyXZkXCXyyrM0zm5FIws="
+  },
+  {
+   "password": "short-salt",
+   "salt_base64": "AQ==",
+   "iterations": 1000,
+   "encoded": "pbkdf2-sha256$1000$AQ==$ixw1cMMlqidkWhbLFd9kXhFWHKTAUmXwB8n_4A0X-3I="
+  },
+  {
+   "password": "one-iteration",
+   "salt_base64": "AAECAwQFBgcICQoLDA0ODw==",
+   "iterations": 1,
+   "encoded": "pbkdf2-sha256$1$AAECAwQFBgcICQoLDA0ODw==$q5-3PVkrCjAliABTbUCRE3FALTUAl0u99yRmN7SMXJc="
+  },
+  {
+   "password": "made-by-hash_web_password",
+   "salt_base64": "yMnKy8zNzs/Q0dLT1NXW1w==",
+   "iterations": 600000,
+   "encoded": "pbkdf2-sha256$600000$yMnKy8zNzs_Q0dLT1NXW1w==$P8_vhUmOtfc4x1Y7i04-23Y3jsiohPsLX9fgNJ6YVdg="
+  }
+ ],
+ "verify": [
+  {
+   "name": "matching password",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": true
+  },
+  {
+   "name": "wrong password",
+   "password": "secret-passworD",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "empty password against real hash",
+   "password": "",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "empty encoded value",
+   "password": "secret-password",
+   "encoded": "",
+   "valid": false
+  },
+  {
+   "name": "unknown algorithm",
+   "password": "secret",
+   "encoded": "bcrypt$1$salt$digest",
+   "valid": false
+  },
+  {
+   "name": "algorithm in upper case",
+   "password": "secret-password",
+   "encoded": "PBKDF2-SHA256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "three parts",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==",
+   "valid": false
+  },
+  {
+   "name": "five parts",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=$extra",
+   "valid": false
+  },
+  {
+   "name": "literal placeholders",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$600000$literal-salt$literal-digest",
+   "valid": false
+  },
+  {
+   "name": "iterations zero",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$0$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations negative",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$-1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations not a number",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$many$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations empty",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations fractional",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000.0$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations with leading zeros",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$0001000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": true
+  },
+  {
+   "name": "digest with data after padding",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=AAAA",
+   "valid": false
+  },
+  {
+   "name": "iterations differ",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1001$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "salt without padding",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": true
+  },
+  {
+   "name": "digest without padding",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g",
+   "valid": true
+  },
+  {
+   "name": "salt differs",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$yMnKy8zNzs_Q0dLT1NXW1w==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "digest truncated to 16 bytes",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGA==",
+   "valid": false
+  },
+  {
+   "name": "digest empty",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$",
+   "valid": false
+  },
+  {
+   "name": "salt empty",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "empty salt hash",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$$1vE_P_FL8PNzRBBvAazf4vodfz1dhVBacEp9nHydfO8=",
+   "valid": true
+  },
+  {
+   "name": "non-ASCII salt",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$s\u00e4lz$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "non-ASCII digest",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$d\u00efgest",
+   "valid": false
+  },
+  {
+   "name": "unicode password",
+   "password": "p\u00e4ssw\u00f6rd-mit-\u00fcmlauten-\u20ac",
+   "encoded": "pbkdf2-sha256$1000$yMnKy8zNzs_Q0dLT1NXW1w==$Dzy1yFvuJ5aRchhl8qJQZ9OF5MIAnbRwz5B7PffoW08=",
+   "valid": true
+  },
+  {
+   "name": "unicode password normalized differently",
+   "password": "pa\u0308ssw\u00f6rd-mit-\u00fcmlauten-\u20ac",
+   "encoded": "pbkdf2-sha256$1000$yMnKy8zNzs_Q0dLT1NXW1w==$Dzy1yFvuJ5aRchhl8qJQZ9OF5MIAnbRwz5B7PffoW08=",
+   "valid": false
+  },
+  {
+   "name": "iterations with plus sign",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$+1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations with spaces",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$ 1000 $AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations with underscore",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1_000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "iterations in fullwidth digits",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$\uff11\uff10\uff10\uff10$AAECAwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "salt with ignored characters",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAEC !AwQFBgcICQoLDA0ODw==$fDT4or2LaDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "digest with ignored characters",
+   "password": "secret-password",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$fDT4or2L\t*aDCWpnwRy6NTGKsytgjqOX6a9VxVO3rMV8g=",
+   "valid": false
+  },
+  {
+   "name": "standard base64 alphabet",
+   "password": "find-slash-0",
+   "encoded": "pbkdf2-sha256$1000$AAECAwQFBgcICQoLDA0ODw==$NvUFoZixEUE2iI5h5rRsoxlMlsxd7OybWoZ/IBRKCeg=",
+   "valid": false
+  }
+ ],
+ "policy": [
+  {
+   "password": "hvv-anzeiger",
+   "message": "Ein individuelles Webpasswort statt des fr\u00fcheren Erstpassworts w\u00e4hlen"
+  },
+  {
+   "password": "",
+   "message": "Das Webpasswort muss mindestens 12 Zeichen enthalten"
+  },
+  {
+   "password": "short",
+   "message": "Das Webpasswort muss mindestens 12 Zeichen enthalten"
+  },
+  {
+   "password": "elevenchars",
+   "message": "Das Webpasswort muss mindestens 12 Zeichen enthalten"
+  },
+  {
+   "password": "twelve-chars",
+   "message": null
+  },
+  {
+   "password": "zw\u00f6lf-zeichn",
+   "message": null
+  },
+  {
+   "password": "\u00e4\u00f6\u00fc\u00e4\u00f6\u00fc\u00e4\u00f6\u00fc\u00e4\u00f6",
+   "message": "Das Webpasswort muss mindestens 12 Zeichen enthalten"
+  },
+  {
+   "password": "\u00e4\u00f6\u00fc\u00e4\u00f6\u00fc\u00e4\u00f6\u00fc\u00e4\u00f6\u00fc",
+   "message": null
+  },
+  {
+   "password": "long enough but with \" quote",
+   "message": "Das Webpasswort darf nicht leer sein oder Sonderzeichen f\u00fcr die Env-Datei enthalten"
+  },
+  {
+   "password": "long enough but with \\ backslash",
+   "message": "Das Webpasswort darf nicht leer sein oder Sonderzeichen f\u00fcr die Env-Datei enthalten"
+  },
+  {
+   "password": "long enough but with \n newline",
+   "message": "Das Webpasswort darf nicht leer sein oder Sonderzeichen f\u00fcr die Env-Datei enthalten"
+  },
+  {
+   "password": "long enough but with \r return",
+   "message": "Das Webpasswort darf nicht leer sein oder Sonderzeichen f\u00fcr die Env-Datei enthalten"
+  },
+  {
+   "password": "long enough but with \u0000 nul",
+   "message": "Das Webpasswort darf nicht leer sein oder Sonderzeichen f\u00fcr die Env-Datei enthalten"
+  },
+  {
+   "password": "long enough with 'single' quotes",
+   "message": null
+  },
+  {
+   "password": "long enough with $dollar and #hash",
+   "message": null
+  },
+  {
+   "password": "long enough with = and spaces  ",
+   "message": null
+  },
+  {
+   "password": "\"\\\n",
+   "message": "Das Webpasswort muss mindestens 12 Zeichen enthalten"
+  },
+  {
+   "password": "hvv-anzeiger ",
+   "message": null
+  },
+  {
+   "password": "HVV-ANZEIGER",
+   "message": null
+  },
+  {
+   "password": "passwort:mit:doppelpunkt",
+   "message": null
+  }
+ ],
+ "saved": [
+  {
+   "name": "no token anywhere",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": null,
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "token in memory",
+   "password": "a-new-web-password",
+   "memory_token": "memory-device-token",
+   "existing_base64": null,
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"memory-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "token in memory wins over file",
+   "password": "a-new-web-password",
+   "memory_token": "memory-device-token",
+   "existing_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSJmaWxlLWRldmljZS10b2tlbiIK",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"memory-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "token only in file",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPSJvbGQiCkhWVl9XRUJfUEFTU1dPUkRfTVVTVF9DSEFOR0U9IjEiCkhWVl9FU1BIT01FX0FQSV9UT0tFTj0iZmlsZS1kZXZpY2UtdG9rZW4iCg==",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"file-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "unquoted token in file",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWZpbGUtZGV2aWNlLXRva2VuCg==",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"file-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "single-quoted token with spaces",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSAgJ2ZpbGUtZGV2aWNlLXRva2VuJyAgCg==",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"file-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "repeated quotes are all removed",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSIiJ2ZpbGUtZGV2aWNlLXRva2VuJyIiCg==",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"file-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "last token line wins",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWZpcnN0CkhWVl9FU1BIT01FX0FQSV9UT0tFTj1zZWNvbmQK",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"second\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "indented key is not recognized",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "ICBIVlZfRVNQSE9NRV9BUElfVE9LRU49ZmlsZS1kZXZpY2UtdG9rZW4K",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "empty token in file",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSIiCg==",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "empty token in memory falls back to file",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWZpbGUtZGV2aWNlLXRva2VuCg==",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"file-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "unicode password",
+   "password": "p\u00e4ssw\u00f6rd-mit-\u00fcmlauten-\u20ac",
+   "memory_token": "memory-device-token",
+   "existing_base64": null,
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$axil-DbIXV_IIcZgnC3xC6bmf_gOa2yo1-Iw1iugsPM=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$axil-DbIXV_IIcZgnC3xC6bmf_gOa2yo1-Iw1iugsPM=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"memory-device-token\"\n",
+   "mode": "0o600"
+  },
+  {
+   "name": "windows line endings in file",
+   "password": "a-new-web-password",
+   "memory_token": "",
+   "existing_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPW9sZA0KSFZWX0VTUEhPTUVfQVBJX1RPS0VOPWZpbGUtZGV2aWNlLXRva2VuDQo=",
+   "encoded": "pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=",
+   "file": "HVV_WEB_PASSWORD_HASH=\"pbkdf2-sha256$600000$AAECAwQFBgcICQoLDA0ODw==$pXXZ9_EWYR-3XSraEMADNYTRoQJJS7oFVQ_ZPR0T2Ug=\"\nHVV_WEB_PASSWORD_MUST_CHANGE=\"0\"\nHVV_ESPHOME_API_TOKEN=\"file-device-token\"\n",
+   "mode": "0o600"
+  }
+ ],
+ "environment": [
+  {
+   "name": "empty file",
+   "content_base64": "",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "comment and unrelated key",
+   "content_base64": "IyBjb21tZW50Ck9USEVSPXZhbHVlCg==",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "empty hash",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPQo=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": ""
+   },
+   "error": null
+  },
+  {
+   "name": "plain hash with dollars",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPXBia2RmMi1zaGEyNTYkNjAwMDAwJGxpdGVyYWwtc2FsdCRsaXRlcmFsLWRpZ2VzdAo=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "pbkdf2-sha256$600000$literal-salt$literal-digest"
+   },
+   "error": null
+  },
+  {
+   "name": "single-quoted hash",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPSdwYmtkZjItc2hhMjU2JDYwMDAwMCRsaXRlcmFsLXNhbHQkbGl0ZXJhbC1kaWdlc3QnCg==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "pbkdf2-sha256$600000$literal-salt$literal-digest"
+   },
+   "error": null
+  },
+  {
+   "name": "double-quoted hash",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPSJwYmtkZjItc2hhMjU2JDYwMDAwMCRsaXRlcmFsLXNhbHQkbGl0ZXJhbC1kaWdlc3QiCg==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "pbkdf2-sha256$600000$literal-salt$literal-digest"
+   },
+   "error": null
+  },
+  {
+   "name": "all three keys",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPSJoYXNoLXZhbHVlIgpIVlZfV0VCX1BBU1NXT1JEX01VU1RfQ0hBTkdFPSIxIgpIVlZfRVNQSE9NRV9BUElfVE9LRU49InJhbmRvbS1kZXZpY2UtdG9rZW4iCg==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "hash-value",
+    "HVV_WEB_PASSWORD_MUST_CHANGE": "1",
+    "HVV_ESPHOME_API_TOKEN": "random-device-token"
+   },
+   "error": null
+  },
+  {
+   "name": "no trailing newline",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWZyb20tZmlsZQpIVlZfRVNQSE9NRV9BUElfVE9LRU49cmFuZG9tLWRldmljZS10b2tlbgpIVlZfV0VCX1BBU1NXT1JEX01VU1RfQ0hBTkdFPTE=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "from-file",
+    "HVV_ESPHOME_API_TOKEN": "random-device-token",
+    "HVV_WEB_PASSWORD_MUST_CHANGE": "1"
+   },
+   "error": null
+  },
+  {
+   "name": "must change zero",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgKSFZWX1dFQl9QQVNTV09SRF9NVVNUX0NIQU5HRT0iMCIK",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_WEB_PASSWORD_MUST_CHANGE": "0"
+   },
+   "error": null
+  },
+  {
+   "name": "must change true",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgKSFZWX1dFQl9QQVNTV09SRF9NVVNUX0NIQU5HRT10cnVlCg==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_WEB_PASSWORD_MUST_CHANGE": "true"
+   },
+   "error": null
+  },
+  {
+   "name": "must change padded one",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgKSFZWX1dFQl9QQVNTV09SRF9NVVNUX0NIQU5HRT0gIDEgIAo=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_WEB_PASSWORD_MUST_CHANGE": "1"
+   },
+   "error": null
+  },
+  {
+   "name": "must change quoted padded one",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgKSFZWX1dFQl9QQVNTV09SRF9NVVNUX0NIQU5HRT0iIDEiCg==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_WEB_PASSWORD_MUST_CHANGE": " 1"
+   },
+   "error": null
+  },
+  {
+   "name": "must change empty",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgKSFZWX1dFQl9QQVNTV09SRF9NVVNUX0NIQU5HRT0K",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_WEB_PASSWORD_MUST_CHANGE": ""
+   },
+   "error": null
+  },
+  {
+   "name": "duplicate hash",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWEKSFZWX1dFQl9QQVNTV09SRF9IQVNIPWI=",
+   "values": null,
+   "error": "Web-EnvironmentFile enth\u00e4lt HVV_WEB_PASSWORD_HASH mehrfach"
+  },
+  {
+   "name": "duplicate identical hash",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWEKSFZWX1dFQl9QQVNTV09SRF9IQVNIPWEK",
+   "values": null,
+   "error": "Web-EnvironmentFile enth\u00e4lt HVV_WEB_PASSWORD_HASH mehrfach"
+  },
+  {
+   "name": "duplicate flag",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9NVVNUX0NIQU5HRT0xCkhWVl9XRUJfUEFTU1dPUkRfTVVTVF9DSEFOR0U9MAo=",
+   "values": null,
+   "error": "Web-EnvironmentFile enth\u00e4lt HVV_WEB_PASSWORD_MUST_CHANGE mehrfach"
+  },
+  {
+   "name": "duplicate token",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWEKCkhWVl9FU1BIT01FX0FQSV9UT0tFTj1iCg==",
+   "values": null,
+   "error": "Web-EnvironmentFile enth\u00e4lt HVV_ESPHOME_API_TOKEN mehrfach"
+  },
+  {
+   "name": "duplicate with spaces around key",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWEKICBIVlZfRVNQSE9NRV9BUElfVE9LRU4gID1iCg==",
+   "values": null,
+   "error": "Web-EnvironmentFile enth\u00e4lt HVV_ESPHOME_API_TOKEN mehrfach"
+  },
+  {
+   "name": "duplicate unknown key",
+   "content_base64": "T1RIRVI9YQpPVEhFUj1iCkhWVl9FU1BIT01FX0FQSV9UT0tFTj10Cg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "spaces around key and value",
+   "content_base64": "ICBIVlZfV0VCX1BBU1NXT1JEX0hBU0ggID0gIHZhbHVlIHdpdGggc3BhY2VzICAK",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "value with spaces"
+   },
+   "error": null
+  },
+  {
+   "name": "tabs around key and value",
+   "content_base64": "CUhWVl9FU1BIT01FX0FQSV9UT0tFTgk9CXRva2VuCQo=",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "token"
+   },
+   "error": null
+  },
+  {
+   "name": "export prefix is not supported",
+   "content_base64": "ZXhwb3J0IEhWVl9XRUJfUEFTU1dPUkRfSEFTSD14Cg==",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "lower-case key",
+   "content_base64": "aHZ2X3dlYl9wYXNzd29yZF9oYXNoPXgK",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "key with suffix",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIXzI9eAo=",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "line without separator",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNICg==",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "separator only",
+   "content_base64": "PQo9dmFsdWUK",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "mismatched quotes",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSJhYmMnCg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "\"abc'"
+   },
+   "error": null
+  },
+  {
+   "name": "single quote character",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSIK",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "\""
+   },
+   "error": null
+  },
+  {
+   "name": "empty quoted value",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSIiCg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": ""
+   },
+   "error": null
+  },
+  {
+   "name": "nested quotes lose one pair",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPScieCInCg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "\"x\""
+   },
+   "error": null
+  },
+  {
+   "name": "doubled quotes lose one pair",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSIieCIiCg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "\"x\""
+   },
+   "error": null
+  },
+  {
+   "name": "quotes inside value stay",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWEiYidjCg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "a\"b'c"
+   },
+   "error": null
+  },
+  {
+   "name": "spaces inside quotes stay",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSIgIHBhZGRlZCAgIgo=",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "  padded  "
+   },
+   "error": null
+  },
+  {
+   "name": "spaces outside quotes go",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPSAgInRva2VuIiAgCg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "token"
+   },
+   "error": null
+  },
+  {
+   "name": "equals sign in value",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWE9Yj09Cg==",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "a=b=="
+   },
+   "error": null
+  },
+  {
+   "name": "backslashes and dollars are literal",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWFcbmIkSE9NRWB4YAo=",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "a\\nb$HOME`x`"
+   },
+   "error": null
+  },
+  {
+   "name": "inline comment is part of the value",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPXRva2VuICMgY29tbWVudAo=",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "token # comment"
+   },
+   "error": null
+  },
+  {
+   "name": "windows line endings",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgNCkhWVl9FU1BIT01FX0FQSV9UT0tFTj10DQo=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "old mac line endings",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgNSFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQN",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "vertical tab separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgLSFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQ=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "form feed separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgMSFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQ=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "file separator separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgcSFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQ=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "group separator separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgdSFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQ=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "record separator separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgeSFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQ=",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "unit separator is whitespace",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgfSFZWX0VTUEhPTUVfQVBJX1RPS0VOPR90Hw==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h\u001fHVV_ESPHOME_API_TOKEN=\u001ft"
+   },
+   "error": null
+  },
+  {
+   "name": "next line separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWjChUhWVl9FU1BIT01FX0FQSV9UT0tFTj10",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "line separator separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWjigKhIVlZfRVNQSE9NRV9BUElfVE9LRU49dA==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "paragraph separator separates lines",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWjigKlIVlZfRVNQSE9NRV9BUElfVE9LRU49dA==",
+   "values": {
+    "HVV_WEB_PASSWORD_HASH": "h",
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "no-break spaces are trimmed",
+   "content_base64": "wqBIVlZfRVNQSE9NRV9BUElfVE9LRU7CoD3CoHTCoAo=",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "ideographic spaces are trimmed",
+   "content_base64": "44CASFZWX0VTUEhPTUVfQVBJX1RPS0VO44CAPeOAgHTjgIAK",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "zero width space is not trimmed",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPeKAi3TigIsK",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "\u200bt\u200b"
+   },
+   "error": null
+  },
+  {
+   "name": "byte order mark hides the first key",
+   "content_base64": "77u/SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgKSFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQK",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "nul byte in value",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPWEAYgo=",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "a\u0000b"
+   },
+   "error": null
+  },
+  {
+   "name": "unicode value",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPXTDtmvDqW4t8J+Ukgo=",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "t\u00f6k\u00e9n-\ud83d\udd12"
+   },
+   "error": null
+  },
+  {
+   "name": "invalid UTF-8",
+   "content_base64": "SFZWX1dFQl9QQVNTV09SRF9IQVNIPWgKSFZWX0VTUEhPTUVfQVBJX1RPS0VOPf/+Cg==",
+   "values": null,
+   "error": "Web-EnvironmentFile enth\u00e4lt kein g\u00fcltiges UTF-8"
+  },
+  {
+   "name": "latin-1 umlaut",
+   "content_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPXT2a+luCg==",
+   "values": null,
+   "error": "Web-EnvironmentFile enth\u00e4lt kein g\u00fcltiges UTF-8"
+  },
+  {
+   "name": "8192 characters",
+   "head_base64": "",
+   "unit_base64": "Iw==",
+   "count": 8192,
+   "tail_base64": "",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "8193 characters",
+   "head_base64": "",
+   "unit_base64": "YQ==",
+   "count": 8193,
+   "tail_base64": "",
+   "values": null,
+   "error": "Web-EnvironmentFile ist zu gro\u00df"
+  },
+  {
+   "name": "8192 two-byte characters",
+   "head_base64": "",
+   "unit_base64": "w6Q=",
+   "count": 8192,
+   "tail_base64": "",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "8193 two-byte characters",
+   "head_base64": "",
+   "unit_base64": "w6Q=",
+   "count": 8193,
+   "tail_base64": "",
+   "values": null,
+   "error": "Web-EnvironmentFile ist zu gro\u00df"
+  },
+  {
+   "name": "8192 four-byte characters",
+   "head_base64": "",
+   "unit_base64": "8J+Ukg==",
+   "count": 8192,
+   "tail_base64": "",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "8193 four-byte characters",
+   "head_base64": "",
+   "unit_base64": "8J+Ukg==",
+   "count": 8193,
+   "tail_base64": "",
+   "values": null,
+   "error": "Web-EnvironmentFile ist zu gro\u00df"
+  },
+  {
+   "name": "8192 windows line endings",
+   "head_base64": "",
+   "unit_base64": "DQo=",
+   "count": 8192,
+   "tail_base64": "",
+   "values": {},
+   "error": null
+  },
+  {
+   "name": "8193 windows line endings",
+   "head_base64": "",
+   "unit_base64": "DQo=",
+   "count": 8193,
+   "tail_base64": "",
+   "values": null,
+   "error": "Web-EnvironmentFile ist zu gro\u00df"
+  },
+  {
+   "name": "key within 8192 characters",
+   "head_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQK",
+   "unit_base64": "Iw==",
+   "count": 8168,
+   "tail_base64": "",
+   "values": {
+    "HVV_ESPHOME_API_TOKEN": "t"
+   },
+   "error": null
+  },
+  {
+   "name": "key within 8193 characters",
+   "head_base64": "SFZWX0VTUEhPTUVfQVBJX1RPS0VOPXQK",
+   "unit_base64": "Iw==",
+   "count": 8169,
+   "tail_base64": "",
+   "values": null,
+   "error": "Web-EnvironmentFile ist zu gro\u00df"
+  },
+  {
+   "name": "key after 8192 characters is too late",
+   "head_base64": "",
+   "unit_base64": "Iw==",
+   "count": 8192,
+   "tail_base64": "CkhWVl9FU1BIT01FX0FQSV9UT0tFTj10Cg==",
+   "values": null,
+   "error": "Web-EnvironmentFile ist zu gro\u00df"
+  },
+  {
+   "name": "far beyond the limit",
+   "head_base64": "",
+   "unit_base64": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA==",
+   "count": 1024,
+   "tail_base64": "",
+   "values": null,
+   "error": "Web-EnvironmentFile ist zu gro\u00df"
+  }
+ ]
+}

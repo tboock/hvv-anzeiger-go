@@ -1,0 +1,44 @@
+{
+  "format": "hvv-anzeiger-config",
+  "schema_version": 2,
+  "config": {
+    "api": {
+      "base_url": "https://gti.geofox.de/gti/public",
+      "version": 63,
+      "refresh_seconds": 15,
+      "request_timeout_seconds": 8,
+      "max_departures": 5,
+      "max_time_offset_minutes": 90,
+      "max_stale_age_minutes": 5
+    },
+    "display": {
+      "show_station_label": true,
+      "time_mode": "countdown",
+      "minute_unit": "min"
+    },
+    "night_shutdown": {
+      "enabled": false,
+      "start": "21:00",
+      "end": "06:30"
+    },
+    "stations": [
+      {
+        "name": "Historische Haltestelle",
+        "city": "Hamburg",
+        "id": null,
+        "label": "H",
+        "serviceTypes": [],
+        "routes": [
+          {
+            "line": "21",
+            "destination": "U Niendorf Nord",
+            "line_id": null,
+            "product": null,
+            "filter_mode": null,
+            "filter_station_ids": []
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<main>
+  <h1>
+    "Konfiguration nicht lesbar"
+  <p>
+    <a href="/config-backup">
+      "Sicherung & Wiederherstellung"

@@ -1,0 +1,246 @@
+# auth.must_change
+# Initial password with forced change: GET redirects, POST is forbidden, device feed stays open.
+
+== 1. GET /
+status: 303
+Location: /change-password
+body: none
+
+== 2. GET /display
+status: 303
+Location: /change-password
+body: none
+
+== 3. GET /settings
+status: 303
+Location: /change-password
+body: none
+
+== 4. GET /config-backup
+status: 303
+Location: /change-password
+body: none
+
+== 5. GET /config/export
+status: 303
+Location: /change-password
+body: none
+
+== 6. GET /change-password
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/erstpasswort-aendern-c5eb074cef00.txt
+  title: "Erstpasswort ändern · HVV-Anzeiger"
+
+== 7. GET /diagnostics
+status: 303
+Location: /change-password
+body: none
+
+== 8. GET /api/health
+status: 303
+Location: /change-password
+body: none
+
+== 9. GET /api/diagnostics
+status: 303
+Location: /change-password
+body: none
+
+== 10. GET /api/smart-home
+status: 303
+Location: /change-password
+body: none
+
+== 11. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "U2",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_epoch": 1785146640,
+        "cancelled": false,
+        "delay_seconds": 180,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "rectangle"
+      },
+      {
+        "line": "S1",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_epoch": 1785146820,
+        "cancelled": true,
+        "delay_seconds": 0,
+        "background": 1475655,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "BuslinieMitS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_epoch": 1785147120,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      }
+    ]
+  }
+
+== 12. GET /api/departures
+status: 303
+Location: /change-password
+body: none
+
+== 13. GET /api/display
+status: 303
+Location: /change-password
+body: none
+
+== 14. GET /api/stations?q=Weis&city=Hamburg
+status: 303
+Location: /change-password
+body: none
+
+== 15. GET /api/lines?station_id=Master%3A82039
+status: 303
+Location: /change-password
+body: none
+
+== 16. GET /api/line-routes?station_id=Master%3A82039&line_id=line%3A186
+status: 303
+Location: /change-password
+body: none
+
+== 17. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=oth
+status: 303
+Location: /change-password
+body: none
+
+== 18. GET /_healthz
+status: 204
+body: none
+
+== 19. GET /unknown
+status: 303
+Location: /change-password
+body: none
+
+== 20. GET /settings/
+status: 303
+Location: /change-password
+body: none
+
+== 21. GET /
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 22. GET /change-password
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+
+== 23. POST /settings
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-388f26aaaa43.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 24. POST /config/preview
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-388f26aaaa43.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 25. POST /config/apply
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-388f26aaaa43.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 26. POST /config/cancel
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-388f26aaaa43.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 27. POST /config/backup
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-388f26aaaa43.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 28. POST /api/esphome
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-388f26aaaa43.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 29. POST /unknown
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-388f26aaaa43.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 30. POST /settings
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

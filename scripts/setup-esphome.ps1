@@ -73,48 +73,6 @@ if (-not (Test-Path -LiteralPath $localProfile -PathType Leaf)) {
     Write-Host "Vorhandenes lokales Profil bleibt erhalten: $localProfile"
 }
 
-# Migrate only the transport-specific lines from previous CYD defaults. Keep
-# local pin, display, and other user customizations intact.
-if ($BoardProfile -eq 'hvv-cyd') {
-    $localProfileText = [System.IO.File]::ReadAllText($localProfile)
-    $migrationNeeded = $false
-    $legacyTransport = '(?m)^([ \t]+transport:[ \t]*!include[ \t]+)packages/(?:home-assistant|https)\.yaml(?=[ \t]*(?:#|$|\r))'
-    if ($localProfileText -match $legacyTransport) {
-        $migrationNeeded = $true
-        $localProfileText = [regex]::Replace(
-            $localProfileText,
-            '(?m)^[ \t]*board_entity:[ \t]*sensor\.hvv_board\r?\n',
-            '')
-        $localProfileText = [regex]::Replace(
-            $localProfileText,
-            $legacyTransport,
-            '${1}packages/geofox.yaml')
-    }
-    if ($localProfileText -notmatch '(?m)^[ \t]*hvv_stations_json:') {
-        $sourceProfileText = [System.IO.File]::ReadAllText($profileFile)
-        $stationSetting = [regex]::Match(
-            $sourceProfileText, '(?m)^[ \t]*hvv_stations_json:[^\r\n]*')
-        $substitutionsHeader = [regex]::Match(
-            $localProfileText, '(?m)^substitutions:[ \t]*\r?\n')
-        if (-not $stationSetting.Success -or -not $substitutionsHeader.Success) {
-            throw "Das CYD-Profil '$localProfile' kann nicht auf die Geofox-Konfiguration migriert werden."
-        }
-        $localProfileText = $localProfileText.Insert(
-            $substitutionsHeader.Index + $substitutionsHeader.Length,
-            $stationSetting.Value + [Environment]::NewLine)
-        $migrationNeeded = $true
-    }
-    if ($migrationNeeded) {
-        $backupProfile = "$localProfile.pre-esp32-geofox-backend.bak"
-        if (-not (Test-Path -LiteralPath $backupProfile -PathType Leaf)) {
-            Copy-Item -LiteralPath $localProfile -Destination $backupProfile
-        }
-        [System.IO.File]::WriteAllText(
-            $localProfile, $localProfileText, [System.Text.UTF8Encoding]::new($false))
-        Write-Host "CYD-Profil auf Geofox-Backend umgestellt; lokale Hardwareeinstellungen bleiben erhalten. Sicherung: $backupProfile"
-    }
-}
-
 $yamlQuote = { param([string]$Value) "'" + $Value.Replace("'", "''") + "'" }
 if (-not (Test-Path -LiteralPath $secretFile -PathType Leaf)) {
     $ssid = Read-Host 'WLAN-Name (SSID)'
@@ -155,9 +113,10 @@ if (-not (Test-Path -LiteralPath $secretFile -PathType Leaf)) {
 $directBackendProfile = $BoardProfile -eq 'hvv-direct'
 $geofoxBackendProfile = $BoardProfile -eq 'hvv-cyd'
 $secretText = [System.IO.File]::ReadAllText($secretFile)
-$backendUrlPlaceholder = 'https://hvv-anzeiger.local:8080/api/esphome'
+# The backend has no fixed host name: it is reached under the name in its TLS
+# certificate. The placeholder below has to be replaced by that address.
+$backendUrlPlaceholder = 'https://hvv.example.com:8080/api/esphome'
 $backendAuthPlaceholder = 'Bearer REPLACE_WITH_CYD_API_KEY'
-$legacyBackendAuthPlaceholder = 'Basic REPLACE_WITH_BASE64_CREDENTIALS'
 if ($directBackendProfile) {
     if ($secretText -notmatch '(?m)^backend_url:') {
         $secretText = $secretText.TrimEnd() + "`r`nbackend_url: $(& $yamlQuote $backendUrlPlaceholder)`r`n"
@@ -166,11 +125,22 @@ if ($directBackendProfile) {
         $secretText = $secretText.TrimEnd() + "`r`nbackend_authorization: $backendAuthPlaceholder`r`n"
     }
 }
-$secretText = [regex]::Replace(
-    $secretText,
-    '(?m)^backend_url:\s*["'']?https://hvv\.example\.com:8080/api/esphome["'']?\s*$',
-    "backend_url: $(& $yamlQuote $backendUrlPlaceholder)")
-$secretText = $secretText.Replace($legacyBackendAuthPlaceholder, $backendAuthPlaceholder)
+if ($directBackendProfile -and
+    $secretText -match '(?m)^backend_url:\s*["'']?https://hvv\.example\.com:8080/api/esphome["'']?\s*$') {
+    $backendUrlInput = (Read-Host 'Backend-Adresse, z. B. https://<Zertifikats-Hostname>:8080/api/esphome').Trim()
+    $enteredBackendUri = $null
+    if (-not [Uri]::TryCreate($backendUrlInput, [UriKind]::Absolute, [ref]$enteredBackendUri) -or
+        $enteredBackendUri.Scheme -ne 'https' -or
+        $enteredBackendUri.AbsolutePath.TrimEnd('/') -ne '/api/esphome') {
+        throw 'Die Backend-Adresse muss HTTPS verwenden und auf /api/esphome enden.'
+    }
+    $backendUrlLine = "backend_url: $(& $yamlQuote $backendUrlInput)"
+    $secretText = [regex]::Replace(
+        $secretText, '(?m)^backend_url:[^\r\n]*',
+        [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $backendUrlLine })
+    [System.IO.File]::WriteAllText(
+        $secretFile, $secretText, [System.Text.UTF8Encoding]::new($false))
+}
 if ($directBackendProfile -and
     ($secretText -notmatch '(?m)^backend_authorization:\s*Bearer [A-Za-z0-9_-]{32,}\s*$' -or
      -not (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $secretFile) 'backend-ca.pem')))) {
@@ -216,7 +186,7 @@ if ($directBackendProfile -and
             $remoteCertificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($tls.RemoteCertificate)
             $fingerprint = $remoteCertificate.GetCertHashString([System.Security.Cryptography.HashAlgorithmName]::SHA256)
             Write-Host "TLS-Zertifikats-Fingerabdruck: $fingerprint"
-            $confirmation = Read-Host 'Stimmt er mit dem Fingerabdruck aus dem Backend-Installationsfenster überein? (ja/nein)'
+            $confirmation = Read-Host 'Stimmt er mit dem SHA-256-Fingerabdruck des Backend-Zertifikats überein? (ja/nein)'
             if ($confirmation -notin @('ja', 'JA', 'j', 'J')) {
                 throw 'TLS-Zertifikat nicht bestätigt; Firmware-Setup abgebrochen.'
             }
@@ -287,7 +257,7 @@ if ($secretText -match $requiredPlaceholders) {
     throw "Ersetze zuerst die Platzhalter in '$secretFile'. Die vorhandene Datei wurde nicht verändert."
 }
 if ($directBackendProfile -and
-    $secretText -match 'REPLACE_WITH_CYD_API_KEY|REPLACE_WITH_BASE64_CREDENTIALS|hvv\.example\.com') {
+    $secretText -match 'REPLACE_WITH_CYD_API_KEY|hvv\.example\.com') {
     throw "Für $BoardProfile müssen backend_url und backend_authorization in '$secretFile' gesetzt werden."
 }
 if ($geofoxBackendProfile -and

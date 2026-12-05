@@ -1,0 +1,18 @@
+# settings.post.night_same
+# night_shutdown.start equals end.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weistritzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Recknitzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: night_shutdown.start und night_shutdown.end müssen verschieden sein"
+  marker night_shutdown.end: "night_shutdown.start und night_shutdown.end müssen verschieden sein"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

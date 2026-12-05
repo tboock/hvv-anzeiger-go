@@ -1,0 +1,73 @@
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>
+        "Abfahrten"
+      <div class="subtle">
+        "Lokale HVV-Anzeige · aktualisiert beim Öffnen"
+    <div>
+      <a href="/display">
+        "Displaymodus"
+      "·"
+      <a href="/settings">
+        "Einstellungen"
+      "·"
+      <a href="/diagnostics">
+        "Gesundheit & Diagnose"
+      "·"
+      <a href="/">
+        "Aktualisieren"
+  <p class="subtle">
+    "Daten veraltet. Geofox ist nicht erreichbar – letzter Stand wird verwendet. Letzter erfolgreicher Abruf: 27.07.2026 12:00:00 · Datenalter: 20 Sekunden · Nächster Versuch in 30 Sekunden."
+  <section aria-label="Abfahrtsanzeige" class="board">
+    <ul class="departure-list">
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-u2">
+            <span class="sr-only">
+              "Linie"
+            "U2"
+          <div class="station">
+            "WEI"
+        <div class="destination">
+          "Niendorf Nord über eine sehr lange Umsteigehaltestelle"
+          <span class="delay">
+            "Verspätung: +3 min"
+        <div class="time ">
+          <time datetime="2026-07-27T12:04:00+02:00">
+            "4 min"
+          <br>
+          <small>
+            "in 4 min"
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-sbahn">
+            <span class="sr-only">
+              "Linie"
+            "S1"
+          <div class="station">
+            "REC"
+        <div class="destination">
+          "Hamburg Airport"
+        <div class="time cancelled">
+          <span class="cancelled">
+            "Ausfall"
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-bus">
+            <span class="sr-only">
+              "Linie"
+            "BuslinieMitSehrLangemNamen12345"
+          <div class="station">
+            "REC"
+        <div class="destination">
+          "ZielMitSehrLangemUnunterbrochenemText123456789"
+        <div class="time ">
+          <time datetime="2026-07-27T12:12:00+02:00">
+            "12 min"
+          <br>
+          <small>
+            "in 12 min"
+  <p>
+    <a href="/config-backup">
+      "Sicherung & Wiederherstellung"

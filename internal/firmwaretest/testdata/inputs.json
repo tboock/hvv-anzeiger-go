@@ -1,0 +1,552 @@
+{
+  "timezone": "Europe/Berlin",
+  "config": {
+    "file": "config.example.json",
+    "read_by_producer": {
+      "api.max_stale_age_minutes": 5,
+      "display.time_mode": "countdown",
+      "display.minute_unit": "min"
+    }
+  },
+  "row_options": {
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "show_station_label": true
+  },
+  "view": {
+    "data_age_seconds": 0,
+    "stale": false,
+    "expired": false,
+    "error": null,
+    "night_shutdown": false
+  },
+  "departure_time": "now + offset_minutes; delay_seconds is carried along and is not added again",
+  "snapshot": {
+    "now": "2026-10-15T12:00:00+02:00",
+    "file": "snapshot.json",
+    "departures": [
+      {
+        "line": "U3",
+        "destination": "Barmbek",
+        "offset_minutes": 0,
+        "delay_seconds": 0,
+        "cancelled": false,
+        "station_label": "W",
+        "product": null
+      },
+      {
+        "line": "S3",
+        "destination": "Altona",
+        "offset_minutes": 5,
+        "delay_seconds": 120,
+        "cancelled": true,
+        "station_label": "",
+        "product": null
+      }
+    ]
+  },
+  "visual": {
+    "now": "2026-10-15T12:08:00+02:00",
+    "cases": [
+      {
+        "name": "mockup",
+        "departures": [
+          {
+            "line": "U1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "S1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 8,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "U4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 12,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "5",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 17,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "delay-cancel",
+        "departures": [
+          {
+            "line": "U3",
+            "destination": "Barmbek",
+            "offset_minutes": 0,
+            "delay_seconds": 120,
+            "cancelled": false,
+            "station_label": "W",
+            "product": null
+          },
+          {
+            "line": "S3",
+            "destination": "Altona",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": true,
+            "station_label": "",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "long-text",
+        "departures": [
+          {
+            "line": "123456",
+            "destination": "Überseequartier – Universität Hamburg",
+            "offset_minutes": 123,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "Ö",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "empty",
+        "departures": [],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "absolute",
+        "departures": [
+          {
+            "line": "U1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "S1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 8,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "U4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 12,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "5",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 17,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "departure_time"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "stale",
+        "departures": [
+          {
+            "line": "U1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "S1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 8,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "U4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 12,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "5",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 17,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown",
+          "state": "stale"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "expired",
+        "departures": [
+          {
+            "line": "U1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "S1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 8,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "U4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 12,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "5",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 17,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 300000
+      },
+      {
+        "name": "no-clock",
+        "departures": [
+          {
+            "line": "U1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "S1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 8,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "U4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 12,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "5",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 17,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": true,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "disabled",
+        "departures": [
+          {
+            "line": "U1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "S1",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 8,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "U4",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 12,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          },
+          {
+            "line": "5",
+            "destination": "Hauptbahnhof",
+            "offset_minutes": 17,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "J",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": true,
+        "elapsed": 0
+      },
+      {
+        "name": "night",
+        "departures": [],
+        "payload_overrides": {
+          "time_mode": "countdown",
+          "state": "night"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "cases": [
+        "mockup",
+        "delay-cancel",
+        "long-text",
+        "empty",
+        "absolute",
+        "stale",
+        "expired"
+      ],
+      "on_operations": "a text operation \"12:08\" with y 5"
+    },
+    {
+      "cases": [
+        "no-clock"
+      ],
+      "on_operations": "a text operation \"--:--\" with y 5"
+    },
+    {
+      "cases": [
+        "night",
+        "disabled"
+      ],
+      "on_operations": "no text operation, and every drawing operation (all kinds but clip and unclip) has color [0,0,0]"
+    },
+    {
+      "cases": [
+        "delay-cancel"
+      ],
+      "on_operations": "text operations \"sofort\" and \"AUS\" exist; no text contains \"+2\""
+    },
+    {
+      "cases": [
+        "absolute"
+      ],
+      "on_operations": "no text ends with \" min\""
+    },
+    {
+      "cases": [
+        "expired",
+        "no-clock"
+      ],
+      "on_operations": "no text equals \"Hauptbahnhof\""
+    },
+    {
+      "cases": [
+        "stale"
+      ],
+      "on_operations": "a text contains \"Veraltete Daten\"; the last fill or rectangle outside a clip box that covers pixel (0,239) is the operation below",
+      "operation": {
+        "kind": "rectangle",
+        "color": [
+          213,
+          43,
+          47
+        ],
+        "x": 0,
+        "y": 226,
+        "w": 320,
+        "h": 14
+      }
+    },
+    {
+      "cases": [
+        "long-text"
+      ],
+      "on_operations": "a text ends with \"…\" (U+2026)"
+    },
+    {
+      "cases": [
+        "mockup"
+      ],
+      "on_operations": "for y in 80, 119, 158, 197, 236 the operation {\"kind\":\"rectangle\",\"color\":[72,81,90],\"x\":8,\"y\":y,\"w\":304,\"h\":1} exists and is the last fill or rectangle outside a clip box that covers pixel (8,y)"
+    },
+    {
+      "cases": [
+        "mockup"
+      ],
+      "on_operations": "operations equal cases/mockup.ops.json"
+    }
+  ]
+}

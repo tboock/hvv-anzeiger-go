@@ -1,0 +1,6818 @@
+[
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 min",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 min",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 min",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 min",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 min",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 min",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 min",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 min",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 m",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 m",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 m",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 m",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 m",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 m",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4 m",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12 m",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "4",
+    "minutes": 4,
+    "time_mode": "countdown",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12",
+    "minutes": 12,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "W",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "R",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "R",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "kiosk",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "U2",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "delay_seconds": 180,
+    "cancelled": false,
+    "station_label": "W",
+    "product": "UBAHN"
+   },
+   {
+    "line": "S1",
+    "destination": "Hamburg Airport",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": true,
+    "station_label": "R",
+    "product": "SBAHN"
+   },
+   {
+    "line": "21",
+    "destination": "U Niendorf Nord",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "R",
+    "product": "BUS"
+   }
+  ],
+  "rows": [
+   {
+    "line": "U2",
+    "product": "UBAHN",
+    "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+    "station": "",
+    "time": "12:04",
+    "departure_time": "2026-07-27T12:04:00+02:00",
+    "display_time": "12:04",
+    "minutes": 4,
+    "time_mode": "departure_time",
+    "delay_seconds": 180,
+    "cancelled": false
+   },
+   {
+    "line": "S1",
+    "product": "SBAHN",
+    "destination": "Hamburg Airport",
+    "station": "",
+    "time": "12:07",
+    "departure_time": "2026-07-27T12:07:00+02:00",
+    "display_time": "AUS",
+    "minutes": 7,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": true
+   },
+   {
+    "line": "21",
+    "product": "BUS",
+    "destination": "U Niendorf Nord",
+    "station": "",
+    "time": "12:12",
+    "departure_time": "2026-07-27T12:12:00+02:00",
+    "display_time": "12:12",
+    "minutes": 12,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 min",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 min",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 min",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 min",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 m",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 m",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 m",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60 m",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "sofort",
+    "minutes": 0,
+    "time_mode": "countdown",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "60",
+    "minutes": 60,
+    "time_mode": "countdown",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "countdown",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "A",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "B",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "F",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "K",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "edge_times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "5",
+    "destination": "Burgwedel",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "A",
+    "product": "METROBUS"
+   },
+   {
+    "line": "X35",
+    "destination": "Rahlstedt",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "delay_seconds": -60,
+    "cancelled": false,
+    "station_label": "B",
+    "product": "XPRESSBUS"
+   },
+   {
+    "line": "RE7",
+    "destination": "Kiel Hbf",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "",
+    "product": "RBAHN"
+   },
+   {
+    "line": "62",
+    "destination": "Finkenwerder",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "delay_seconds": 0,
+    "cancelled": false,
+    "station_label": "F",
+    "product": "SCHIFF"
+   },
+   {
+    "line": "A1",
+    "destination": "Kaltenkirchen",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "delay_seconds": 1,
+    "cancelled": true,
+    "station_label": "K",
+    "product": "AKN"
+   }
+  ],
+  "rows": [
+   {
+    "line": "5",
+    "product": "METROBUS",
+    "destination": "Burgwedel",
+    "station": "",
+    "time": "11:58",
+    "departure_time": "2026-07-27T11:58:00+02:00",
+    "display_time": "11:58",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "X35",
+    "product": "XPRESSBUS",
+    "destination": "Rahlstedt",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:00+02:00",
+    "display_time": "12:00",
+    "minutes": 0,
+    "time_mode": "departure_time",
+    "delay_seconds": -60,
+    "cancelled": false
+   },
+   {
+    "line": "RE7",
+    "product": "RBAHN",
+    "destination": "Kiel Hbf",
+    "station": "",
+    "time": "12:00",
+    "departure_time": "2026-07-27T12:00:30+02:00",
+    "display_time": "12:00",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "62",
+    "product": "SCHIFF",
+    "destination": "Finkenwerder",
+    "station": "",
+    "time": "12:59",
+    "departure_time": "2026-07-27T12:59:59+02:00",
+    "display_time": "12:59",
+    "minutes": 60,
+    "time_mode": "departure_time",
+    "delay_seconds": 0,
+    "cancelled": false
+   },
+   {
+    "line": "A1",
+    "product": "AKN",
+    "destination": "Kaltenkirchen",
+    "station": "",
+    "time": "14:00",
+    "departure_time": "2026-07-27T14:00:00+02:00",
+    "display_time": "AUS",
+    "minutes": 120,
+    "time_mode": "departure_time",
+    "delay_seconds": 1,
+    "cancelled": true
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 min",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 min",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 min",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 min",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 min",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 min",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 min",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 min",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 min",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 m",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 m",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 m",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 m",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 m",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 m",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1 m",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3 m",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9 m",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "1",
+    "minutes": 1,
+    "time_mode": "countdown",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "3",
+    "minutes": 3,
+    "time_mode": "countdown",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "9",
+    "minutes": 9,
+    "time_mode": "countdown",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "Ü",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "ß",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "X",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "text",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [
+   {
+    "line": "<script>\"x\"</script>",
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "delay_seconds": 30,
+    "cancelled": false,
+    "station_label": "Ü",
+    "product": null
+   },
+   {
+    "line": "Ünï",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "delay_seconds": 59,
+    "cancelled": false,
+    "station_label": "ß",
+    "product": "UNKNOWN"
+   },
+   {
+    "line": "N1",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "delay_seconds": 61,
+    "cancelled": false,
+    "station_label": "X",
+    "product": "FAEHRE"
+   }
+  ],
+  "rows": [
+   {
+    "line": "<script>\"x\"</script>",
+    "product": null,
+    "destination": "Ziel & <b>fett</b> \\ 'Quote'",
+    "station": "",
+    "time": "12:01",
+    "departure_time": "2026-07-27T12:01:00+02:00",
+    "display_time": "12:01",
+    "minutes": 1,
+    "time_mode": "departure_time",
+    "delay_seconds": 30,
+    "cancelled": false
+   },
+   {
+    "line": "Ünï",
+    "product": "UNKNOWN",
+    "destination": "Gänsemarkt (Oper) – Ⅷ 😀",
+    "station": "",
+    "time": "12:03",
+    "departure_time": "2026-07-27T12:03:00+02:00",
+    "display_time": "12:03",
+    "minutes": 3,
+    "time_mode": "departure_time",
+    "delay_seconds": 59,
+    "cancelled": false
+   },
+   {
+    "line": "N1",
+    "product": "FAEHRE",
+    "destination": "Tab\tZeile Trenner\u0001\u001f\b\f\r\nEnde",
+    "station": "",
+    "time": "12:09",
+    "departure_time": "2026-07-27T12:09:00+02:00",
+    "display_time": "12:09",
+    "minutes": 9,
+    "time_mode": "departure_time",
+    "delay_seconds": 61,
+    "cancelled": false
+   }
+  ]
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": true,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ },
+ {
+  "name": "empty",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "show_station_label": false,
+  "departures": [],
+  "rows": []
+ }
+]

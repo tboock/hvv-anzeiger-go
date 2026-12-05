@@ -1,0 +1,272 @@
+# config_backup.pages
+# Backup page without and with stored backups; manual backups.
+
+== 1. GET /config-backup
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+
+== 2. GET /config-backup?saved=1
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Gespeichert. Die laufende Anwendung übernimmt die Konfiguration bei der nächsten Aktualisierung."
+
+== 3. GET /config-backup?saved=1&saved=1
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Gespeichert. Die laufende Anwendung übernimmt die Konfiguration bei der nächsten Aktualisierung."
+
+== 4. POST /config/backup
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+
+== 5. POST /config/backup
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+    backup-20260727T100101000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+
+== 6. POST /config/backup
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+    backup-20260727T100101000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+    backup-20260727T110101000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+
+== 7. GET /config-backup
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-4900174edf73.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+
+== 8. GET /config/export
+status: 200
+Content-Type: application/json; charset=utf-8
+Content-Disposition: attachment; filename="hvv-konfiguration.json"
+json:
+  {
+    "format": "hvv-anzeiger-config",
+    "schema_version": 2,
+    "config": {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 15,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "countdown",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": false,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "W",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "186",
+              "destination": "S Othmarschen",
+              "line_id": "line:186",
+              "product": "BUS",
+              "filter_mode": "destination",
+              "filter_station_ids": [
+                "Master:2"
+              ]
+            },
+            {
+              "line": "184",
+              "destination": "S Halstenbek",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "384",
+              "destination": "Elbgaustraße",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "R",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "21",
+              "destination": "U Niendorf Nord",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+
+== 9. GET /config/export?backup_id={{backup 1}}
+status: 200
+Content-Type: application/json; charset=utf-8
+Content-Disposition: attachment; filename="hvv-konfiguration.json"
+json:
+  {
+    "format": "hvv-anzeiger-config",
+    "schema_version": 2,
+    "config": {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 15,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "countdown",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": false,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "W",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "186",
+              "destination": "S Othmarschen",
+              "line_id": "line:186",
+              "product": "BUS",
+              "filter_mode": "destination",
+              "filter_station_ids": [
+                "Master:2"
+              ]
+            },
+            {
+              "line": "184",
+              "destination": "S Halstenbek",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "384",
+              "destination": "Elbgaustraße",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "R",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "21",
+              "destination": "U Niendorf Nord",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+
+== 10. GET /config/export?backup_id=backup-20990101T000000000000Z-SUFFIX.json
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-4900174edf73.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Export nicht möglich: Konfiguration oder Sicherung ist ungültig oder nicht lesbar."
+
+== 11. GET /config/export?backup_id=..%2Fconfig.json
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-4900174edf73.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Export nicht möglich: Konfiguration oder Sicherung ist ungültig oder nicht lesbar."
+
+== 12. POST /config/backup
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-4900174edf73.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 6
+
+== 13. POST /config/backup
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-4900174edf73.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 6

@@ -1,0 +1,218 @@
+# departures.geofox_429
+# Geofox answers HTTP 429 with Retry-After: 120; the gate then defers locally until it recovers.
+
+== 1. GET /api/display
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [],
+    "error": "Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "data_age_seconds": null,
+    "last_updated_label": "Noch kein erfolgreicher Abruf",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 120,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "board_html": "see below",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+board_html:
+  <div class="empty">
+    "Keine passende Abfahrt verfügbar."
+
+== 2. GET /api/departures
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [],
+    "error": "Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "data_age_seconds": null,
+    "last_updated_label": "Noch kein erfolgreicher Abruf",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 120,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+
+== 3. GET /
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/abfahrten-e97d4f5d7a5b.txt
+  title: "Abfahrten · HVV-Anzeiger"
+  notice: "Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit."
+
+== 4. GET /display
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/displaymodus-791786891030.txt
+  title: "Displaymodus · HVV-Anzeiger"
+  body class: "display-page"
+
+== 5. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "unavailable",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "night_shutdown": false,
+    "departures": [],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"unavailable\",\"valid_for_seconds\":0,\"time_mode\":\"countdown\",\"minute_unit\":\"min\",\"departures\":[]}"
+  }
+
+== 6. GET /api/esphome
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "generated_at": 1785146400,
+    "state": "unavailable",
+    "valid_for_seconds": 0,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": []
+  }
+
+== 7. GET /api/display
+note: Still inside Retry-After: Geofox is not asked.
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "departures": [],
+    "error": "Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "data_age_seconds": null,
+    "last_updated_label": "Noch kein erfolgreicher Abruf",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 60,
+    "expired": false,
+    "stale": true,
+    "last_updated": null,
+    "state": "Daten veraltet. Geofox begrenzt Anfragen; erneuter Versuch nach Wartezeit.",
+    "board_html": "see below",
+    "signal": "[]",
+    "change_summary": "Abfahrtsstatus geändert: 0 Ausfälle, 0 Verspätungen."
+  }
+board_html:
+  <div class="empty">
+    "Keine passende Abfahrt verfügbar."
+
+== 8. GET /api/display
+note: Retry-After elapsed: fetch succeeds.
+status: 200
+Content-Type: application/json; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:02"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+json:
+  {
+    "departures": [
+      {
+        "line": "U2",
+        "product": "UBAHN",
+        "destination": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+        "station": "WEI",
+        "time": "12:04",
+        "departure_time": "2026-07-27T12:04:00+02:00",
+        "display_time": "2 min",
+        "minutes": 2,
+        "time_mode": "countdown",
+        "delay_seconds": 180,
+        "cancelled": false
+      },
+      {
+        "line": "S1",
+        "product": "SBAHN",
+        "destination": "Hamburg Airport",
+        "station": "REC",
+        "time": "12:07",
+        "departure_time": "2026-07-27T12:07:00+02:00",
+        "display_time": "AUS",
+        "minutes": 5,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": true
+      },
+      {
+        "line": "BuslinieMitSehrLangemNamen12345",
+        "product": "BUS",
+        "destination": "ZielMitSehrLangemUnunterbrochenemText123456789",
+        "station": "REC",
+        "time": "12:12",
+        "departure_time": "2026-07-27T12:12:00+02:00",
+        "display_time": "10 min",
+        "minutes": 10,
+        "time_mode": "countdown",
+        "delay_seconds": 0,
+        "cancelled": false
+      }
+    ],
+    "error": null,
+    "data_age_seconds": 0,
+    "last_updated_label": "27.07.2026 12:02:01",
+    "max_age_seconds": 300,
+    "retry_in_seconds": 15,
+    "expired": false,
+    "stale": false,
+    "last_updated": "2026-07-27T12:02:01+02:00",
+    "state": "Daten aktuell.",
+    "board_html": "see below",
+    "signal": "[[\"U2\", \"Niendorf Nord \\u00fcber eine sehr lange Umsteigehaltestelle\", \"12:04\", 180, false], [\"S1\", \"Hamburg Airport\", \"12:07\", 0, true]]",
+    "change_summary": "Abfahrtsstatus geändert: 1 Ausfälle, 1 Verspätungen."
+  }
+board_html:
+  <ul class="departure-list">
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-u2">
+          <span class="sr-only">
+            "Linie"
+          "U2"
+        <div class="station">
+          "WEI"
+      <div class="destination">
+        "Niendorf Nord über eine sehr lange Umsteigehaltestelle"
+        <span class="delay">
+          "Verspätung: +3 min"
+      <div class="time ">
+        <time datetime="2026-07-27T12:04:00+02:00">
+          "12:04"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-sbahn">
+          <span class="sr-only">
+            "Linie"
+          "S1"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "Hamburg Airport"
+      <div class="time cancelled">
+        <span class="cancelled">
+          "Ausfall"
+    <li class="row">
+      <div>
+        <div class="line line-badge line-badge-bus">
+          <span class="sr-only">
+            "Linie"
+          "BuslinieMitSehrLangemNamen12345"
+        <div class="station">
+          "REC"
+      <div class="destination">
+        "ZielMitSehrLangemUnunterbrochenemText123456789"
+      <div class="time ">
+        <time datetime="2026-07-27T12:12:00+02:00">
+          "12:12"

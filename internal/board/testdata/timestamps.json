@@ -1,0 +1,57 @@
+[
+ {
+  "unix_micro": 1785146400000000,
+  "offset_seconds": 7200,
+  "timestamp": "2026-07-27T12:00:00+02:00"
+ },
+ {
+  "unix_micro": 1785146400000001,
+  "offset_seconds": 7200,
+  "timestamp": "2026-07-27T12:00:00.000001+02:00"
+ },
+ {
+  "unix_micro": 1785146459999999,
+  "offset_seconds": 7200,
+  "timestamp": "2026-07-27T12:00:59.999999+02:00"
+ },
+ {
+  "unix_micro": 1795611492345678,
+  "offset_seconds": 3600,
+  "timestamp": "2026-11-25T13:58:12.345678+01:00"
+ },
+ {
+  "unix_micro": 1767225600000000,
+  "offset_seconds": 0,
+  "timestamp": "2026-01-01T00:00:00+00:00"
+ },
+ {
+  "unix_micro": 1767225600500000,
+  "offset_seconds": 0,
+  "timestamp": "2026-01-01T00:00:00.500000+00:00"
+ },
+ {
+  "unix_micro": 1774746000000000,
+  "offset_seconds": 7200,
+  "timestamp": "2026-03-29T03:00:00+02:00"
+ },
+ {
+  "unix_micro": 1792891800000000,
+  "offset_seconds": 3600,
+  "timestamp": "2026-10-25T02:30:00+01:00"
+ },
+ {
+  "unix_micro": 1780319730000000,
+  "offset_seconds": -18000,
+  "timestamp": "2026-06-01T08:15:30-05:00"
+ },
+ {
+  "unix_micro": 1780281930120000,
+  "offset_seconds": 19800,
+  "timestamp": "2026-06-01T08:15:30.120000+05:30"
+ },
+ {
+  "unix_micro": -30610224001000000,
+  "offset_seconds": 0,
+  "timestamp": "0999-12-31T23:59:59+00:00"
+ }
+]

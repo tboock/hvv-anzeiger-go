@@ -1,0 +1,1710 @@
+[
+ {
+  "name": "fixture with example config",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\n  \"returnCode\": \"OK\",\n  \"time\": {\n    \"date\": \"27.07.2026\",\n    \"time\": \"12:00\"\n  },\n  \"departures\": [\n    {\n      \"line\": {\n        \"name\": \"184\",\n        \"direction\": \"S Halstenbek\"\n      },\n      \"station\": {\n        \"id\": \"Master:82039\"\n      },\n      \"timeOffset\": 8,\n      \"delay\": 120\n    },\n    {\n      \"line\": {\n        \"name\": \"21\",\n        \"direction\": \"U Niendorf Nord\"\n      },\n      \"station\": {\n        \"id\": \"Master:82015\"\n      },\n      \"timeOffset\": 3,\n      \"delay\": 0\n    },\n    {\n      \"line\": {\n        \"name\": \"186\",\n        \"direction\": \"S Othmarschen\"\n      },\n      \"timeOffset\": 5,\n      \"delay\": 0\n    },\n    {\n      \"line\": {\n        \"name\": \"384\",\n        \"direction\": \"S Elbgaustraße\"\n      },\n      \"station\": {\n        \"id\": \"Master:82039\"\n      },\n      \"timeOffset\": 12,\n      \"cancelled\": true\n    },\n    {\n      \"line\": {\n        \"name\": \"22\",\n        \"direction\": \"U Kellinghusenstraße\"\n      },\n      \"timeOffset\": 1\n    }\n  ]\n}\n",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82039",
+    "label": "W",
+    "name": "Weistritzstraße",
+    "routes": [
+     {
+      "destination": "S Othmarschen",
+      "filter_station_ids": [],
+      "line": "186",
+      "line_id": ""
+     },
+     {
+      "destination": "S Halstenbek",
+      "filter_station_ids": [],
+      "line": "184",
+      "line_id": ""
+     },
+     {
+      "destination": "Elbgaustraße",
+      "filter_station_ids": [],
+      "line": "384",
+      "line_id": ""
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-07-27T12:03:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "S Othmarschen",
+     "line": "186",
+     "product": "UNKNOWN",
+     "station_label": "W",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 120,
+     "destination": "S Halstenbek",
+     "line": "184",
+     "product": "UNKNOWN",
+     "station_label": "W",
+     "time": "2026-07-27T12:10:00+02:00"
+    },
+    {
+     "cancelled": true,
+     "delay_seconds": 0,
+     "destination": "S Elbgaustraße",
+     "line": "384",
+     "product": "UNKNOWN",
+     "station_label": "W",
+     "time": "2026-07-27T12:12:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "filtered and sorted",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"186\", \"direction\": \"S Othmarschen\"}, \"timeOffset\": 9, \"delay\": 120}, {\"line\": {\"name\": \"1\", \"direction\": \"Anderswo\"}, \"timeOffset\": 2}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 4, \"station\": {\"id\": \"Master:82015\"}}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 1, \"station\": {\"id\": \"Master:82039\"}}, {\"line\": {\"name\": \"184\", \"direction\": \"Irgendwohin\"}, \"timeOffset\": 3}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82039",
+    "label": "W",
+    "name": "Weistritzstraße",
+    "routes": [
+     {
+      "destination": "S Othmarschen",
+      "filter_station_ids": [],
+      "line": "186",
+      "line_id": ""
+     },
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "184",
+      "line_id": ""
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Irgendwohin",
+     "line": "184",
+     "product": "UNKNOWN",
+     "station_label": "W",
+     "time": "2026-07-27T12:03:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-07-27T12:04:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 120,
+     "destination": "S Othmarschen",
+     "line": "186",
+     "product": "UNKNOWN",
+     "station_label": "W",
+     "time": "2026-07-27T12:11:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "spring forward keeps real minutes",
+  "now": "2026-03-29T01:30:00+01:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 60}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 29}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 30}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-03-29T01:59:00+01:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-03-29T03:00:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-03-29T03:30:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "fall back first pass",
+  "now": "2026-10-25T02:30:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 0}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 29}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 30}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 90}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-10-25T02:30:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-10-25T02:59:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-10-25T02:00:00+01:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-10-25T03:00:00+01:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "fall back second pass",
+  "now": "2026-10-25T02:30:00+01:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 0}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 45}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-10-25T02:30:00+01:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-10-25T03:15:00+01:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "utc now with seconds",
+  "now": "2026-12-31T22:59:59.999999+00:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 1, \"delay\": 59}, {\"line\": {\"name\": \"21\", \"direction\": \"U Niendorf Nord\"}, \"timeOffset\": 0, \"delay\": -30}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:82015",
+    "label": "R",
+    "name": "Recknitzstraße",
+    "routes": [
+     {
+      "destination": "U Niendorf Nord",
+      "filter_station_ids": [],
+      "line": "21",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": -30,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2026-12-31T23:58:30+01:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 59,
+     "destination": "U Niendorf Nord",
+     "line": "21",
+     "product": "UNKNOWN",
+     "station_label": "R",
+     "time": "2027-01-01T00:00:59+01:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "delays shift and reorder",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 5}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 3, \"delay\": 180}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 4, \"delay\": -60}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 5, \"delay\": 0}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel später\"}, \"timeOffset\": 5, \"delay\": null}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": -60,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:03:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel später",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 180,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:06:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "stable order for equal times",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel C\"}, \"timeOffset\": 5}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel A\"}, \"timeOffset\": 5}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel B\"}, \"timeOffset\": 4, \"delay\": 60}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel D\"}, \"timeOffset\": 5}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel C",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel A",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 60,
+     "destination": "Ziel B",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel D",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "cancelled flags",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 1, \"cancelled\": true}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 2, \"cancelled\": false}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 3}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": true,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:01:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:02:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:03:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "malformed entries are ignored",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [\"invalid\", {\"line\": \"invalid\", \"timeOffset\": 1}, {\"line\": {\"name\": \"1\", \"direction\": \"Other\"}, \"timeOffset\": 1}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": null}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": [1]}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": \"bad\"}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 4, \"delay\": \"bad\"}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 4, \"delay\": [1]}, null, 17, [], {\"line\": [], \"timeOffset\": 6}, {\"line\": null, \"timeOffset\": 6}, {\"timeOffset\": 6}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 2, \"delay\": 30, \"cancelled\": true}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": true,
+     "delay_seconds": 30,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:02:30+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "fractional numbers truncate toward zero",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 8.9}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": -1.9}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 2.0, \"delay\": 30.7}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 3, \"delay\": -30.7}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 0.0, \"delay\": 0.0}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 10.0}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T11:59:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:00:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 30,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:02:30+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": -30,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:02:30+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:08:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:10:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "negative offsets",
+  "now": "2026-07-27T00:01:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": -2}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": -1, \"delay\": -120}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": -120,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-26T23:58:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-26T23:59:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "ambiguous station mapping omits label",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 2}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "A",
+    "name": "A",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:2",
+    "label": "B",
+    "name": "B",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:02:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "response station selects label",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 2, \"station\": {\"id\": \"Master:2\"}}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 3, \"station\": {\"id\": \"Master:1\"}}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 4, \"station\": {\"id\": \"Master:404\"}}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 5, \"station\": {}}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 6, \"station\": null}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 7, \"station\": \"Master:1\"}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 8, \"station\": {\"id\": null}}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 9, \"station\": {\"id\": 1}}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "A",
+    "name": "A",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:2",
+    "label": "B",
+    "name": "B",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "B",
+     "time": "2026-07-27T12:02:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "A",
+     "time": "2026-07-27T12:03:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:04:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:06:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:07:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:08:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:09:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "selected station must match its own routes",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"5\", \"direction\": \"Nedderfeld\"}, \"timeOffset\": 1, \"station\": {\"id\": \"Master:1\"}}, {\"line\": {\"name\": \"5\", \"direction\": \"Nedderfeld\"}, \"timeOffset\": 2, \"station\": {\"id\": \"Master:2\"}}, {\"line\": {\"name\": \"5\", \"direction\": \"Burgwedel\"}, \"timeOffset\": 3, \"station\": {\"id\": \"Master:1\"}}, {\"line\": {\"name\": \"5\", \"direction\": \"Burgwedel\"}, \"timeOffset\": 4}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "J",
+    "name": "Jungfernstieg",
+    "routes": [
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "U2",
+      "line_id": "line:U2"
+     },
+     {
+      "destination": "Burgwedel",
+      "filter_station_ids": [],
+      "line": "5",
+      "line_id": "line:5"
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:2",
+    "label": "D",
+    "name": "Dammtor",
+    "routes": [
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "U2",
+      "line_id": "line:U2-other"
+     },
+     {
+      "destination": "Nedderfeld",
+      "filter_station_ids": [],
+      "line": "5",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Nedderfeld",
+     "line": "5",
+     "product": "UNKNOWN",
+     "station_label": "D",
+     "time": "2026-07-27T12:02:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Burgwedel",
+     "line": "5",
+     "product": "UNKNOWN",
+     "station_label": "J",
+     "time": "2026-07-27T12:03:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Burgwedel",
+     "line": "5",
+     "product": "UNKNOWN",
+     "station_label": "J",
+     "time": "2026-07-27T12:04:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "line ids restrict matches",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"id\": \"line:U2\", \"name\": \"U2\", \"direction\": \"Niendorf Nord\", \"type\": \"UBAHN\"}, \"timeOffset\": 1}, {\"line\": {\"id\": \"line:U2-other\", \"name\": \"U2\", \"direction\": \"Mümmelmannsberg\", \"type\": {\"simpleType\": \"TRAIN\"}}, \"timeOffset\": 2}, {\"line\": {\"id\": \"line:U2-third\", \"name\": \"U2\", \"direction\": \"Nirgendwo\"}, \"timeOffset\": 3}, {\"line\": {\"name\": \"U2\", \"direction\": \"Ohne ID\"}, \"timeOffset\": 4}, {\"line\": {\"id\": \"\", \"name\": \"U2\", \"direction\": \"Leere ID\"}, \"timeOffset\": 5}, {\"line\": {\"id\": \"line:5\", \"name\": \"5\", \"direction\": \"Burgwedel\", \"type\": \"BUS\"}, \"timeOffset\": 6}, {\"line\": {\"id\": \"line:9\", \"name\": \"5\", \"direction\": \"Burgwedel\"}, \"timeOffset\": 7}, {\"line\": {\"id\": \"line:9\", \"name\": \"5\", \"direction\": \"Nedderfeld\", \"vehicleType\": \"METROBUS\"}, \"timeOffset\": 8}, {\"line\": {\"id\": \"  line:5  \", \"name\": \"5\", \"direction\": \"Burgwedel\"}, \"timeOffset\": 9}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "J",
+    "name": "Jungfernstieg",
+    "routes": [
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "U2",
+      "line_id": "line:U2"
+     },
+     {
+      "destination": "Burgwedel",
+      "filter_station_ids": [],
+      "line": "5",
+      "line_id": "line:5"
+     }
+    ]
+   },
+   {
+    "city": "Hamburg",
+    "id": "Master:2",
+    "label": "D",
+    "name": "Dammtor",
+    "routes": [
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "U2",
+      "line_id": "line:U2-other"
+     },
+     {
+      "destination": "Nedderfeld",
+      "filter_station_ids": [],
+      "line": "5",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Niendorf Nord",
+     "line": "U2",
+     "product": "UBAHN",
+     "station_label": "J",
+     "time": "2026-07-27T12:01:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Mümmelmannsberg",
+     "line": "U2",
+     "product": "TRAIN",
+     "station_label": "D",
+     "time": "2026-07-27T12:02:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ohne ID",
+     "line": "U2",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:04:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Leere ID",
+     "line": "U2",
+     "product": "UNKNOWN",
+     "station_label": "",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Burgwedel",
+     "line": "5",
+     "product": "BUS",
+     "station_label": "J",
+     "time": "2026-07-27T12:06:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Nedderfeld",
+     "line": "5",
+     "product": "METROBUS",
+     "station_label": "D",
+     "time": "2026-07-27T12:08:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Burgwedel",
+     "line": "5",
+     "product": "UNKNOWN",
+     "station_label": "J",
+     "time": "2026-07-27T12:09:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "filter ids trust the server",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"id\": \"line:U2\", \"name\": \"U2\", \"direction\": \"Niendorf Markt\"}, \"timeOffset\": 4}, {\"line\": {\"id\": \"line:U2\", \"name\": \"u2\", \"direction\": \"\"}, \"timeOffset\": 5}, {\"line\": {\"id\": \"line:U3\", \"name\": \"U2\", \"direction\": \"Niendorf Markt\"}, \"timeOffset\": 6}, {\"line\": {\"name\": \"U3\", \"direction\": \"Niendorf Markt\"}, \"timeOffset\": 7}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "J",
+    "name": "Jungfernstieg",
+    "routes": [
+     {
+      "destination": "Richtung Niendorf Nord",
+      "filter_station_ids": [
+       "Master:2",
+       "Master:3"
+      ],
+      "line": "U2",
+      "line_id": "line:U2"
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Niendorf Markt",
+     "line": "U2",
+     "product": "UNKNOWN",
+     "station_label": "J",
+     "time": "2026-07-27T12:04:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "",
+     "line": "u2",
+     "product": "UNKNOWN",
+     "station_label": "J",
+     "time": "2026-07-27T12:05:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "spelling variants",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"384\", \"direction\": \"S Elbgaustraße\"}, \"timeOffset\": 1}, {\"line\": {\"name\": \"184\", \"direction\": \"S Elbgaustraße\"}, \"timeOffset\": 2}, {\"line\": {\"name\": \"U2\", \"direction\": \"Niendorf Nord\"}, \"timeOffset\": 3}, {\"line\": {\"name\": \"u2\", \"direction\": \"\"}, \"timeOffset\": 4}, {\"line\": {\"name\": \"384\", \"direction\": \"\"}, \"timeOffset\": 5}, {\"line\": {\"name\": \"384\", \"direction\": \"Elbgau\"}, \"timeOffset\": 6}, {\"line\": {\"name\": \"384\", \"direction\": \"Elbgaustraße (Betriebshof) und weiter\"}, \"timeOffset\": 7}, {\"line\": {\"name\": \"  fähre   62 \", \"direction\": \"Finkenwerder, Fähre\"}, \"timeOffset\": 8}, {\"line\": {\"name\": \"FAEHRE 62\", \"direction\": \"Finkenwerder\"}, \"timeOffset\": 9}, {\"line\": {\"name\": \"Fähre 62\", \"direction\": \"FINKENWERDER\"}, \"timeOffset\": 10}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:7",
+    "label": "E",
+    "name": "Elbgau",
+    "routes": [
+     {
+      "destination": "Elbgaustrasse",
+      "filter_station_ids": [],
+      "line": "384",
+      "line_id": ""
+     },
+     {
+      "destination": "",
+      "filter_station_ids": [],
+      "line": "U2",
+      "line_id": ""
+     },
+     {
+      "destination": "finkenwerder",
+      "filter_station_ids": [],
+      "line": "Fähre 62",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "S Elbgaustraße",
+     "line": "384",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:01:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Niendorf Nord",
+     "line": "U2",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:03:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "",
+     "line": "u2",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:04:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "",
+     "line": "384",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Elbgau",
+     "line": "384",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:06:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Elbgaustraße (Betriebshof) und weiter",
+     "line": "384",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:07:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Finkenwerder, Fähre",
+     "line": "  fähre   62 ",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:08:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "FINKENWERDER",
+     "line": "Fähre 62",
+     "product": "UNKNOWN",
+     "station_label": "E",
+     "time": "2026-07-27T12:10:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "products",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": \"BUS\"}, \"timeOffset\": 1}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": {\"simpleType\": \"BUS\", \"shortInfo\": \"Bus\"}}, \"timeOffset\": 2}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": {\"shortInfo\": \"metro-bus\"}}, \"timeOffset\": 3}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": {\"vehicleType\": \"nacht bus\"}}, \"timeOffset\": 4}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"vehicleType\": \" schiff \"}, \"timeOffset\": 5}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": \"\", \"vehicleType\": \"AST\"}, \"timeOffset\": 6}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": \"Hubschrauber\"}, \"timeOffset\": 7}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 8}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": {}}, \"timeOffset\": 9}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": {\"simpleType\": \"\"}, \"vehicleType\": \"BUS\"}, \"timeOffset\": 10}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": 7}, \"timeOffset\": 11}, {\"line\": {\"name\": \"1\", \"direction\": \"Ziel\", \"type\": \"X_PRESS_BUS\"}, \"timeOffset\": 12}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "BUS",
+     "station_label": "T",
+     "time": "2026-07-27T12:01:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "BUS",
+     "station_label": "T",
+     "time": "2026-07-27T12:02:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "METROBUS",
+     "station_label": "T",
+     "time": "2026-07-27T12:03:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "NACHTBUS",
+     "station_label": "T",
+     "time": "2026-07-27T12:04:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "SCHIFF",
+     "station_label": "T",
+     "time": "2026-07-27T12:05:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "AST",
+     "station_label": "T",
+     "time": "2026-07-27T12:06:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:07:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:08:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:09:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:10:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:11:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "Ziel",
+     "line": "1",
+     "product": "XPRESSBUS",
+     "station_label": "T",
+     "time": "2026-07-27T12:12:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "texts are passed through unsanitized",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \" Ziel  mit\\tTab und <b>&\\\"Zeichen\\\" 🚍 \"}, \"timeOffset\": 1}, {\"line\": {\"name\": \" 1 \", \"direction\": \"ZIEL\"}, \"timeOffset\": 2}]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": " Ziel  mit\tTab und <b>&\"Zeichen\" 🚍 ",
+     "line": "1",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:01:00+02:00"
+    },
+    {
+     "cancelled": false,
+     "delay_seconds": 0,
+     "destination": "ZIEL",
+     "line": " 1 ",
+     "product": "UNKNOWN",
+     "station_label": "T",
+     "time": "2026-07-27T12:02:00+02:00"
+    }
+   ],
+   "error": null
+  }
+ },
+ {
+  "name": "departures missing",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\"}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ },
+ {
+  "name": "departures null",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":null}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ },
+ {
+  "name": "departures empty list",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":[]}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ },
+ {
+  "name": "departures empty object",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":{}}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ },
+ {
+  "name": "departures empty string",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":\"\"}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ },
+ {
+  "name": "departures zero",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":0}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ },
+ {
+  "name": "departures false",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":false}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ },
+ {
+  "name": "departures object",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":{\"unexpected\":\"object\"}}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": {
+    "http_status": 0,
+    "kind": "technical",
+    "message": "Geofox liefert keine gültige Abfahrtsliste",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   }
+  }
+ },
+ {
+  "name": "departures string",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":\"abc\"}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": {
+    "http_status": 0,
+    "kind": "technical",
+    "message": "Geofox liefert keine gültige Abfahrtsliste",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   }
+  }
+ },
+ {
+  "name": "departures number",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":3}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": {
+    "http_status": 0,
+    "kind": "technical",
+    "message": "Geofox liefert keine gültige Abfahrtsliste",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   }
+  }
+ },
+ {
+  "name": "departures true",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\":\"OK\",\"departures\":true}",
+  "stations": [
+   {
+    "city": "Hamburg",
+    "id": "Master:1",
+    "label": "T",
+    "name": "Test",
+    "routes": [
+     {
+      "destination": "Ziel",
+      "filter_station_ids": [],
+      "line": "1",
+      "line_id": ""
+     }
+    ]
+   }
+  ],
+  "want": {
+   "departures": [],
+   "error": {
+    "http_status": 0,
+    "kind": "technical",
+    "message": "Geofox liefert keine gültige Abfahrtsliste",
+    "retry_after_seconds": 0,
+    "return_code": ""
+   }
+  }
+ },
+ {
+  "name": "no stations configured",
+  "now": "2026-07-27T12:00:00+02:00",
+  "response": "{\"returnCode\": \"OK\", \"departures\": [{\"line\": {\"name\": \"1\", \"direction\": \"Ziel\"}, \"timeOffset\": 2}]}",
+  "stations": [],
+  "want": {
+   "departures": [],
+   "error": null
+  }
+ }
+]

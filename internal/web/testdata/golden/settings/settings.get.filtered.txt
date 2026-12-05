@@ -1,0 +1,8 @@
+# settings.get.filtered
+# GET /settings for a configuration with a filtered route.
+
+== 1. GET /settings
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"

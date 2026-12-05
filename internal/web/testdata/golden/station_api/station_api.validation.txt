@@ -1,0 +1,111 @@
+# station_api.validation
+# Query validation errors (HTTP 400).
+
+== 1. GET /api/stations
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [],
+    "error": "Bitte mindestens zwei Zeichen eingeben"
+  }
+
+== 2. GET /api/stations?q=a
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [],
+    "error": "Bitte mindestens zwei Zeichen eingeben"
+  }
+
+== 3. GET /api/stations?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [],
+    "error": "Suchbegriff oder Stadt ist zu lang"
+  }
+
+== 4. GET /api/stations?q=ab&city=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [],
+    "error": "Suchbegriff oder Stadt ist zu lang"
+  }
+
+== 5. GET /api/lines
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "lines": [],
+    "error": "Geofox-ID ist ungültig"
+  }
+
+== 6. GET /api/lines?station_id=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "lines": [],
+    "error": "Geofox-ID ist ungültig"
+  }
+
+== 7. GET /api/lines?station_id=Master%0A1
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "lines": [],
+    "error": "Geofox-ID ist ungültig"
+  }
+
+== 8. GET /api/line-routes?station_id=Master%3A82039
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "routes": [],
+    "error": "Linien-ID ist ungültig"
+  }
+
+== 9. GET /api/line-routes?line_id=line%3A186
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "routes": [],
+    "error": "Geofox-ID ist ungültig"
+  }
+
+== 10. GET /api/line-routes?station_id=Master%3A82039&line_id=line%3AU2
+status: 400
+Content-Type: application/json; charset=utf-8
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+json:
+  {
+    "routes": [],
+    "error": "Linie ist an dieser Haltestelle nicht verfügbar"
+  }
+
+== 11. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3A186&q=qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [],
+    "error": "Suchbegriff ist zu lang"
+  }
+
+== 12. GET /api/line-stations?station_id=Master%3A82039&line_id=line%3AU2
+status: 400
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "stations": [],
+    "error": "Linie ist an dieser Haltestelle nicht verfügbar"
+  }

@@ -1,0 +1,70 @@
+# status.night
+# The night window is active: the feed reports night without a fetch, and the service is healthy.
+
+== 1. GET /api/smart-home
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 1,
+    "state": "night",
+    "generated_at": "2026-07-27T12:00:00+02:00",
+    "last_updated": null,
+    "data_age_seconds": null,
+    "stale": false,
+    "night_shutdown": true,
+    "departures": [],
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"night\",\"valid_for_seconds\":60,\"time_mode\":\"countdown\",\"minute_unit\":\"min\",\"departures\":[]}"
+  }
+
+== 2. GET /api/health
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 0,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": true,
+    "consumer_idle_seconds": null,
+    "last_successful_fetch": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "consecutive_failures": 0,
+    "error_kind": "none",
+    "retry_in_seconds": 0,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 3. GET /api/diagnostics
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 0,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": true,
+    "consumer_idle_seconds": null,
+    "last_successful_fetch": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "consecutive_failures": 0,
+    "error_kind": "none",
+    "retry_in_seconds": 0,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 4. GET /diagnostics
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/gesundheit-diagnose-8163c48a0119.txt
+  title: "Gesundheit & Diagnose · HVV-Anzeiger"

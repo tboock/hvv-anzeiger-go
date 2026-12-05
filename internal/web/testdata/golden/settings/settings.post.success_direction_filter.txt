@@ -1,0 +1,96 @@
+# settings.post.success_direction_filter
+# Valid save that switches line 186 to a direction filter; the server rewrites destination and ids.
+
+== 1. POST /settings
+status: 303
+Location: /settings?saved=1
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weistritzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Recknitzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+body: none
+files:
+  config.json:
+    {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 15,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "countdown",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": false,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "W",
+          "serviceTypes": [
+            "bus"
+          ],
+          "routes": [
+            {
+              "line": "186",
+              "destination": "Richtung S Othmarschen",
+              "line_id": "line:186",
+              "product": "BUS",
+              "filter_mode": "direction",
+              "filter_station_ids": [
+                "Master:1",
+                "Master:2"
+              ]
+            },
+            {
+              "line": "184",
+              "destination": "S Halstenbek",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "384",
+              "destination": "Elbgaustraße",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "R",
+          "serviceTypes": [
+            "bus"
+          ],
+          "routes": [
+            {
+              "line": "21",
+              "destination": "U Niendorf Nord",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177

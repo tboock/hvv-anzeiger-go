@@ -1,0 +1,178 @@
+[
+ {
+  "in": "",
+  "out": ""
+ },
+ {
+  "in": " ",
+  "out": ""
+ },
+ {
+  "in": "Recknitzstraße",
+  "out": "recknitzstrasse"
+ },
+ {
+  "in": "RECKNITZSTRASSE",
+  "out": "recknitzstrasse"
+ },
+ {
+  "in": "  Viele   Leerzeichen\tund\nZeilen  ",
+  "out": "viele leerzeichen und zeilen"
+ },
+ {
+  "in": "Ünïcödé",
+  "out": "unicode"
+ },
+ {
+  "in": "Ärger Öl Übel ÄÖÜ äöü ß ẞ",
+  "out": "arger ol ubel aou aou ss ss"
+ },
+ {
+  "in": "Café Crème Brûlée",
+  "out": "cafe creme brulee"
+ },
+ {
+  "in": "naïve façade",
+  "out": "naive facade"
+ },
+ {
+  "in": "Łódź",
+  "out": "łodz"
+ },
+ {
+  "in": "Dvořák",
+  "out": "dvorak"
+ },
+ {
+  "in": "Øresund Ångström",
+  "out": "øresund angstrom"
+ },
+ {
+  "in": "İstanbul ISTANBUL ıstanbul",
+  "out": "istanbul istanbul ıstanbul"
+ },
+ {
+  "in": "ΟΔΟΣ ὀδός ς σ Σ",
+  "out": "οδοσ οδοσ σ σ σ"
+ },
+ {
+  "in": "ﬁn ﬂach ﬀ ﬃ ﬆ",
+  "out": "fin flach ff ffi st"
+ },
+ {
+  "in": "ｆｕｌｌｗｉｄｔｈ　ＴＥＸＴ １２３",
+  "out": "fullwidth text 123"
+ },
+ {
+  "in": "x² y³ ½ ¼ ℌ ℃ № ™ Ω K Å µ",
+  "out": "x2 y3 1⁄2 1⁄4 H °C No TM ω k a μ"
+ },
+ {
+  "in": "한국어 지하철",
+  "out": "한국어 지하철"
+ },
+ {
+  "in": "العَرَبِيَّة",
+  "out": "العربية"
+ },
+ {
+  "in": "עִבְרִית",
+  "out": "עברית"
+ },
+ {
+  "in": "हिन्दी क़",
+  "out": "हिनदी क"
+ },
+ {
+  "in": "ภาษาไทย ที่",
+  "out": "ภาษาไทย ที"
+ },
+ {
+  "in": "Tiếng Việt",
+  "out": "tieng viet"
+ },
+ {
+  "in": "Йошкар-Ола ёж",
+  "out": "иошкар-ола еж"
+ },
+ {
+  "in": "東京駅 とうきょう ガ",
+  "out": "東京駅 とうきょう カ"
+ },
+ {
+  "in": "🚍 bus 👨‍👩‍👧 ❤️",
+  "out": "🚍 bus 👨‍👩‍👧 ❤️"
+ },
+ {
+  "in": "a b c　d​e f g",
+  "out": "a b c d​e f g"
+ },
+ {
+  "in": "a\u001cb\u001dc\u001ed\u001fe\u000bf\fgh",
+  "out": "a b c d e f g h"
+ },
+ {
+  "in": "ǅ ǈ ǋ ǲ",
+  "out": "dz lj nj dz"
+ },
+ {
+  "in": "ſtraße",
+  "out": "strasse"
+ },
+ {
+  "in": "é è ö ñ å",
+  "out": "e e o n a"
+ },
+ {
+  "in": "S Elbgaustraße",
+  "out": "s elbgaustrasse"
+ },
+ {
+  "in": "U Niendorf Nord",
+  "out": "u niendorf nord"
+ },
+ {
+  "in": "Hamburg, Hauptbahnhof Süd",
+  "out": "hamburg, hauptbahnhof sud"
+ },
+ {
+  "in": "St. Pauli-Landungsbrücken",
+  "out": "st. pauli-landungsbrucken"
+ },
+ {
+  "in": "ZOB/Hauptbahnhof (Bus)",
+  "out": "zob/hauptbahnhof (bus)"
+ },
+ {
+  "in": "a̸b ⃐",
+  "out": "ab"
+ },
+ {
+  "in": "ﬁ̇",
+  "out": "fi"
+ },
+ {
+  "in": "ǆ Ǆ ǅ",
+  "out": "dz dz dz"
+ },
+ {
+  "in": "ᾈ ᾳ ῼ",
+  "out": "αι αι ωι"
+ },
+ {
+  "in": "ŉ ǰ ΐ",
+  "out": "ʼn j ι"
+ },
+ {
+  "in": "Ⅷ ⅷ ㎞ ㏒",
+  "out": "viii viii km log"
+ },
+ {
+  "in": "ẞß",
+  "out": "ssss"
+ },
+ {
+  "in": "Straße/Strasse/STRAẞE",
+  "out": "strasse/strasse/strasse"
+ }
+]

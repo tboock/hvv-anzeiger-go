@@ -1,0 +1,16 @@
+# settings.post.station_route_not_object
+# A route is not an object.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Konfigurationsabschnitt muss ein JSON-Objekt sein"
+  marker stations[0]: "Konfigurationsabschnitt muss ein JSON-Objekt sein"
+  marker stations[0].routes: "Konfigurationsabschnitt muss ein JSON-Objekt sein"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

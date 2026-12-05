@@ -1,0 +1,23 @@
+# auth.no_device_token
+# No device token configured: the device feed rejects every token; settings page has no CYD card.
+
+== 1. GET /api/esphome
+status: 401
+WWW-Authenticate: Bearer realm="hvv-anzeiger-cyd"
+body: none
+
+== 2. GET /api/esphome
+status: 401
+WWW-Authenticate: Bearer realm="hvv-anzeiger-cyd"
+body: none
+
+== 3. GET /api/esphome
+status: 401
+WWW-Authenticate: Bearer realm="hvv-anzeiger-cyd"
+body: none
+
+== 4. GET /settings
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-4b613633f977.txt
+  title: "Einstellungen · HVV-Anzeiger"

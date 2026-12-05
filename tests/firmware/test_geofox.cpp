@@ -1,9 +1,73 @@
 #include "../../esphome/hvv_board.h"
 #include "../../esphome/hvv_geofox.h"
 #include <cassert>
+#include <fstream>
+#include <iostream>
 #include <string>
 
-int main() {
+// check_shared_cases compares the firmware with the cases in the file at
+// path, which internal/firmwaretest derives from the request table of the
+// backend's Geofox client. The firmware must sign every request body like
+// the backend, and it must build the same body for the requests that it can
+// express. It returns the number of cases that differ.
+static int check_shared_cases(const char *path) {
+  std::ifstream input(path);
+  JsonDocument cases;
+  if (!input || deserializeJson(cases, input)) {
+    std::cerr << path << " is not a readable JSON file\n";
+    return 1;
+  }
+  int failures = 0;
+
+  JsonArrayConst signatures = cases["signatures"].as<JsonArrayConst>();
+  for (JsonObjectConst c : signatures) {
+    const std::string got = hvv::geofox_signature(
+        c["body"].as<std::string>(), c["password"].as<std::string>());
+    const std::string want = c["want"].as<std::string>();
+    if (got != want) {
+      std::cerr << "geofox_signature for \"" << c["name"].as<std::string>()
+                << "\" = \"" << got << "\", want \"" << want << "\"\n";
+      ++failures;
+    }
+  }
+
+  JsonArrayConst bodies = cases["bodies"].as<JsonArrayConst>();
+  for (JsonObjectConst c : bodies) {
+    const std::string got = hvv::geofox_request_body(
+        c["stations"].as<std::string>(), c["epoch"].as<int64_t>());
+    const std::string want = c["want"].as<std::string>();
+    if (got != want) {
+      std::cerr << "geofox_request_body for \"" << c["name"].as<std::string>()
+                << "\" =\n  " << got << "\nwant\n  " << want << "\n";
+      ++failures;
+    }
+  }
+
+  if (signatures.size() == 0 || bodies.size() == 0) {
+    std::cerr << path << " holds " << signatures.size() << " signatures and "
+              << bodies.size() << " bodies; both lists must have cases\n";
+    ++failures;
+  }
+  return failures;
+}
+
+int main(int argc, char **argv) {
+  if (argc != 2) {
+    std::cerr << "usage: test_geofox <cases.json>\n";
+    return 2;
+  }
+  if (check_shared_cases(argv[1]) != 0) return 1;
+
+  // The firmware sends no request without a station or for more stations
+  // than it can show, and none for a station list it cannot read.
+  const int64_t noon = 1785146400;  // 2026-07-27T12:00:00+02:00
+  assert(hvv::geofox_request_body("[]", noon).empty());
+  assert(hvv::geofox_request_body(
+             R"json([{"id":"a"},{"id":"b"},{"id":"c"},{"id":"d"},{"id":"e"}])json", noon)
+             .empty());
+  assert(hvv::geofox_request_body("{}", noon).empty());
+  assert(hvv::geofox_request_body("not JSON", noon).empty());
+
   const std::string stations =
       R"json([{"name":"Station","city":"Hamburg","id":"stop:1","label":"S","routes":[]}])json";
   const std::string response = R"json({"returnCode":"OK","departures":[

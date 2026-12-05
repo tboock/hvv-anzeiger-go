@@ -1,0 +1,59 @@
+{
+  "api": {
+    "base_url": "https://gti.geofox.de/gti/public",
+    "version": 63,
+    "refresh_seconds": 15,
+    "request_timeout_seconds": 8,
+    "max_departures": 5,
+    "max_time_offset_minutes": 90,
+    "max_stale_age_minutes": 5
+  },
+  "display": {
+    "show_station_label": false,
+    "time_mode": "countdown",
+    "minute_unit": "m"
+  },
+  "night_shutdown": {
+    "enabled": false,
+    "start": "21:00",
+    "end": "06:30"
+  },
+  "stations": [
+    {
+      "name": "Weistritzstraße",
+      "city": "Hamburg",
+      "id": "Master:82039",
+      "label": "W",
+      "routes": [
+        {
+          "line": "S1",
+          "destination": "Wedel"
+        },
+        {
+          "line": "S2",
+          "destination": "Altona"
+        },
+        {
+          "line": "S7",
+          "destination": "Bergedorf"
+        }
+      ]
+    },
+    {
+      "name": "Recknitzstraße",
+      "city": "Hamburg",
+      "id": "Master:82015",
+      "label": "R",
+      "routes": [
+        {
+          "line": "S3",
+          "destination": "Pinneberg"
+        },
+        {
+          "line": "S5",
+          "destination": "Stade"
+        }
+      ]
+    }
+  ]
+}

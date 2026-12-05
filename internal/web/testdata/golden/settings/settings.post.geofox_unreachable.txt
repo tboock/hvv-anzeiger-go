@@ -1,0 +1,14 @@
+# settings.post.geofox_unreachable
+# Geofox unreachable during validation.
+
+== 1. POST /settings
+status: 503
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Geofox ist aktuell nicht erreichbar."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

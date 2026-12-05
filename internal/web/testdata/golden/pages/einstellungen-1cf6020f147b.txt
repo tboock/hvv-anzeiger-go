@@ -1,0 +1,393 @@
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>
+        "Einstellungen"
+      <div class="subtle">
+        "Bedienbare Felder · jede Änderung wird validiert"
+    <div>
+      <a href="/config-backup">
+        "Sicherung & Wiederherstellung"
+      "·"
+      <a href="/">
+        "← Abfahrten"
+  <form accept-charset="UTF-8" action="/settings" method="post" onsubmit="return prepareConfig()">
+    <section class="card">
+      <h2>
+        "CYD-Verbindung"
+      <p>
+        "Dieser zufällige Schlüssel gilt nur für den schreibgeschützten ESPHome-Abfahrtsfeed. Er ist unabhängig vom Webpasswort."
+      <code>
+        "fake-device-token-0123456789-abcdefghijklmn"
+    <section class="card">
+      <h2>
+        "Weboberfläche"
+      <p class="subtle">
+        "Benutzername:"
+        <code>
+          "hvv-anzeiger"
+        ". Ein leeres Passwortfeld lässt den bisherigen Wert unverändert."
+      <label for="web_password">
+        "Neues Webpasswort"
+      <input autocomplete="new-password" id="web_password" name="web_password" placeholder="unverändert lassen" type="password">
+    <section class="card">
+      <h2>
+        "Geofox-Zugang"
+      <label for="user">
+        "Anwendungs-ID"
+      <input autocomplete="username" id="user" name="user" value="fake-geofox-user">
+      <label for="password">
+        "Passwort"
+      <input autocomplete="new-password" id="password" name="password" placeholder="unverändert lassen" type="password">
+    <section class="card">
+      <h2>
+        "Geofox-API"
+      <div class="grid">
+        <div class="setting">
+          <label for="api.base_url">
+            "api.base_url"
+          <div class="control-row">
+            <input data-default="https://gti.geofox.de/gti/public" data-path="api.base_url" id="api.base_url" type="text" value="https://gti.geofox.de/gti/public">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Offizielle HTTPS-Adresse der Geofox-Schnittstelle."
+        <div class="setting">
+          <label for="api.version">
+            "api.version"
+          <div class="control-row">
+            <input data-default="63" data-path="api.version" id="api.version" type="number" value="63">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "API-Version des Geofox-Vertrags."
+        <div class="setting">
+          <label for="api.refresh_seconds">
+            "api.refresh_seconds"
+          <div class="control-row">
+            <input data-default="15" data-path="api.refresh_seconds" id="api.refresh_seconds" type="number" value="15">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Sekunden zwischen Abfragen; mindestens 15."
+        <div class="setting">
+          <label for="api.request_timeout_seconds">
+            "api.request_timeout_seconds"
+          <div class="control-row">
+            <input data-default="8" data-path="api.request_timeout_seconds" id="api.request_timeout_seconds" type="number" value="8">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Maximale Wartezeit pro Anfrage."
+        <div class="setting">
+          <label for="api.max_departures">
+            "api.max_departures"
+          <div class="control-row">
+            <input data-default="5" data-path="api.max_departures" id="api.max_departures" type="number" value="5">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Sichtbare Abfahrten; 1 bis 5."
+        <div class="setting">
+          <label for="api.max_time_offset_minutes">
+            "api.max_time_offset_minutes"
+          <div class="control-row">
+            <input data-default="90" data-path="api.max_time_offset_minutes" id="api.max_time_offset_minutes" type="number" value="90">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Wie weit in die Zukunft gesucht wird."
+        <div class="setting">
+          <label for="api.max_stale_age_minutes">
+            "api.max_stale_age_minutes"
+          <div class="control-row">
+            <input data-default="5" data-path="api.max_stale_age_minutes" id="api.max_stale_age_minutes" type="number" value="5">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Wie lange alte Daten sichtbar bleiben."
+    <section class="card">
+      <h2>
+        "Display"
+      <div class="grid">
+        <div class="setting">
+          <label for="display.show_station_label">
+            "Haltestellen-Label anzeigen"
+          <div class="control-row">
+            <input checked="" data-default="true" data-path="display.show_station_label" data-type="bool" id="display.show_station_label" type="checkbox" value="true">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Blendet das blaue Haltestellen-Kürzel bei jeder Abfahrt aus. Bei mehreren Haltestellen ist dann nicht mehr direkt erkennbar, zu welcher Haltestelle eine Abfahrt gehört."
+        <div class="setting">
+          <label for="display.time_mode">
+            "display.time_mode"
+          <div class="control-row">
+            <select data-default="countdown" data-path="display.time_mode" id="display.time_mode">
+              <option selected="" value="countdown">
+                "Minuten bis Abfahrt"
+              <option value="departure_time">
+                "Abfahrtszeit"
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Minuten bis Abfahrt oder konkrete Abfahrtszeit; gilt für Dashboard und angeschlossene Anzeigen. Der reine Web-Displaymodus zeigt immer die absolute Abfahrtszeit."
+        <div class="setting">
+          <label for="display.minute_unit">
+            "display.minute_unit"
+          <div class="control-row">
+            <select data-default="min" data-path="display.minute_unit" id="display.minute_unit">
+              <option selected="" value="min">
+                "min"
+              <option value="m">
+                "m"
+              <option value="none">
+                "keine Einheit"
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Einheit für den Countdown; bei Abfahrtszeit nicht relevant."
+    <section class="card">
+      <h2>
+        "Nachtabschaltung"
+      <div class="grid">
+        <div class="setting">
+          <label for="night_shutdown.enabled">
+            "night_shutdown.enabled"
+          <div class="control-row">
+            <select data-default="false" data-path="night_shutdown.enabled" data-type="bool" id="night_shutdown.enabled">
+              <option selected="" value="false">
+                "Nein"
+              <option value="true">
+                "Ja"
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Pausiert nachts Abfragen für angeschlossene Anzeigen."
+        <div class="setting">
+          <label for="night_shutdown.start">
+            "night_shutdown.start"
+          <div class="control-row">
+            <input data-default="21:00" data-path="night_shutdown.start" id="night_shutdown.start" type="time" value="21:00">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Beginn in Hamburger Ortszeit (HH:MM)."
+        <div class="setting">
+          <label for="night_shutdown.end">
+            "night_shutdown.end"
+          <div class="control-row">
+            <input data-default="06:30" data-path="night_shutdown.end" id="night_shutdown.end" type="time" value="06:30">
+            <button class="reset" onclick="resetField(this)" type="button">
+              "Auf Standard zurücksetzen"
+          <div class="subtle">
+            "Ende in Hamburger Ortszeit (HH:MM)."
+    <section class="card">
+      <div class="station-heading">
+        <div>
+          <h2>
+            "Haltestellen und Linien"
+          <p class="subtle">
+            "Haltestelle eintippen, Geofox-Vorschlag auswählen; Name, Stadt und ID werden automatisch übernommen."
+        <button onclick="addStation()" type="button">
+          "Haltestelle hinzufügen"
+      <div class="setup-guide">
+        <strong>
+          "So richtest du eine Haltestelle ein"
+        <ol>
+          <li>
+            "Name eingeben und einen Geofox-Treffer auswählen. Stadt, Geofox-ID und Kürzel werden automatisch ergänzt."
+          <li>
+            "Auf „Verfügbare Linien laden“ klicken und die gewünschten Linien markieren."
+          <li>
+            "Bei Bedarf Richtung oder Zielstation festlegen und anschließend unten „Speichern und prüfen“ wählen."
+      <div id="stations">
+        <article class="station-card" data-station="" data-valid="true">
+          <div class="station-heading">
+            <h3>
+              "Haltestelle 1"
+            <button class="reset" onclick="this.closest('[data-station]').remove()" type="button">
+              "Haltestelle entfernen"
+          <div class="grid">
+            <div>
+              <label>
+                "Name"
+              <input autocomplete="off" data-station-field="name" maxlength="120" required="" value="Weistritzstraße">
+              <div class="subtle">
+                "Mindestens 2 Zeichen. Vorschläge erscheinen automatisch."
+              <div class="station-search" data-station-search="" hidden="">
+                <select aria-label="Geofox-Vorschläge" data-station-results="">
+                <span class="subtle" data-search-message="">
+            <div>
+              <label>
+                "Stadt"
+              <input data-station-field="city" maxlength="80" required="" value="Hamburg">
+              <div class="subtle">
+                "Wird nach Auswahl aus Geofox übernommen."
+            <div>
+              <label>
+                "Geofox-ID"
+              <input data-station-field="id" maxlength="160" readonly="" tabindex="-1" value="Master:82039">
+              <div class="subtle">
+                "Technisches Metadatum; wird automatisch gesetzt."
+            <div>
+              <label>
+                "Kürzel"
+              <input data-station-field="label" maxlength="3" required="" value="W">
+              <div class="subtle">
+                "Wird bei der Auswahl automatisch mit einem freien Kürzel aus dem Stationsnamen vorausgefüllt."
+          <input data-station-field="serviceTypes" type="hidden" value="[]">
+          <details class="help-box">
+            <summary>
+              "Richtung oder Zielstation?"
+            <p>
+              <strong>
+                "Richtung"
+              "wählt später den Linienast; auch Fahrten, die vorher enden, können angezeigt werden."
+              <strong>
+                "Zu Zielstation"
+              "zeigt nur Fahrten, die diese Station tatsächlich erreichen. Beispiel: U2 Richtung Niendorf Nord kann einen Kurzläufer nach Niendorf Markt enthalten; „Zu Zielstation Niendorf Nord“ nicht."
+          <div class="line-picker" data-line-picker="" data-selected-lines="[]">
+            <div class="line-picker-header">
+              <div>
+                <h4>
+                  "Linien und Ziele"
+                <p class="subtle line-picker-help">
+                  "Linien laden, auswählen und danach optional eine Richtung oder Zielstation festlegen."
+              <span class="step-pill" data-line-status="">
+                "2 · Linien laden"
+            <div class="control-row line-picker-actions">
+              <button data-load-lines="" onclick="loadLines(this)" type="button">
+                "Verfügbare Linien laden"
+              <span class="subtle" data-lines-message="">
+                "Schritt 2: Verfügbare Linien laden."
+            <div class="line-filter-row" data-line-filter-row="" hidden="">
+              <input aria-label="Linien filtern" autocomplete="off" data-line-search="" placeholder="Linie suchen, z. B. 124 oder U2 …" type="search">
+              <span class="line-count" data-line-count="">
+            <div aria-label="Verfügbare Linien" class="line-options" data-line-options="" role="group">
+            <div data-route-configs="">
+          <div data-routes="">
+            <div class="route-row">
+              <input aria-label="Linie" data-route="line" placeholder="Linie" value="186">
+              <input aria-label="Ziel" data-route="destination" placeholder="Ziel" value="S Othmarschen">
+              <input data-route-line-id="" type="hidden" value="">
+              <input data-route-product="" type="hidden" value="">
+              <input data-route-filter-mode="" type="hidden" value="">
+              <input data-route-filter-ids="" type="hidden" value="[]">
+              <button class="reset" onclick="this.parentElement.remove()" type="button">
+                "Route entfernen"
+            <div class="route-row">
+              <input aria-label="Linie" data-route="line" placeholder="Linie" value="184">
+              <input aria-label="Ziel" data-route="destination" placeholder="Ziel" value="S Halstenbek">
+              <input data-route-line-id="" type="hidden" value="">
+              <input data-route-product="" type="hidden" value="">
+              <input data-route-filter-mode="" type="hidden" value="">
+              <input data-route-filter-ids="" type="hidden" value="[]">
+              <button class="reset" onclick="this.parentElement.remove()" type="button">
+                "Route entfernen"
+            <div class="route-row">
+              <input aria-label="Linie" data-route="line" placeholder="Linie" value="384">
+              <input aria-label="Ziel" data-route="destination" placeholder="Ziel" value="Elbgaustraße">
+              <input data-route-line-id="" type="hidden" value="">
+              <input data-route-product="" type="hidden" value="">
+              <input data-route-filter-mode="" type="hidden" value="">
+              <input data-route-filter-ids="" type="hidden" value="[]">
+              <button class="reset" onclick="this.parentElement.remove()" type="button">
+                "Route entfernen"
+          <details>
+            <summary>
+              "Route von Hand eintragen"
+            <p class="subtle">
+              "Für Verbindungen, die die Geofox-Linienauswahl nicht anbietet: Linie und Ziel als Text. Sonst bitte die Geofox-Linienauswahl verwenden."
+            <button onclick="addRoute(this)" type="button">
+              "Route hinzufügen"
+        <article class="station-card" data-station="" data-valid="true">
+          <div class="station-heading">
+            <h3>
+              "Haltestelle 2"
+            <button class="reset" onclick="this.closest('[data-station]').remove()" type="button">
+              "Haltestelle entfernen"
+          <div class="grid">
+            <div>
+              <label>
+                "Name"
+              <input autocomplete="off" data-station-field="name" maxlength="120" required="" value="Recknitzstraße">
+              <div class="subtle">
+                "Mindestens 2 Zeichen. Vorschläge erscheinen automatisch."
+              <div class="station-search" data-station-search="" hidden="">
+                <select aria-label="Geofox-Vorschläge" data-station-results="">
+                <span class="subtle" data-search-message="">
+            <div>
+              <label>
+                "Stadt"
+              <input data-station-field="city" maxlength="80" required="" value="Hamburg">
+              <div class="subtle">
+                "Wird nach Auswahl aus Geofox übernommen."
+            <div>
+              <label>
+                "Geofox-ID"
+              <input data-station-field="id" maxlength="160" readonly="" tabindex="-1" value="Master:82015">
+              <div class="subtle">
+                "Technisches Metadatum; wird automatisch gesetzt."
+            <div>
+              <label>
+                "Kürzel"
+              <input data-station-field="label" maxlength="3" required="" value="R">
+              <div class="subtle">
+                "Wird bei der Auswahl automatisch mit einem freien Kürzel aus dem Stationsnamen vorausgefüllt."
+          <input data-station-field="serviceTypes" type="hidden" value="[]">
+          <details class="help-box">
+            <summary>
+              "Richtung oder Zielstation?"
+            <p>
+              <strong>
+                "Richtung"
+              "wählt später den Linienast; auch Fahrten, die vorher enden, können angezeigt werden."
+              <strong>
+                "Zu Zielstation"
+              "zeigt nur Fahrten, die diese Station tatsächlich erreichen. Beispiel: U2 Richtung Niendorf Nord kann einen Kurzläufer nach Niendorf Markt enthalten; „Zu Zielstation Niendorf Nord“ nicht."
+          <div class="line-picker" data-line-picker="" data-selected-lines="[]">
+            <div class="line-picker-header">
+              <div>
+                <h4>
+                  "Linien und Ziele"
+                <p class="subtle line-picker-help">
+                  "Linien laden, auswählen und danach optional eine Richtung oder Zielstation festlegen."
+              <span class="step-pill" data-line-status="">
+                "2 · Linien laden"
+            <div class="control-row line-picker-actions">
+              <button data-load-lines="" onclick="loadLines(this)" type="button">
+                "Verfügbare Linien laden"
+              <span class="subtle" data-lines-message="">
+                "Schritt 2: Verfügbare Linien laden."
+            <div class="line-filter-row" data-line-filter-row="" hidden="">
+              <input aria-label="Linien filtern" autocomplete="off" data-line-search="" placeholder="Linie suchen, z. B. 124 oder U2 …" type="search">
+              <span class="line-count" data-line-count="">
+            <div aria-label="Verfügbare Linien" class="line-options" data-line-options="" role="group">
+            <div data-route-configs="">
+          <div data-routes="">
+            <div class="route-row">
+              <input aria-label="Linie" data-route="line" placeholder="Linie" value="21">
+              <input aria-label="Ziel" data-route="destination" placeholder="Ziel" value="U Niendorf Nord">
+              <input data-route-line-id="" type="hidden" value="">
+              <input data-route-product="" type="hidden" value="">
+              <input data-route-filter-mode="" type="hidden" value="">
+              <input data-route-filter-ids="" type="hidden" value="[]">
+              <button class="reset" onclick="this.parentElement.remove()" type="button">
+                "Route entfernen"
+          <details>
+            <summary>
+              "Route von Hand eintragen"
+            <p class="subtle">
+              "Für Verbindungen, die die Geofox-Linienauswahl nicht anbietet: Linie und Ziel als Text. Sonst bitte die Geofox-Linienauswahl verwenden."
+            <button onclick="addRoute(this)" type="button">
+              "Route hinzufügen"
+    <input name="config_revision" type="hidden" value="REVISION OF CONFIG.JSON">
+    <textarea hidden="" id="config_json" name="config_json">
+      "{\"api\":{\"base_url\":\"https://gti.geofox.de/gti/public\",\"version\":63,\"refresh_seconds\":15,\"request_timeout_seconds\":8,\"max_departures\":5,\"max_time_offset_minutes\":90,\"max_stale_age_minutes\":5},\"display\":{\"show_station_label\":true,\"time_mode\":\"countdown\",\"minute_unit\":\"min\"},\"night_shutdown\":{\"enabled\":false,\"start\":\"21:00\",\"end\":\"06:30\"},\"stations\":[{\"name\":\"Weistritzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82039\",\"label\":\"W\",\"serviceTypes\":[],\"routes\":[{\"line\":\"186\",\"destination\":\"S Othmarschen\",\"line_id\":null,\"product\":null,\"filter_mode\":null,\"filter_station_ids\":[]},{\"line\":\"184\",\"destination\":\"S Halstenbek\",\"line_id\":null,\"product\":null,\"filter_mode\":null,\"filter_station_ids\":[]},{\"line\":\"384\",\"destination\":\"Elbgaustraße\",\"line_id\":null,\"product\":null,\"filter_mode\":null,\"filter_station_ids\":[]}]},{\"name\":\"Recknitzstraße\",\"city\":\"Hamburg\",\"id\":\"Master:82015\",\"label\":\"R\",\"serviceTypes\":[],\"routes\":[{\"line\":\"21\",\"destination\":\"U Niendorf Nord\",\"line_id\":null,\"product\":null,\"filter_mode\":null,\"filter_station_ids\":[]}]}]}"
+    <input name="csrf_token" type="hidden" value="CSRF">
+    <p>
+      <button id="save-settings" type="submit">
+        "Speichern und prüfen"
+  <script>
+    "assets/settings.js"

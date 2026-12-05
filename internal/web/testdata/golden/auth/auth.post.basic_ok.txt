@@ -1,0 +1,107 @@
+# auth.post.basic_ok
+# Every POST route with an empty form and credentials: basic_ok.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-0b32b8154f01.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Ungültige Sitzungsbestätigung"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 2. POST /config/preview
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 3. POST /config/apply
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 4. POST /config/cancel
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 5. POST /config/backup
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 6. POST /change-password
+status: 404
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-e37129efb723.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 7. POST /system/restart
+status: 404
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-e37129efb723.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 8. POST /api/esphome
+status: 405
+Content-Type: text/html; charset=utf-8
+Allow: GET, HEAD
+page: pages/fehler-dfb9aceffd69.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 9. POST /unknown
+status: 404
+Content-Type: text/html; charset=utf-8
+page: pages/fehler-e37129efb723.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

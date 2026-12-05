@@ -1,0 +1,18 @@
+# settings.post.display_time_mode
+# display.time_mode has an unknown value.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weistritzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Recknitzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: display.time_mode muss countdown oder departure_time sein"
+  marker display.time_mode: "display.time_mode muss countdown oder departure_time sein"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

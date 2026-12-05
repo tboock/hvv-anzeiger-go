@@ -9,13 +9,6 @@
     "max_stale_age_minutes": 5
   },
   "display": {
-    "spi_port": 0,
-    "spi_device": 0,
-    "gpio_dc": 24,
-    "gpio_reset": 25,
-    "rotate": 0,
-    "bus_speed_hz": 16000000,
-    "bgr": false,
     "show_station_label": true,
     "time_mode": "countdown",
     "minute_unit": "min"
@@ -27,34 +20,78 @@
   },
   "stations": [
     {
-      "name": "Weistritzstraße",
+      "name": "Wietersheim",
       "city": "Hamburg",
-      "id": "Master:82039",
+      "id": "Master:86028",
       "label": "W",
+      "serviceTypes": [
+        "bus"
+      ],
       "routes": [
         {
-          "line": "186",
-          "destination": "S Othmarschen"
-        },
-        {
-          "line": "184",
-          "destination": "S Halstenbek"
-        },
-        {
-          "line": "384",
-          "destination": "Elbgaustraße"
+          "line": "284",
+          "destination": "Richtung S Elbgaustraße",
+          "line_id": "VHH:284_VHH",
+          "product": "REGIONALBUS",
+          "filter_mode": "direction",
+          "filter_station_ids": [
+            "Master:83031",
+            "Master:83032",
+            "Master:83000",
+            "Master:83035",
+            "Master:83034",
+            "Master:83013",
+            "Master:83017",
+            "Master:83016",
+            "Master:82011"
+          ]
         }
       ]
     },
     {
-      "name": "Recknitzstraße",
+      "name": "Hörgensweg",
       "city": "Hamburg",
-      "id": "Master:82015",
-      "label": "R",
+      "id": "Master:86962",
+      "label": "H",
+      "serviceTypes": [
+        "a"
+      ],
+      "routes": [
+        {
+          "line": "A1",
+          "destination": "Richtung Eidelstedt",
+          "line_id": "AKN:A1_AKN_AKN___",
+          "product": "ABAHN",
+          "filter_mode": "direction",
+          "filter_station_ids": [
+            "Master:83960",
+            "Master:84960"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Eidelstedter Brook",
+      "city": "Hamburg",
+      "id": "Master:83019",
+      "label": "E",
+      "serviceTypes": [
+        "bus"
+      ],
       "routes": [
         {
           "line": "21",
-          "destination": "U Niendorf Nord"
+          "destination": "Richtung S Elbgaustraße",
+          "line_id": "VHH:21_VHH",
+          "product": "REGIONALBUS",
+          "filter_mode": "direction",
+          "filter_station_ids": [
+            "Master:83043",
+            "Master:83018",
+            "Master:83017",
+            "Master:83016",
+            "Master:82011"
+          ]
         }
       ]
     }

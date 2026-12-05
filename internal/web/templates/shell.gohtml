@@ -1,0 +1,2 @@
+{{define "shell"}}<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}} · HVV-Anzeiger</title><style>{{.Style}}</style><style>{{.Components}}</style></head><body{{if .BodyClass}} class="{{.BodyClass}}"{{end}}><main>{{template "main" .Page}}</main></body></html>{{end}}

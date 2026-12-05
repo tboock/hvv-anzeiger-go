@@ -1,0 +1,59 @@
+# config_backup.cancel
+# Preview cancelled; the token is gone.
+
+== 1. POST /config/preview
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-5c03770af485.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 2. POST /config/cancel
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 3. POST /config/apply
+status: 409
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Vorschau ist abgelaufen oder wurde bereits verwendet; erneut prüfen"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 4. POST /config/cancel
+note: Unknown token is ignored.
+status: 303
+Location: /config-backup
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 5. POST /config/cancel
+note: Wrong CSRF token.
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

@@ -1,0 +1,90 @@
+# auth.methods
+# Methods without a handler: authentication comes first, then 405 with Allow; HEAD is answered like GET.
+
+== 1. HEAD /
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 2. HEAD /
+status: 200
+Content-Type: text/html; charset=utf-8
+geofox: departureList as "fake-geofox-user" {"version":63,"language":"de","time":{"date":"27.07.2026","time":"12:00"},"maxList":30,"maxTimeOffset":90,"useRealtime":true,"stations":[{"name":"Weistritzstraße","city":"Hamburg","id":"Master:82039","type":"STATION"},{"name":"Recknitzstraße","city":"Hamburg","id":"Master:82015","type":"STATION"}]}
+page: pages/abfahrten-b71483cfd1dc.txt
+  title: "Abfahrten · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 3. PUT /settings
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 4. PUT /settings
+status: 405
+Content-Type: text/html; charset=utf-8
+Allow: GET, HEAD, POST
+page: pages/fehler-dfb9aceffd69.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 5. DELETE /
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 6. DELETE /
+status: 405
+Content-Type: text/html; charset=utf-8
+Allow: GET, HEAD
+page: pages/fehler-dfb9aceffd69.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 7. OPTIONS /api/display
+status: 401
+WWW-Authenticate: Basic realm="hvv-anzeiger"
+body: none
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 8. OPTIONS /api/display
+status: 405
+Content-Type: text/html; charset=utf-8
+Allow: GET, HEAD
+page: pages/fehler-dfb9aceffd69.txt
+  title: "Fehler · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

@@ -1,0 +1,27 @@
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>
+        "Abfahrten"
+      <div class="subtle">
+        "Lokale HVV-Anzeige · aktualisiert beim Öffnen"
+    <div>
+      <a href="/display">
+        "Displaymodus"
+      "·"
+      <a href="/settings">
+        "Einstellungen"
+      "·"
+      <a href="/diagnostics">
+        "Gesundheit & Diagnose"
+      "·"
+      <a href="/">
+        "Aktualisieren"
+  <p class="subtle">
+    "Daten aktuell. Letzter erfolgreicher Abruf: 27.07.2026 12:00:00 · Datenalter: 0 Sekunden · Nächster Versuch in 15 Sekunden."
+  <section aria-label="Abfahrtsanzeige" class="board">
+    <div class="empty">
+      "Keine passende Abfahrt verfügbar."
+  <p>
+    <a href="/config-backup">
+      "Sicherung & Wiederherstellung"

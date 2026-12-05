@@ -1,0 +1,2738 @@
+[
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "11:00",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "11:00",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "11:00",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "11:58",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "11:58",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "11:58",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:58:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "11:59",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "11:59",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "11:59",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "11:59",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "11:59",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "11:59",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T11:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "sofort",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 0
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1 min",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "1 m",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "1",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1 min",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "1 m",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "1",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:29+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1 min",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "1 m",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "1",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:30+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1 min",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "1 m",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "1",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1 min",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "1 m",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "1",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "2 min",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "2 m",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "2",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "2 min",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "2 m",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "2",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "2 min",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "2 m",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "2",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:02",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:02",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:02",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "3 min",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "3 m",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "3",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:02",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:02",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:02",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:02:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 3
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "5 min",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "5 m",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "5",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:04",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:04",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:04",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:04:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "5 min",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "5 m",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "5",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:05",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:05",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:05",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:05:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "10 min",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "10 m",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "10",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:09",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:09",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:09",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:09:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "10 min",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "10 m",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "10",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:10",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:10",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:10",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:10:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 10
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "60 min",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "60 m",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "60",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:59",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:59",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:59",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T12:59:59+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "60 min",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "60 m",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "60",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "13:00",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "13:00",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "13:00",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 60
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "62 min",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "62 m",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "62",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "13:01",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "13:01",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "13:01",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T13:01:01+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 62
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "120 min",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "120 m",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "120",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "14:00",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "14:00",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "14:00",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-27T14:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 120
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1440 min",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "1440 m",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "1440",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-28T12:00:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 1440
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "90 min",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "90 m",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "90",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "13:30",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": false,
+  "want": "13:30",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "m",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": false,
+  "want": "13:30",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T13:30:00+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "none",
+  "cancelled": true,
+  "want": "AUS",
+  "minutes": 90
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00.001000+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1 min",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:00.001000+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59.999999+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "1 min",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:00:59.999999+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:00",
+  "minutes": 1
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00.000001+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "2 min",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T12:01:00.000001+02:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "12:01",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2026-07-27T10:05:00+00:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "5 min",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-07-27T10:05:00+00:00",
+  "now": "2026-07-27T12:00:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "10:05",
+  "minutes": 5
+ },
+ {
+  "departure_time": "2026-10-25T02:30:00+02:00",
+  "now": "2026-10-25T01:59:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "31 min",
+  "minutes": 31
+ },
+ {
+  "departure_time": "2026-10-25T02:30:00+02:00",
+  "now": "2026-10-25T01:59:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "02:30",
+  "minutes": 31
+ },
+ {
+  "departure_time": "2026-10-25T02:30:00+01:00",
+  "now": "2026-10-25T02:59:00+02:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "31 min",
+  "minutes": 31
+ },
+ {
+  "departure_time": "2026-10-25T02:30:00+01:00",
+  "now": "2026-10-25T02:59:00+02:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "02:30",
+  "minutes": 31
+ },
+ {
+  "departure_time": "2026-03-29T03:05:00+02:00",
+  "now": "2026-03-29T01:59:00+01:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "6 min",
+  "minutes": 6
+ },
+ {
+  "departure_time": "2026-03-29T03:05:00+02:00",
+  "now": "2026-03-29T01:59:00+01:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "03:05",
+  "minutes": 6
+ },
+ {
+  "departure_time": "2027-01-01T00:01:00+01:00",
+  "now": "2026-12-31T23:59:30+01:00",
+  "time_mode": "countdown",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "2 min",
+  "minutes": 2
+ },
+ {
+  "departure_time": "2027-01-01T00:01:00+01:00",
+  "now": "2026-12-31T23:59:30+01:00",
+  "time_mode": "departure_time",
+  "minute_unit": "min",
+  "cancelled": false,
+  "want": "00:01",
+  "minutes": 2
+ }
+]

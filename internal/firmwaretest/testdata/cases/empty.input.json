@@ -1,0 +1,15 @@
+{
+  "payload": {
+    "schema_version": 1,
+    "generated_at": 1792058880,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": []
+  },
+  "clock": "12:08",
+  "no_clock": false,
+  "disabled": false,
+  "elapsed": 0
+}

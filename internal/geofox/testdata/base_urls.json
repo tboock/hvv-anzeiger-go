@@ -1,0 +1,117 @@
+[
+ {
+  "in": "https://gti.geofox.de/gti/public",
+  "message": "",
+  "out": "https://gti.geofox.de/gti/public"
+ },
+ {
+  "in": "https://gti.geofox.de/gti/public/",
+  "message": "",
+  "out": "https://gti.geofox.de/gti/public"
+ },
+ {
+  "in": "https://gti.geofox.de/gti/public///",
+  "message": "",
+  "out": "https://gti.geofox.de/gti/public"
+ },
+ {
+  "in": "https://gti.geofox.de",
+  "message": "",
+  "out": "https://gti.geofox.de"
+ },
+ {
+  "in": "https://gti.geofox.de:443/gti/public",
+  "message": "",
+  "out": "https://gti.geofox.de:443/gti/public"
+ },
+ {
+  "in": "HTTPS://GTI.GEOFOX.DE/gti/public",
+  "message": "",
+  "out": "HTTPS://GTI.GEOFOX.DE/gti/public"
+ },
+ {
+  "in": "https://example.test:444",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "http://example.test",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "file:///etc/passwd",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "https://user:secret@example.test",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "https://user@example.test",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "https://example.test/path?query=true",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "https://example.test/path#fragment",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "https://example.test:invalid",
+  "message": "Geofox-Basis-URL ist ungültig",
+  "out": ""
+ },
+ {
+  "in": "https://",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "https:///path",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "gti.geofox.de/gti/public",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "//gti.geofox.de/gti/public",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "ftp://gti.geofox.de",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ },
+ {
+  "in": "https://[::1]/gti",
+  "message": "",
+  "out": "https://[::1]/gti"
+ },
+ {
+  "in": "https://[::1]:443/gti",
+  "message": "",
+  "out": "https://[::1]:443/gti"
+ },
+ {
+  "in": "https://[::1]:8443/gti",
+  "message": "Geofox-Basis-URL muss eine sichere HTTPS-URL sein",
+  "out": ""
+ }
+]

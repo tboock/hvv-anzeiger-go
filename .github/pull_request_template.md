@@ -28,12 +28,17 @@ Sicherheit und bewusst ausgeschlossene Punkte. -->
 
 <!-- Nur tatsächlich ausgeführte Prüfungen markieren. Nicht anwendbare Punkte entfernen oder erklären. -->
 
-- [ ] Tests
-- [ ] Coverage
-- [ ] Ruff oder andere statische Prüfung
+- [ ] `gofmt -l .` und `go vet ./...`
+- [ ] Tests (`go test -race ./...`)
+- [ ] Coverage (`scripts/check-coverage.sh`)
+- [ ] `staticcheck` und `govulncheck`
 - [ ] ShellCheck beziehungsweise Shell-Syntax
-- [ ] Paket-Build oder Installation
+- [ ] Container-Build
+- [ ] Browsertests (`npm test --prefix browser`)
+- [ ] ESPHome-Profile (`scripts/check-esphome.sh`) und Firmware-Host-Tests
+- [ ] Ruff und Python-Tests (nur HA-Integration und ESP32-Hilfsskripte)
 - [ ] Manuelle Prüfung
+- [ ] Test am Gerät (ESP32, Home Assistant); Gerät und Profil nennen
 
 Ausgeführte Befehle und Ergebnisse:
 
@@ -53,7 +58,3 @@ Beispiel ergänzen. Andernfalls „Nicht erforderlich“. -->
 ## Review-Hinweise
 
 <!-- Worauf sollen Reviewer besonders achten? -->
-
----
-
-This change has been created with the support of Codex. Please review carefully to confirm that the acceptance criteria are met.

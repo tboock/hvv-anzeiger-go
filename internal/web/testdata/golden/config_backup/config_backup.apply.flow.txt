@@ -1,0 +1,195 @@
+# config_backup.apply.flow
+# Preview, unconfirmed apply, confirmed apply, token reuse.
+
+== 1. POST /config/preview
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/aenderungen-pruefen-5c03770af485.txt
+  title: "Änderungen prüfen · HVV-Anzeiger"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 2. POST /config/apply
+note: Not confirmed.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Die Änderungen müssen ausdrücklich bestätigt werden"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 3. POST /config/apply
+note: Wrong confirmation value.
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Die Änderungen müssen ausdrücklich bestätigt werden"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 4. POST /config/apply
+note: Wrong CSRF token.
+status: 403
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Anfrage nicht autorisiert oder Dateizugriff verweigert; nicht angewendet."
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none
+
+== 5. POST /config/apply
+note: Confirmed.
+status: 303
+Location: /config-backup?saved=1
+body: none
+files:
+  config.json:
+    {
+      "api": {
+        "base_url": "https://gti.geofox.de/gti/public",
+        "version": 63,
+        "refresh_seconds": 30,
+        "request_timeout_seconds": 8,
+        "max_departures": 5,
+        "max_time_offset_minutes": 90,
+        "max_stale_age_minutes": 5
+      },
+      "display": {
+        "show_station_label": true,
+        "time_mode": "departure_time",
+        "minute_unit": "min"
+      },
+      "night_shutdown": {
+        "enabled": true,
+        "start": "21:00",
+        "end": "06:30"
+      },
+      "stations": [
+        {
+          "name": "Weistritzstraße",
+          "city": "Hamburg",
+          "id": "Master:82039",
+          "label": "W",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "186",
+              "destination": "S Othmarschen",
+              "line_id": "line:186",
+              "product": "BUS",
+              "filter_mode": "destination",
+              "filter_station_ids": [
+                "Master:2"
+              ]
+            },
+            {
+              "line": "184",
+              "destination": "S Halstenbek",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "384",
+              "destination": "Elbgaustraße",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            },
+            {
+              "line": "U2",
+              "destination": "Niendorf Nord",
+              "line_id": "line:U2",
+              "product": "UBAHN",
+              "filter_mode": "direction",
+              "filter_station_ids": [
+                "Master:7"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Recknitzstraße",
+          "city": "Hamburg",
+          "id": "Master:82015",
+          "label": "X",
+          "serviceTypes": [],
+          "routes": [
+            {
+              "line": "21",
+              "destination": "U Niendorf Nord",
+              "line_id": null,
+              "product": null,
+              "filter_mode": null,
+              "filter_station_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  credentials.env: as at the start
+  web.env: none
+  backups:
+    backup-20260727T100000000000Z-SUFFIX.json: 1815 bytes, revision d3940bf5b485f177
+
+== 6. GET /config-backup?saved=1
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Gespeichert. Die laufende Anwendung übernimmt die Konfiguration bei der nächsten Aktualisierung."
+
+== 7. POST /config/apply
+note: Token reused.
+status: 409
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Vorschau ist abgelaufen oder wurde bereits verwendet; erneut prüfen"
+files:
+  config.json: as after exchange 5
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 5
+
+== 8. POST /config/apply
+note: Unknown token.
+status: 409
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Vorschau ist abgelaufen oder wurde bereits verwendet; erneut prüfen"
+files:
+  config.json: as after exchange 5
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 5
+
+== 9. POST /config/apply
+note: Missing token.
+status: 409
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-864ce56adae5.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+  notice: "Vorschau ist abgelaufen oder wurde bereits verwendet; erneut prüfen"
+files:
+  config.json: as after exchange 5
+  credentials.env: as at the start
+  web.env: none
+  backups: as after exchange 5

@@ -1,0 +1,15 @@
+# settings.post.station_without_id
+# Station 1 has no Geofox id.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: Haltestelle 1: Bitte einen Geofox-Vorschlag auswählen"
+  marker stations[0]: "Haltestelle 1: Bitte einen Geofox-Vorschlag auswählen"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

@@ -1,0 +1,8 @@
+[
+{"kind":"fill","color":[9,11,13]},
+{"kind":"rectangle","color":[0,60,120],"x":0,"y":0,"w":320,"h":42},
+{"kind":"rectangle","color":[29,117,184],"x":0,"y":38,"w":211,"h":5},
+{"kind":"text","color":[255,255,255],"x":10,"y":8,"size":19,"bold":true,"text":"HVV  ABFAHRT"},
+{"kind":"text","color":[255,255,255],"x":233,"y":5,"size":25,"bold":true,"text":"12:08"},
+{"kind":"text","color":[185,192,199],"x":35,"y":102,"size":22,"bold":true,"text":"Letzter Stand zu alt"}
+]

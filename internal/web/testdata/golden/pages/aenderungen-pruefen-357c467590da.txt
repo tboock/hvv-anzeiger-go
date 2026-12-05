@@ -1,0 +1,329 @@
+<main>
+  <h1>
+    "Änderungen prüfen"
+  <p>
+    "42 geänderte Werte. Die vollständige Konfiguration wurde mit den Startregeln geprüft; es erfolgt kein Geofox-Abruf."
+  <section class="card" style="overflow-x:auto">
+    <table style="width:100%;border-spacing:12px;overflow-wrap:anywhere">
+      <caption>
+        "Konfigurationsänderungen"
+      <thead>
+        <tr>
+          <th>
+            "Bereich / Einstellung"
+          <th>
+            "Bisher"
+          <th>
+            "Neu"
+      <tbody>
+        <tr>
+          <th scope="row">
+            "API → API-Adresse"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "https://gti.geofox.de/gti/public"
+        <tr>
+          <th scope="row">
+            "API → Anzahl Abfahrten"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "5"
+        <tr>
+          <th scope="row">
+            "API → Maximales Datenalter (Minuten)"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "5"
+        <tr>
+          <th scope="row">
+            "API → Vorschauzeit (Minuten)"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "90"
+        <tr>
+          <th scope="row">
+            "API → Abfrageabstand (Sekunden)"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "15"
+        <tr>
+          <th scope="row">
+            "API → Anfrage-Timeout (Sekunden)"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "8"
+        <tr>
+          <th scope="row">
+            "API → API-Version"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "63"
+        <tr>
+          <th scope="row">
+            "Anzeige → Minuteneinheit"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "min"
+        <tr>
+          <th scope="row">
+            "Anzeige → Haltestellen-Label anzeigen"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Ja"
+        <tr>
+          <th scope="row">
+            "Anzeige → Zeitdarstellung"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Minuten bis Abfahrt"
+        <tr>
+          <th scope="row">
+            "Nachtruhe → Aktiv"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nein"
+        <tr>
+          <th scope="row">
+            "Nachtruhe → Ende"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "06:30"
+        <tr>
+          <th scope="row">
+            "Nachtruhe → Beginn"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "21:00"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Stadt"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Hamburg"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Haltestellen-ID"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Master:82039"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Label"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "W"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Name"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Weistritzstraße"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 1 → Ziel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "S Othmarschen"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 1 → Filterart"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Zielstation"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 1 → Filter-Haltestellen → 1"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Master:2"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 1 → Linie"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "186"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 1 → Linien-ID"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "line:186"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 1 → Verkehrsmittel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "BUS"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 2 → Ziel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "S Halstenbek"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 2 → Filterart"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 2 → Linie"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "184"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 2 → Linien-ID"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 2 → Verkehrsmittel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 3 → Ziel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Elbgaustraße"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 3 → Filterart"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 3 → Linie"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "384"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 3 → Linien-ID"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 1 → Linien → 3 → Verkehrsmittel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Stadt"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Hamburg"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Haltestellen-ID"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Master:82015"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Label"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "R"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Name"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Recknitzstraße"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Linien → 1 → Ziel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "U Niendorf Nord"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Linien → 1 → Filterart"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Linien → 1 → Linie"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "21"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Linien → 1 → Linien-ID"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+        <tr>
+          <th scope="row">
+            "Haltestellen → 2 → Linien → 1 → Verkehrsmittel"
+          <td>
+            "Nicht gesetzt"
+          <td>
+            "Nicht gesetzt"
+  <section class="card">
+    <p>
+      "Beim Anwenden wird die aktive Konfiguration ersetzt und vorher gesichert. Zugangsdaten bleiben erhalten. Hat sich der aktive Stand inzwischen geändert, muss die Vorschau erneut geprüft werden. Diese Vorschau gilt zehn Minuten."
+    <form action="/config/apply" method="post">
+      <input name="csrf_token" type="hidden" value="CSRF">
+      <input name="token" type="hidden" value="TOKEN OF PREVIEW 1">
+      <label>
+        <input name="confirmed" required="" type="checkbox" value="yes">
+        "Ich habe die Änderungen geprüft und möchte sie anwenden."
+      <button type="submit">
+        "Änderungen anwenden"
+    <form action="/config/cancel" method="post">
+      <input name="csrf_token" type="hidden" value="CSRF">
+      <input name="token" type="hidden" value="TOKEN OF PREVIEW 1">
+      <p>
+        <button class="reset" type="submit">
+          "Abbrechen"

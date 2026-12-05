@@ -1,0 +1,68 @@
+# Puts Traefik in front of the backend: HTTPS on port 443 with a certificate
+# from Let's Encrypt, obtained through the DNS challenge. The example uses
+# Cloudflare; for another DNS provider change the provider name and its
+# variables, see https://doc.traefik.io/traefik/https/acme/#providers
+#
+#   cp .env.example .env    # then fill in .env
+#   docker compose -f compose.yaml -f compose.traefik.yaml up -d
+#
+# docs/container.md explains the settings and how to use a Traefik that is
+# already running.
+services:
+  hvv:
+    # Only Traefik reaches the backend, over the network of this project.
+    ports: !reset []
+
+  traefik:
+    image: docker.io/library/traefik:v3.8
+    restart: unless-stopped
+    command:
+      - --providers.file.filename=/etc/traefik/routes.yaml
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:?ACME_EMAIL fehlt, siehe .env.example}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.dnschallenge.provider=cloudflare
+      - --certificatesresolvers.letsencrypt.acme.caserver=${ACME_CA_SERVER:-https://acme-v02.api.letsencrypt.org/directory}
+    environment:
+      CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN:?CF_DNS_API_TOKEN fehlt, siehe .env.example}
+    ports:
+      - "80:80"
+      - "443:443"
+    configs:
+      - source: traefik-routes
+        target: /etc/traefik/routes.yaml
+    volumes:
+      # Account key and certificates; Traefik creates acme.json itself.
+      - traefik-certificates:/letsencrypt
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+
+configs:
+  # The one route: requests for the host name go to the backend. Traefik
+  # needs no access to the container engine for it.
+  traefik-routes:
+    content: |
+      http:
+        routers:
+          hvv:
+            rule: Host(`${HVV_HOSTNAME:?HVV_HOSTNAME fehlt, siehe .env.example}`)
+            entryPoints:
+              - websecure
+            service: hvv
+            tls:
+              certResolver: letsencrypt
+        services:
+          hvv:
+            loadBalancer:
+              servers:
+                - url: http://hvv:8080
+
+volumes:
+  traefik-certificates:

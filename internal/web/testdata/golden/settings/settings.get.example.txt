@@ -1,0 +1,29 @@
+# settings.get.example
+# GET /settings for a configuration with plain routes.
+
+== 1. GET /settings
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-1cf6020f147b.txt
+  title: "Einstellungen · HVV-Anzeiger"
+
+== 2. GET /settings?saved=1
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-1cf6020f147b.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Gespeichert. Die laufende Anwendung übernimmt die Änderung bei der nächsten Aktualisierung; ein Neustart ist nicht nötig."
+
+== 3. GET /settings?saved=0
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-1cf6020f147b.txt
+  title: "Einstellungen · HVV-Anzeiger"
+
+== 4. GET /settings?saved=1&saved=0
+note: Only the first value counts here.
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-1cf6020f147b.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Gespeichert. Die laufende Anwendung übernimmt die Änderung bei der nächsten Aktualisierung; ein Neustart ist nicht nötig."

@@ -1,0 +1,88 @@
+# status.rate_limit
+# Twenty status requests per second are answered, whatever route they ask; further ones are refused until the second is over.
+
+== 1. GET /api/diagnostics
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 0,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": null,
+    "last_successful_fetch": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "consecutive_failures": 0,
+    "error_kind": "none",
+    "retry_in_seconds": 0,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }
+
+== 2 to 20. GET /api/diagnostics again
+status: 200, 19 times
+
+== 21. GET /api/diagnostics
+note: The twenty-first request.
+status: 429
+Content-Type: application/json; charset=utf-8
+Retry-After: 1
+json:
+  {
+    "error": "Zu viele Statusabfragen"
+  }
+
+== 22. GET /api/health
+status: 429
+Content-Type: application/json; charset=utf-8
+Retry-After: 1
+json:
+  {
+    "error": "Zu viele Statusabfragen"
+  }
+
+== 23. GET /diagnostics
+note: The page answers with the JSON error as well.
+status: 429
+Content-Type: application/json; charset=utf-8
+Retry-After: 1
+json:
+  {
+    "error": "Zu viele Statusabfragen"
+  }
+
+== 24. GET /config-backup
+note: Other routes are not limited.
+status: 200
+Content-Type: text/html; charset=utf-8
+page: pages/sicherung-wiederherstellung-0ee3fc4e7b41.txt
+  title: "Sicherung & Wiederherstellung · HVV-Anzeiger"
+
+== 25. GET /api/health
+note: One second later.
+status: 200
+Content-Type: application/json; charset=utf-8
+json:
+  {
+    "schema_version": 2,
+    "version": "test",
+    "status": "healthy",
+    "uptime_seconds": 1,
+    "configuration_valid": true,
+    "credentials_configured": true,
+    "night_shutdown": false,
+    "consumer_idle_seconds": null,
+    "last_successful_fetch": null,
+    "data_age_seconds": null,
+    "stale": true,
+    "consecutive_failures": 0,
+    "error_kind": "none",
+    "retry_in_seconds": 0,
+    "rate_limit_active": false,
+    "rate_limit_remaining_seconds": 0
+  }

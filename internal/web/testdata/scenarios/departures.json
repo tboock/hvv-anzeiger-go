@@ -1,0 +1,616 @@
+{
+  "group": "departures",
+  "scenarios": [
+    {
+      "id": "departures.fresh.kiosk",
+      "description": "Fresh data: three departures with long names.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.fresh.kiosk_departure_time",
+      "description": "The same three departures with time_mode departure_time.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk-departure-time.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.fresh.bus_ubahn",
+      "description": "Line style families 'bus_ubahn': countdown/min, station labels shown.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/bus-ubahn.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-bus-ubahn.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.fresh.sbahn",
+      "description": "Line style families 'sbahn': countdown/m, station labels hidden.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/sbahn.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-sbahn.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.fresh.akn_regional_special",
+      "description": "Line style families 'akn_regional_special': countdown without unit.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/akn-regional-special.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-akn-regional-special.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.fresh.neutral_generic",
+      "description": "Line style families 'neutral_generic': departure_time, station labels hidden.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/neutral-generic.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-neutral-generic.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.fresh.max_departures_2",
+      "description": "Seven departures offered, api.max_departures=2 limits the visible rows.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/max-departures-2.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-max-departures-2.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.empty",
+      "description": "Geofox answers with no matching departure.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-none.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.stale_then_expired",
+      "description": "Fresh fetch, then Geofox becomes unreachable: stale with rows after 20 s, expired after 300 s, recovery afterwards.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"advance_clock": 20},
+        {"geofox": [{"unreachable": true}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"advance_clock": 10},
+        {
+          "note": "The pause after the failure still runs: Geofox is not asked, age 30 s.",
+          "request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}
+        },
+        {"advance_clock": 270},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"advance_clock": 400},
+        {
+          "geofox": [
+            {
+              "endpoint": "departureList",
+              "json": {
+                "returnCode": "OK",
+                "departures": [
+                  {
+                    "line": {
+                      "name": "U2",
+                      "direction": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+                      "type": {"simpleType": "UBAHN"}
+                    },
+                    "station": {"id": "Master:82039"},
+                    "timeOffset": -10,
+                    "delay": 180
+                  },
+                  {
+                    "line": {"name": "S1", "direction": "Hamburg Airport", "type": {"simpleType": "SBAHN"}},
+                    "station": {"id": "Master:82015"},
+                    "timeOffset": -4,
+                    "delay": 0,
+                    "cancelled": true
+                  },
+                  {
+                    "line": {
+                      "name": "BuslinieMitSehrLangemNamen12345",
+                      "direction": "ZielMitSehrLangemUnunterbrochenemText123456789",
+                      "type": {"simpleType": "BUS"}
+                    },
+                    "station": {"id": "Master:82015"},
+                    "timeOffset": 1,
+                    "delay": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.geofox_401",
+      "description": "Geofox rejects the credentials (HTTP 401), no earlier data.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "status": 401}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"advance_clock": 30},
+        {
+          "note": "Second failure after the first backoff.",
+          "request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}
+        }
+      ]
+    },
+    {
+      "id": "departures.geofox_429",
+      "description": "Geofox answers HTTP 429 with Retry-After: 120; the gate then defers locally until it recovers.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "status": 429, "headers": {"Retry-After": "120"}}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"advance_clock": 60},
+        {
+          "note": "Still inside Retry-After: Geofox is not asked.",
+          "request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}
+        },
+        {"advance_clock": 61},
+        {
+          "geofox": [
+            {
+              "endpoint": "departureList",
+              "json": {
+                "returnCode": "OK",
+                "departures": [
+                  {
+                    "line": {
+                      "name": "U2",
+                      "direction": "Niendorf Nord über eine sehr lange Umsteigehaltestelle",
+                      "type": {"simpleType": "UBAHN"}
+                    },
+                    "station": {"id": "Master:82039"},
+                    "timeOffset": -1,
+                    "delay": 180
+                  },
+                  {
+                    "line": {"name": "S1", "direction": "Hamburg Airport", "type": {"simpleType": "SBAHN"}},
+                    "station": {"id": "Master:82015"},
+                    "timeOffset": 5,
+                    "delay": 0,
+                    "cancelled": true
+                  },
+                  {
+                    "line": {
+                      "name": "BuslinieMitSehrLangemNamen12345",
+                      "direction": "ZielMitSehrLangemUnunterbrochenemText123456789",
+                      "type": {"simpleType": "BUS"}
+                    },
+                    "station": {"id": "Master:82015"},
+                    "timeOffset": 10,
+                    "delay": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "note": "Retry-After elapsed: fetch succeeds.",
+          "request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}
+        }
+      ]
+    },
+    {
+      "id": "departures.geofox_temporary",
+      "description": "Geofox unreachable (transport error), no earlier data.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"unreachable": true}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.geofox_503",
+      "description": "Geofox answers HTTP 503, no earlier data.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "status": 503}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.geofox_return_code",
+      "description": "Geofox answers 200 with returnCode ERROR_TEXT.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "geofox": [
+            {
+              "endpoint": "departureList",
+              "json": {"returnCode": "ERROR_TEXT", "errorText": "Fixture: ungültige Anfrage"}
+            }
+          ]
+        },
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.missing_credentials",
+      "description": "No credentials.env: nothing is fetched.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn"
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.invalid_config_json",
+      "description": "config.json is not valid JSON.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/not-json.txt",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"request": {"method": "GET", "path": "/settings", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config-backup", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config/export", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/stations?q=Weis", "password": "korrektes-testpasswort"}}
+      ]
+    },
+    {
+      "id": "departures.invalid_config_values",
+      "description": "config.json is JSON but fails validation (refresh_seconds 5).",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/refresh-too-short.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"request": {"method": "GET", "path": "/settings", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config/export", "password": "korrektes-testpasswort"}}
+      ]
+    },
+    {
+      "id": "departures.invalid_config_unknown_field",
+      "description": "config.json has a field that the schema does not have (display.brightness): nothing is shown, and the settings page names the field.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/unknown-field.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/settings", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config/export", "password": "korrektes-testpasswort"}}
+      ]
+    },
+    {
+      "id": "departures.missing_config",
+      "description": "config.json does not exist.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"request": {"method": "GET", "path": "/settings", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config-backup", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config/export", "password": "korrektes-testpasswort"}}
+      ]
+    },
+    {
+      "id": "departures.night_shutdown",
+      "description": "Night shutdown window 11:00-13:00 covers the frozen time: smart-home feeds report night without a fetch, web pages still fetch.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk-night-active.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        },
+        {"request": {"method": "GET", "path": "/api/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/departures", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/display", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    },
+    {
+      "id": "departures.night_shutdown_overnight_inactive",
+      "description": "Overnight window 21:00-06:30 enabled but not active at 12:00.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "configs/kiosk-night-inactive.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"geofox": [{"endpoint": "departureList", "file": "geofox/departures-kiosk.json"}]},
+        {"request": {"method": "GET", "path": "/api/smart-home", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/api/esphome", "bearer": "fake-device-token-0123456789-abcdefghijklmn"}
+        }
+      ]
+    }
+  ]
+}

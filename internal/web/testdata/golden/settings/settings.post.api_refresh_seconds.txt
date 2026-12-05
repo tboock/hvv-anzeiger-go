@@ -1,0 +1,18 @@
+# settings.post.api_refresh_seconds
+# api.refresh_seconds below the minimum.
+
+== 1. POST /settings
+status: 400
+Content-Type: text/html; charset=utf-8
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Weistritzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+geofox: listLines as "fake-geofox-user" {"language":"de","version":63,"dataReleaseID":"","modificationTypes":["MAIN","SEQUENCE"],"withSublines":true}
+geofox: checkName as "fake-geofox-user" {"version":63,"language":"de","theName":{"name":"Recknitzstraße","city":"Hamburg","type":"STATION"},"maxList":10,"coordinateType":"EPSG_4326"}
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: api.refresh_seconds muss mindestens 15 sein"
+  marker api.refresh_seconds: "api.refresh_seconds muss mindestens 15 sein"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

@@ -1,0 +1,104 @@
+{
+  "returnCode": "OK",
+  "departures": [
+    {
+      "line": {
+        "name": "5",
+        "direction": "Burgwedel",
+        "type": {
+          "simpleType": "BUS"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 0,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "U1",
+        "direction": "Norderstedt Mitte",
+        "type": {
+          "simpleType": "UBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 1,
+      "delay": 60
+    },
+    {
+      "line": {
+        "name": "U2",
+        "direction": "Niendorf Nord",
+        "type": {
+          "simpleType": "UBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 3,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "U3",
+        "direction": "Barmbek",
+        "type": {
+          "simpleType": "UBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82015"
+      },
+      "timeOffset": 5,
+      "delay": 30
+    },
+    {
+      "line": {
+        "name": "U4",
+        "direction": "Elbbrücken",
+        "type": {
+          "simpleType": "UBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 9,
+      "delay": 0,
+      "cancelled": true
+    },
+    {
+      "line": {
+        "name": "S1",
+        "direction": "Wedel",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": 1,
+      "delay": 0
+    },
+    {
+      "line": {
+        "name": "S2",
+        "direction": "Altona",
+        "type": {
+          "simpleType": "SBAHN"
+        }
+      },
+      "station": {
+        "id": "Master:82039"
+      },
+      "timeOffset": -6,
+      "delay": 600
+    }
+  ]
+}

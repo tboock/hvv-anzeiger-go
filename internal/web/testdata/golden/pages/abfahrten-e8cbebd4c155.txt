@@ -1,0 +1,106 @@
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>
+        "Abfahrten"
+      <div class="subtle">
+        "Lokale HVV-Anzeige · aktualisiert beim Öffnen"
+    <div>
+      <a href="/display">
+        "Displaymodus"
+      "·"
+      <a href="/settings">
+        "Einstellungen"
+      "·"
+      <a href="/diagnostics">
+        "Gesundheit & Diagnose"
+      "·"
+      <a href="/">
+        "Aktualisieren"
+  <p class="subtle">
+    "Daten aktuell. Letzter erfolgreicher Abruf: 27.07.2026 12:00:00 · Datenalter: 0 Sekunden · Nächster Versuch in 15 Sekunden."
+  <section aria-label="Abfahrtsanzeige" class="board">
+    <ul class="departure-list">
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-akn">
+            <span class="sr-only">
+              "Linie"
+            "A1"
+          <div class="station">
+            "W"
+        <div class="destination">
+          "Kaltenkirchen"
+        <div class="time ">
+          <time datetime="2026-07-27T12:02:00+02:00">
+            "2"
+          <br>
+          <small>
+            "in 2 min"
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-regional">
+            <span class="sr-only">
+              "Linie"
+            "RE7"
+          <div class="station">
+            "W"
+        <div class="destination">
+          "Kiel Hbf"
+        <div class="time ">
+          <time datetime="2026-07-27T12:08:00+02:00">
+            "8"
+          <br>
+          <small>
+            "in 8 min"
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-xpress">
+            <span class="sr-only">
+              "Linie"
+            "X35"
+          <div class="station">
+            "R"
+        <div class="destination">
+          "Hauptbahnhof"
+        <div class="time ">
+          <time datetime="2026-07-27T12:12:00+02:00">
+            "12"
+          <br>
+          <small>
+            "in 12 min"
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-night">
+            <span class="sr-only">
+              "Linie"
+            "600"
+          <div class="station">
+            "R"
+        <div class="destination">
+          "Rathausmarkt"
+        <div class="time ">
+          <time datetime="2026-07-27T12:20:00+02:00">
+            "20"
+          <br>
+          <small>
+            "in 20 min"
+      <li class="row">
+        <div>
+          <div class="line line-badge line-badge-ferry">
+            <span class="sr-only">
+              "Linie"
+            "62"
+          <div class="station">
+            "W"
+        <div class="destination">
+          "Finkenwerder"
+        <div class="time ">
+          <time datetime="2026-07-27T12:31:00+02:00">
+            "31"
+          <br>
+          <small>
+            "in 31 min"
+  <p>
+    <a href="/config-backup">
+      "Sicherung & Wiederherstellung"

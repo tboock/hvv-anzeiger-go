@@ -1,0 +1,14 @@
+# settings.post.geofox_user_empty
+# Application id cleared.
+
+== 1. POST /settings
+status: 502
+Content-Type: text/html; charset=utf-8
+page: pages/einstellungen-c1492f6be9fe.txt
+  title: "Einstellungen · HVV-Anzeiger"
+  notice: "Nicht gespeichert: GEOFOX_USER und GEOFOX_PASSWORD müssen gesetzt sein"
+files:
+  config.json: as at the start
+  credentials.env: as at the start
+  web.env: none
+  backups: none

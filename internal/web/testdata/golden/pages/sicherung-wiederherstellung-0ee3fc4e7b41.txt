@@ -1,0 +1,47 @@
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>
+        "Sicherung & Wiederherstellung"
+      <p class="subtle">
+        "Lokale Konfiguration sichern · Änderungen vor dem Anwenden prüfen"
+    <a href="/settings">
+      "← Einstellungen"
+  <section class="card">
+    <h2>
+      "Konfiguration exportieren"
+    <p>
+      "Der Export enthält Anzeige, API-Einstellungen und Haltestellen. Geofox-Zugangsdaten und Webpasswort werden nicht exportiert. Haltestellen können persönliche Orte erkennen lassen; den Export vor dem Teilen prüfen."
+    <a download="" href="/config/export">
+      "Redigierte Konfiguration herunterladen"
+    <form action="/config/backup" method="post">
+      <input name="csrf_token" type="hidden" value="CSRF">
+      <p>
+        <button type="submit">
+          "Jetzt Sicherung anlegen"
+  <section class="card">
+    <h2>
+      "Konfiguration importieren"
+    <p>
+      "Eine exportierte HVV-Sicherung auswählen (JSON, höchstens 256 KiB). Zuerst erscheint die Vorschau. Die aktive Konfiguration bleibt bis zur Bestätigung unverändert."
+    <form action="/config/preview" id="config-import" method="post">
+      <input name="csrf_token" type="hidden" value="CSRF">
+      <input id="config-data" name="config_data" type="hidden">
+      <label for="config-file">
+        "Sicherungsdatei"
+      <input id="config-file" required="" type="file">
+      <p class="error" id="import-error" role="alert">
+      <button type="submit">
+        "Import prüfen"
+    <noscript>
+      "Für den Dateiimport JavaScript aktivieren oder die dokumentierte CLI verwenden."
+  <section class="card">
+    <h2>
+      "Gespeicherte Sicherungen"
+    <p>
+      "Vor jeder Änderung wird der bisherige Stand gesichert. Die zehn neuesten Sicherungen bleiben erhalten. Wiederherstellung verändert keine Zugangsdaten."
+    <ul style="padding-left:20px;overflow-wrap:anywhere">
+      <li>
+        "Noch keine Sicherungen vorhanden."
+  <script>
+    "assets/config-backup.js"

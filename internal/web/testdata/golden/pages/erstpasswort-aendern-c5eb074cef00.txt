@@ -1,0 +1,16 @@
+<main>
+  <section class="card">
+    <h1>
+      "Erstpasswort ändern"
+    <p>
+      "Vor der ersten Nutzung muss das Startpasswort durch ein eigenes Webpasswort mit mindestens 12 Zeichen ersetzt werden."
+    <form action="/change-password" method="post">
+      <input name="csrf_token" type="hidden" value="CSRF">
+      <label for="new_password">
+        "Neues Webpasswort"
+      <input autocomplete="new-password" id="new_password" minlength="12" name="new_password" required="" type="password">
+      <label for="confirmation">
+        "Webpasswort wiederholen"
+      <input autocomplete="new-password" id="confirmation" minlength="12" name="confirmation" required="" type="password">
+      <button type="submit">
+        "Webpasswort ändern"

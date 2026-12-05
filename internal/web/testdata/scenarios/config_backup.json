@@ -1,0 +1,1642 @@
+{
+  "group": "config_backup",
+  "scenarios": [
+    {
+      "id": "config_backup.pages",
+      "description": "Backup page without and with stored backups; manual backups.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"request": {"method": "GET", "path": "/config-backup", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config-backup?saved=1", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config-backup?saved=1&saved=1", "password": "korrektes-testpasswort"}},
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/backup",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}"}
+          }
+        },
+        {"advance_clock": 61},
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/backup",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}"}
+          }
+        },
+        {"advance_clock": 3600},
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/backup",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}"}
+          }
+        },
+        {"request": {"method": "GET", "path": "/config-backup", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config/export", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/config/export?backup_id={{backup 1}}", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/config/export?backup_id=backup-20990101T000000000000Z-ffffffffffff.json",
+            "password": "korrektes-testpasswort"
+          }
+        },
+        {
+          "request": {"method": "GET", "path": "/config/export?backup_id=..%2Fconfig.json", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/backup",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{foreign csrf}}"}
+          }
+        },
+        {"request": {"method": "POST", "path": "/config/backup", "password": "korrektes-testpasswort", "form": {}}}
+      ]
+    },
+    {
+      "id": "config_backup.preview.inputs",
+      "description": "Import preview for every input shape.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/backup",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}"}
+          }
+        },
+        {
+          "note": "Export envelope with changes.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "A configuration file that is not wrapped as an export is refused; nothing changes.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "api": {
+                    "base_url": "https://gti.geofox.de/gti/public",
+                    "version": 63,
+                    "refresh_seconds": 30,
+                    "request_timeout_seconds": 8,
+                    "max_departures": 5,
+                    "max_time_offset_minutes": 90,
+                    "max_stale_age_minutes": 5
+                  },
+                  "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                  "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                  "stations": [
+                    {
+                      "name": "Weistritzstraße",
+                      "city": "Hamburg",
+                      "id": "Master:82039",
+                      "label": "W",
+                      "routes": [
+                        {
+                          "line": "186",
+                          "destination": "S Othmarschen",
+                          "line_id": "line:186",
+                          "product": "BUS",
+                          "filter_mode": "destination",
+                          "filter_station_ids": ["Master:2"]
+                        },
+                        {"line": "184", "destination": "S Halstenbek"},
+                        {"line": "384", "destination": "Elbgaustraße"},
+                        {
+                          "line": "U2",
+                          "destination": "Niendorf Nord",
+                          "line_id": "line:U2",
+                          "product": "UBAHN",
+                          "filter_mode": "direction",
+                          "filter_station_ids": ["Master:7"]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Recknitzstraße",
+                      "city": "Hamburg",
+                      "id": "Master:82015",
+                      "label": "X",
+                      "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "note": "No change.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 15,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "Stored backup.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "backup_id": "{{backup 1}}"}
+          }
+        },
+        {
+          "note": "Both inputs.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "backup_id": "{{backup 1}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 15,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "No input.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}"}
+          }
+        },
+        {
+          "note": "Not JSON.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "config_data": "not json"}
+          }
+        },
+        {
+          "note": "Newer schema version.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 3,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "Foreign format.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "other",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "note": "Unknown field.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ],
+                    "password": "x"
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "Fails the start validation.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 5,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "Duplicate keys.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "config_data": "{\"a\":1,\"a\":2}"}
+          }
+        },
+        {
+          "note": "Unknown backup.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "backup_id": "backup-20990101T000000000000Z-ffffffffffff.json"}
+          }
+        },
+        {
+          "note": "Path traversal attempt.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "backup_id": "../config.json"}
+          }
+        },
+        {
+          "note": "Wrong CSRF token.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{foreign csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "config_data above 256 KiB.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "text": "                                                                                                                                                                                                        ",
+                "pad_to": 271898
+              }
+            }
+          }
+        },
+        {
+          "note": "Form above the request limit.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "headers": ["Content-Type: application/x-www-form-urlencoded"],
+            "body": "x=1",
+            "content_length": 790529
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.preview.every_label",
+      "description": "Preview whose changes show every kind of label.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public/",
+                      "version": 64,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 4.5,
+                      "max_departures": 3,
+                      "max_time_offset_minutes": 60,
+                      "max_stale_age_minutes": 2
+                    },
+                    "display": {"show_station_label": false, "time_mode": "departure_time", "minute_unit": "none"},
+                    "night_shutdown": {"enabled": true, "start": "22:00", "end": "05:00"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      },
+                      {
+                        "name": "Hauptbahnhof Süd",
+                        "city": "Hamburg",
+                        "id": "Master:9910910",
+                        "label": "H",
+                        "serviceTypes": ["u", "bus"],
+                        "routes": [{"line": "U1", "destination": "Norderstedt Mitte"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.apply.flow",
+      "description": "Preview, unconfirmed apply, confirmed apply, token reuse.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "Not confirmed.",
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}"}
+          }
+        },
+        {
+          "note": "Wrong confirmation value.",
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}", "confirmed": "on"}
+          }
+        },
+        {
+          "note": "Wrong CSRF token.",
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{foreign csrf}}", "token": "{{token}}", "confirmed": "yes"}
+          }
+        },
+        {
+          "note": "Confirmed.",
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}", "confirmed": "yes"}
+          }
+        },
+        {"request": {"method": "GET", "path": "/config-backup?saved=1", "password": "korrektes-testpasswort"}},
+        {
+          "note": "Token reused.",
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}", "confirmed": "yes"}
+          }
+        },
+        {
+          "note": "Unknown token.",
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "token": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "confirmed": "yes"
+            }
+          }
+        },
+        {
+          "note": "Missing token.",
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "confirmed": "yes"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.apply.expired",
+      "description": "Preview token used after ten minutes.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {"advance_clock": 600},
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}", "confirmed": "yes"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.apply.conflict",
+      "description": "Active config changes between preview and apply.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "note": "Another writer changed the active configuration.",
+          "write_file": {
+            "name": "config.json",
+            "content": "{\n  \"api\": {\n    \"base_url\": \"https://gti.geofox.de/gti/public\",\n    \"version\": 63,\n    \"refresh_seconds\": 20,\n    \"request_timeout_seconds\": 8,\n    \"max_departures\": 5,\n    \"max_time_offset_minutes\": 90,\n    \"max_stale_age_minutes\": 5\n  },\n  \"display\": {\n    \"show_station_label\": true,\n    \"time_mode\": \"countdown\",\n    \"minute_unit\": \"min\"\n  },\n  \"night_shutdown\": {\n    \"enabled\": false,\n    \"start\": \"21:00\",\n    \"end\": \"06:30\"\n  },\n  \"stations\": [\n    {\n      \"name\": \"Weistritzstraße\",\n      \"city\": \"Hamburg\",\n      \"id\": \"Master:82039\",\n      \"label\": \"W\",\n      \"routes\": [\n        {\n          \"line\": \"186\",\n          \"destination\": \"S Othmarschen\",\n          \"line_id\": \"line:186\",\n          \"product\": \"BUS\",\n          \"filter_mode\": \"destination\",\n          \"filter_station_ids\": [\n            \"Master:2\"\n          ]\n        },\n        {\n          \"line\": \"184\",\n          \"destination\": \"S Halstenbek\"\n        },\n        {\n          \"line\": \"384\",\n          \"destination\": \"Elbgaustraße\"\n        }\n      ]\n    },\n    {\n      \"name\": \"Recknitzstraße\",\n      \"city\": \"Hamburg\",\n      \"id\": \"Master:82015\",\n      \"label\": \"R\",\n      \"routes\": [\n        {\n          \"line\": \"21\",\n          \"destination\": \"U Niendorf Nord\"\n        }\n      ]\n    }\n  ]\n}\n"
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}", "confirmed": "yes"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.cancel",
+      "description": "Preview cancelled; the token is gone.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 30,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "departure_time", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": true, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"},
+                          {
+                            "line": "U2",
+                            "destination": "Niendorf Nord",
+                            "line_id": "line:U2",
+                            "product": "UBAHN",
+                            "filter_mode": "direction",
+                            "filter_station_ids": ["Master:7"]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "X",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/cancel",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}"}
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}", "confirmed": "yes"}
+          }
+        },
+        {
+          "note": "Unknown token is ignored.",
+          "request": {
+            "method": "POST",
+            "path": "/config/cancel",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "unknown"}
+          }
+        },
+        {
+          "note": "Wrong CSRF token.",
+          "request": {
+            "method": "POST",
+            "path": "/config/cancel",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{foreign csrf}}", "token": "x"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.too_many_previews",
+      "description": "Twenty open previews; the twenty-first is refused.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 15,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {"repeat": 18},
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 15,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 15,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        },
+        {"advance_clock": 600},
+        {
+          "note": "Expired plans are pruned.",
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 15,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.restore_damaged",
+      "description": "Active config damaged; restore from a stored backup.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "config": "config.json",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/backup",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}"}
+          }
+        },
+        {
+          "note": "The active configuration is damaged.",
+          "write_file": {"name": "config.json", "content": "{damaged\n"}
+        },
+        {"request": {"method": "GET", "path": "/config-backup", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config/export", "password": "korrektes-testpasswort"}},
+        {
+          "request": {"method": "GET", "path": "/config/export?backup_id={{backup 1}}", "password": "korrektes-testpasswort"}
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "backup_id": "{{backup 1}}"}
+          }
+        },
+        {"advance_clock": 1},
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/apply",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}", "token": "{{token}}", "confirmed": "yes"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "config_backup.missing_config",
+      "description": "No config.json: backup routes.",
+      "setup": {
+        "clock": "2026-07-27T12:00:00+02:00",
+        "web_password": "korrektes-testpasswort",
+        "password_hash": "pbkdf2-sha256$1000$AQIDBAUGBwgJCgsMDQ4PEA==$pYd9NVFGnjBu44dUGB1ioXUF79NIZmyzb6gbB7MNeCo=",
+        "device_token": "fake-device-token-0123456789-abcdefghijklmn",
+        "geofox_credentials": {"user": "fake-geofox-user", "password": "fake-geofox-password"}
+      },
+      "steps": [
+        {"request": {"method": "GET", "path": "/config-backup", "password": "korrektes-testpasswort"}},
+        {"request": {"method": "GET", "path": "/config/export", "password": "korrektes-testpasswort"}},
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/backup",
+            "password": "korrektes-testpasswort",
+            "form": {"csrf_token": "{{csrf}}"}
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/config/preview",
+            "password": "korrektes-testpasswort",
+            "form": {
+              "csrf_token": "{{csrf}}",
+              "config_data": {
+                "json": {
+                  "format": "hvv-anzeiger-config",
+                  "schema_version": 2,
+                  "config": {
+                    "api": {
+                      "base_url": "https://gti.geofox.de/gti/public",
+                      "version": 63,
+                      "refresh_seconds": 15,
+                      "request_timeout_seconds": 8,
+                      "max_departures": 5,
+                      "max_time_offset_minutes": 90,
+                      "max_stale_age_minutes": 5
+                    },
+                    "display": {"show_station_label": true, "time_mode": "countdown", "minute_unit": "min"},
+                    "night_shutdown": {"enabled": false, "start": "21:00", "end": "06:30"},
+                    "stations": [
+                      {
+                        "name": "Weistritzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82039",
+                        "label": "W",
+                        "routes": [
+                          {
+                            "line": "186",
+                            "destination": "S Othmarschen",
+                            "line_id": "line:186",
+                            "product": "BUS",
+                            "filter_mode": "destination",
+                            "filter_station_ids": ["Master:2"]
+                          },
+                          {"line": "184", "destination": "S Halstenbek"},
+                          {"line": "384", "destination": "Elbgaustraße"}
+                        ]
+                      },
+                      {
+                        "name": "Recknitzstraße",
+                        "city": "Hamburg",
+                        "id": "Master:82015",
+                        "label": "R",
+                        "routes": [{"line": "21", "destination": "U Niendorf Nord"}]
+                      }
+                    ]
+                  }
+                },
+                "indent": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

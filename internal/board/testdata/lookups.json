@@ -1,0 +1,1502 @@
+[
+  {
+    "name": "stations, lines, routes and route stations",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "city": "Hamburg",
+        "geofox": {
+          "checkName": [
+            {
+              "results": [
+                "Master:82039",
+                "Address:1"
+              ]
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "want": {
+          "stations": [
+            {
+              "Name": "Weistritzstraße",
+              "City": "Hamburg",
+              "ID": "Master:82039",
+              "CombinedName": "Hamburg, Weistritzstraße",
+              "ServiceTypes": [
+                "bus"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "stations",
+        "query": "Weistritzstraße",
+        "geofox": {
+          "checkName": [
+            {
+              "results": [
+                "Master:82039",
+                "Address:1"
+              ]
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "want": {
+          "stations": [
+            {
+              "Name": "Weistritzstraße",
+              "City": "Hamburg",
+              "ID": "Master:82039",
+              "CombinedName": "Hamburg, Weistritzstraße",
+              "ServiceTypes": [
+                "bus"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "stations",
+        "query": "hauptbahnhof",
+        "city": "Hamburg",
+        "geofox": {
+          "checkName": [
+            {
+              "results": [
+                "Master:9910910",
+                "Master:9910950"
+              ]
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "want": {
+          "stations": [
+            {
+              "Name": "Hauptbahnhof Süd",
+              "City": "Hamburg",
+              "ID": "Master:9910910",
+              "CombinedName": "Hamburg, Hauptbahnhof Süd",
+              "ServiceTypes": [
+                "u",
+                "bus"
+              ]
+            },
+            {
+              "Name": "Hauptbahnhof Nord",
+              "City": "Hamburg",
+              "ID": "Master:9910950",
+              "CombinedName": "Hamburg, Hauptbahnhof Nord",
+              "ServiceTypes": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "stations",
+        "query": "zz",
+        "geofox": {
+          "checkName": [
+            {
+              "results": []
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "want": {
+          "stations": []
+        }
+      },
+      {
+        "lookup": "stations",
+        "query": " Weis ",
+        "geofox": {
+          "checkName": [
+            {
+              "results": [
+                "Master:82039",
+                "Address:1"
+              ]
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "want": {
+          "stations": [
+            {
+              "Name": "Weistritzstraße",
+              "City": "Hamburg",
+              "ID": "Master:82039",
+              "CombinedName": "Hamburg, Weistritzstraße",
+              "ServiceTypes": [
+                "bus"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "file": "list_lines.json"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "want": {
+          "lines": [
+            {
+              "ID": "line:186",
+              "Name": "186",
+              "Product": "BUS",
+              "ProductLabel": "Bus",
+              "Carrier": "VHH"
+            },
+            {
+              "ID": "line:184",
+              "Name": "184",
+              "Product": "BUS",
+              "ProductLabel": "Bus",
+              "Carrier": "VHH"
+            },
+            {
+              "ID": "line:384",
+              "Name": "384",
+              "Product": "STADTBUS",
+              "ProductLabel": "Stadtbus",
+              "Carrier": "Verkehrsbetriebe Hamburg-Holstein GmbH"
+            },
+            {
+              "ID": "line:odd",
+              "Name": "Sonderfahrt <Test> & Co",
+              "Product": "UNKNOWN",
+              "ProductLabel": "Unbekanntes Verkehrsmittel",
+              "Carrier": ""
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82015",
+        "want": {
+          "lines": [
+            {
+              "ID": "line:21",
+              "Name": "21",
+              "Product": "METROBUS",
+              "ProductLabel": "MetroBus",
+              "Carrier": "HOCHBAHN"
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:404",
+        "want": {
+          "lines": []
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "want": {
+          "routes": [
+            {
+              "LineID": "line:186",
+              "Label": "Richtung S Othmarschen",
+              "StationIDs": [
+                "Master:1",
+                "Master:2"
+              ],
+              "Stations": [
+                {
+                  "ID": "Master:1",
+                  "Name": "Rugenbarg (Nord)"
+                },
+                {
+                  "ID": "Master:2",
+                  "Name": "S Othmarschen"
+                }
+              ]
+            },
+            {
+              "LineID": "line:186",
+              "Label": "Richtung Schenefelder Platz",
+              "StationIDs": [
+                "Master:90001"
+              ],
+              "Stations": [
+                {
+                  "ID": "Master:90001",
+                  "Name": "Schenefelder Platz"
+                }
+              ]
+            },
+            {
+              "LineID": "line:186",
+              "Label": "Richtung Rugenbarg (Nord)",
+              "StationIDs": [
+                "Master:1"
+              ],
+              "Stations": [
+                {
+                  "ID": "Master:1",
+                  "Name": "Rugenbarg (Nord)"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82015",
+        "line": "line:21",
+        "want": {
+          "routes": [
+            {
+              "LineID": "line:21",
+              "Label": "Richtung U Niendorf Nord",
+              "StationIDs": [
+                "Master:6",
+                "Master:7"
+              ],
+              "Stations": [
+                {
+                  "ID": "Master:6",
+                  "Name": "U Niendorf Markt"
+                },
+                {
+                  "ID": "Master:7",
+                  "Name": "U Niendorf Nord"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "want": {
+          "stops": [
+            {
+              "ID": "Master:1",
+              "Name": "Rugenbarg (Nord)"
+            },
+            {
+              "ID": "Master:2",
+              "Name": "S Othmarschen"
+            },
+            {
+              "ID": "Master:90001",
+              "Name": "Schenefelder Platz"
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "query": "OTHMAR",
+        "station": "Master:82039",
+        "line": "line:186",
+        "want": {
+          "stops": [
+            {
+              "ID": "Master:2",
+              "Name": "S Othmarschen"
+            }
+          ]
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "query": "zzz",
+        "station": "Master:82039",
+        "line": "line:186",
+        "want": {
+          "stops": []
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:odd",
+        "want": {
+          "stops": [
+            {
+              "ID": "Master:8",
+              "Name": "Flughafen <Vorfeld>"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "rejected input",
+    "steps": [
+      {
+        "lookup": "stations",
+        "error": {
+          "type": "input",
+          "message": "Bitte mindestens zwei Zeichen eingeben"
+        }
+      },
+      {
+        "lookup": "stations",
+        "query": "a",
+        "error": {
+          "type": "input",
+          "message": "Bitte mindestens zwei Zeichen eingeben"
+        }
+      },
+      {
+        "lookup": "stations",
+        "query": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "error": {
+          "type": "input",
+          "message": "Suchbegriff oder Stadt ist zu lang"
+        }
+      },
+      {
+        "lookup": "stations",
+        "query": "ab",
+        "city": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "error": {
+          "type": "input",
+          "message": "Suchbegriff oder Stadt ist zu lang"
+        }
+      },
+      {
+        "lookup": "lines",
+        "error": {
+          "type": "input",
+          "message": "Geofox-ID ist ungültig"
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "error": {
+          "type": "input",
+          "message": "Geofox-ID ist ungültig"
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master\n1",
+        "error": {
+          "type": "input",
+          "message": "Geofox-ID ist ungültig"
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "error": {
+          "type": "input",
+          "message": "Linien-ID ist ungültig"
+        }
+      },
+      {
+        "lookup": "routes",
+        "line": "line:186",
+        "error": {
+          "type": "input",
+          "message": "Geofox-ID ist ungültig"
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:U2",
+        "geofox": {
+          "listLines": [
+            {
+              "file": "list_lines.json"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "input",
+          "message": "Linie ist an dieser Haltestelle nicht verfügbar"
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "query": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+        "station": "Master:82039",
+        "line": "line:186",
+        "error": {
+          "type": "input",
+          "message": "Suchbegriff ist zu lang"
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:U2",
+        "error": {
+          "type": "input",
+          "message": "Linie ist an dieser Haltestelle nicht verfügbar"
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 401",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 401
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 401
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 401
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 401
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 401
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 401
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 401
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 401
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 403",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 403
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 403
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 403
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 403
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 403
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 403
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 403
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Zugangsdaten oder Berechtigungen wurden abgelehnt.",
+          "kind": "credentials",
+          "status": 403
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 429 with Retry-After",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 429,
+              "retry_after": "45"
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit aktiv – erneuter Versuch nach Wartezeit.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit aktiv – erneuter Versuch nach Wartezeit.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit aktiv – erneuter Versuch nach Wartezeit.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 429 without Retry-After",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 429
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 429
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 429
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 429
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox-Anfragelimit erreicht – bitte später erneut versuchen.",
+          "kind": "rate_limit",
+          "status": 429
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 500",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 500
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 500
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 500
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 500
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 500
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 500
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 500
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 500
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 503",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 503
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 503
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 503
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 503
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 503
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 503
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 503
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary",
+          "status": 503
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 404",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 404
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox antwortet mit HTTP 404",
+          "kind": "technical",
+          "status": 404
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 404
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox antwortet mit HTTP 404",
+          "kind": "technical",
+          "status": 404
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 404
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox antwortet mit HTTP 404",
+          "kind": "technical",
+          "status": 404
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 404
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox antwortet mit HTTP 404",
+          "kind": "technical",
+          "status": 404
+        }
+      }
+    ]
+  },
+  {
+    "name": "HTTP 400 with a return code",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "status": 400,
+              "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\"}"
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Zu viele Treffer – bitte genauer eingeben.",
+          "kind": "validation",
+          "status": 400
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 400,
+              "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Zu viele Treffer – bitte genauer eingeben.",
+          "kind": "validation",
+          "status": 400
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 400,
+              "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Zu viele Treffer – bitte genauer eingeben.",
+          "kind": "validation",
+          "status": 400
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "status": 400,
+              "body": "{\"returnCode\":\"ERROR_CN_TOO_MANY\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Zu viele Treffer – bitte genauer eingeben.",
+          "kind": "validation",
+          "status": 400
+        }
+      }
+    ]
+  },
+  {
+    "name": "network down",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "offline": true,
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "offline": true,
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "offline": true,
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "offline": true,
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      }
+    ]
+  },
+  {
+    "name": "return code ERROR_TEXT",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"Fixture: Name zu kurz\"}"
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Fixture: Name zu kurz",
+          "kind": "validation"
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"Fixture: Name zu kurz\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Fixture: Name zu kurz",
+          "kind": "validation"
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"Fixture: Name zu kurz\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Fixture: Name zu kurz",
+          "kind": "validation"
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"ERROR_TEXT\",\"errorText\":\"Fixture: Name zu kurz\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Fixture: Name zu kurz",
+          "kind": "validation"
+        }
+      }
+    ]
+  },
+  {
+    "name": "return code ERROR_COMM",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "body": "{\"returnCode\":\"ERROR_COMM\"}"
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"ERROR_COMM\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"ERROR_COMM\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"ERROR_COMM\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox ist aktuell nicht erreichbar.",
+          "kind": "temporary"
+        }
+      }
+    ]
+  },
+  {
+    "name": "unknown return code",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "geofox": {
+          "checkName": [
+            {
+              "body": "{\"returnCode\":\"SOMETHING_NEW\"}"
+            }
+          ]
+        },
+        "requests": {
+          "checkName": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox meldet einen unbekannten Fehler.",
+          "kind": "technical"
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"SOMETHING_NEW\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox meldet einen unbekannten Fehler.",
+          "kind": "technical"
+        }
+      },
+      {
+        "lookup": "routes",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"SOMETHING_NEW\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox meldet einen unbekannten Fehler.",
+          "kind": "technical"
+        }
+      },
+      {
+        "lookup": "route_stations",
+        "station": "Master:82039",
+        "line": "line:186",
+        "geofox": {
+          "listLines": [
+            {
+              "body": "{\"returnCode\":\"SOMETHING_NEW\"}"
+            }
+          ]
+        },
+        "requests": {
+          "listLines": 1
+        },
+        "error": {
+          "type": "geofox",
+          "message": "Geofox meldet einen unbekannten Fehler.",
+          "kind": "technical"
+        }
+      }
+    ]
+  },
+  {
+    "name": "no credentials",
+    "no_credentials": true,
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "error": {
+          "type": "geofox",
+          "message": "GEOFOX_USER und GEOFOX_PASSWORD müssen gesetzt sein",
+          "kind": "credentials",
+          "status": 401
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "error": {
+          "type": "geofox",
+          "message": "GEOFOX_USER und GEOFOX_PASSWORD müssen gesetzt sein",
+          "kind": "credentials",
+          "status": 401
+        }
+      }
+    ]
+  },
+  {
+    "name": "configuration that is not JSON",
+    "config": "{not json\n",
+    "steps": [
+      {
+        "lookup": "stations",
+        "query": "Weis",
+        "error": {
+          "type": "validation",
+          "message": "Datei enthält kein gültiges UTF-8-JSON"
+        }
+      },
+      {
+        "lookup": "lines",
+        "station": "Master:82039",
+        "error": {
+          "type": "validation",
+          "message": "Datei enthält kein gültiges UTF-8-JSON"
+        }
+      }
+    ]
+  }
+]
