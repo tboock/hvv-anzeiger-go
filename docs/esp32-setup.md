@@ -235,8 +235,8 @@ diese Werte nicht. Das Profil `hvv-cyd` fragt Geofox direkt ab und hält seine
 Geofox-Zugangsdaten lokal.
 
 Im ESPHome Device Builder kopierst du den kompletten Ordner `esphome/` in den
-Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/` und `fonts/`.
-Der Header muss neben den Profil-YAML-Dateien liegen. Geheime Werte aus
+Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/`.
+Die Header müssen neben den Profil-YAML-Dateien liegen. Geheime Werte aus
 `secrets.example.yaml` in eine eigene `secrets.yaml` übernehmen; vorhandene
 Geheimnisse zusammenführen statt überschreiben. Das Format der Zugangsdaten vorab mit `python scripts/check_cyd_secrets.py <Pfad-zur-Profil-YAML>` aus einer ESPHome-Umgebung prüfen. Anschließend über den Builder per USB installieren.
 
@@ -312,24 +312,38 @@ gedrehte Montage `display_rotation: '270'` in der eigenen
 `hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen wird nicht
 verwendet; die Abfahrtsanzeige läuft als reine Anzeige.
 
+Das Board zeichnet das Layout skaliert: Kopfzeile, Linienschilder, Schriften
+und die fünf Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320
+Pixel. Die zusätzliche Breite geht an das Fahrtziel. Statt des Kürzelschilds
+steht der volle Name der Haltestelle klein und grau unter dem Ziel; Ziel und
+Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die nötigen größeren
+Schriften bindet `boards/jc3248w535.yaml` über `packages/fonts-large.yaml` ein.
+
 Grenzen dieses Profils:
 
-- Das Layout ist für 320×240 Pixel gebaut und wird nicht skaliert. Auf
-  480×320 bleiben die fünf Abfahrtszeilen erhalten, die Zielangabe wird wie
-  beim CYD gekürzt, und zwischen Ziel und Abfahrtszeit bleibt Platz frei.
+- Den Haltestellennamen liefert nur der eigenständige Weg, bei dem das Board
+  Geofox selbst abfragt. Bezieht ein eigenes Profil mit diesem Board die Daten
+  vom Backend oder aus Home Assistant, bleibt es beim Kürzelschild.
 - Es gibt Berichte, dass einzelne Chargen des AXS15231B Befehle für
   Teilbereiche des Bildes ignorieren. Bildfehler oder ein versetztes Bild nach
   einigen Minuten Laufzeit deuten darauf hin.
 - Getestet ist ein Board mit ESP32-S3 (Revision v0.2), 8 MB PSRAM und 16 MB
   Flash: per USB geflasht, Querformat, Farben, Uhr, Abfahrten und ein über
-  mehrere Minuten sauberes Bild. Noch nicht geprüft sind OTA-Updates,
+  mehrere Minuten sauberes Bild. Das skalierte Layout mit Haltestellennamen
+  ist auf dieses Board geflasht und läuft laut Log fehlerfrei; die Anzeige
+  selbst ist noch nicht bestätigt. Noch nicht geprüft sind OTA-Updates,
   Nachtabschaltung, Dimmen der Hintergrundbeleuchtung und der Dauerbetrieb.
 
 ## Darstellung auf dem Display
 
 Bei 320 × 240 Pixeln nutzt die Firmware dieses Layout: Kopfzeile mit lokaler Uhr,
 fünf feste Abfahrtszeilen, dieselben Linienfarben und Logoformen, Stationskürzel
-und rechts Countdown plus absolute Abfahrtszeit. Im Modus `departure_time` wird
+und rechts Countdown plus absolute Abfahrtszeit. Profile, die Geofox selbst
+abfragen, bestimmen Farbe und Form eines Linienschilds mit denselben Regeln wie
+das Backend, zum Beispiel AKN als orangen Kreis und U3 gelb mit schwarzer
+Schrift. Die Firmware wertet dabei nur ASCII-Zeichen genau aus; ein Linienname
+mit anderen Zeichen, etwa einem Umlaut, kann ein anderes Schild als im Backend
+erhalten. Im Modus `departure_time` wird
 rechts nur die absolute Zeit dargestellt. Eine Verspätung steckt bereits in der
 prognostizierten Abfahrtszeit; es erscheint keine zusätzliche
 `+0 min`-/`+N min`-Zeile. Ausfälle bleiben rot mit `AUS` markiert.
@@ -344,8 +358,9 @@ werden mit eingecheckten Sollwerten verglichen (siehe
 [Lokale Prüfung](../CONTRIBUTING.md#lokale-prüfung)). Das ist keine
 LCD-Emulation. Schrift-Antialiasing, Displayfarben, SPI-Übertragung,
 Panelrevision, OTA-Platz und Heap müssen mit der gebauten Firmware am Gerät
-geprüft werden. Bei anderen Auflösungen als 320×240 bleiben die festen Zeilen
-erhalten; die Darstellung wird dort nicht skaliert.
+geprüft werden. Skaliert zeichnet nur das Profil `hvv-jc3248w535`; bei anderen
+Auflösungen als 320×240, auch bei `hvv-s3-ili9488`, bleiben die festen Zeilen
+erhalten und die Darstellung wird nicht skaliert.
 
 ## Laufendes CYD konfigurieren
 
@@ -365,7 +380,7 @@ erhalten; die Darstellung wird dort nicht skaliert.
 
 ### ESPHome Device Builder
 
-Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
+Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
 Repository übernehmen. Eigene Haupt-YAML, `secrets.yaml`, Gerätename, GPIOs und
 API-Schlüssel erhalten. Versionshinweise auf Änderungen am Beispielprofil prüfen.
 Das Profil validieren und über **Installieren → Drahtlos** neu bauen und übertragen.

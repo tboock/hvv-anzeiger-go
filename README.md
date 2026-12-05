@@ -364,7 +364,9 @@ Beispielwerte.
 
 ### Anzeige
 
-- bis zu fünf Abfahrten auf 320 × 240 Pixeln im Querformat
+- bis zu fünf Abfahrten auf 320 × 240 Pixeln im Querformat; auf dem Guition
+  JC3248W535 skaliert auf 480 × 320 Pixel, mit dem vollen Haltestellennamen
+  unter dem Ziel
 - Linie, Fahrtziel, absolute Uhrzeit und verbleibende Minuten
 - gemeinsame chronologische Sortierung über mehrere Haltestellen
 - Haltestellen, Linien, Ziele und sichtbare Kürzel nach eigener Wahl
@@ -1191,8 +1193,9 @@ Das Projekt heißt `hvv-anzeiger-go`, das Programm darin weiterhin
 `hvv-anzeiger`.
 Sie geht von Version 3.0.1 des ursprünglichen Projekts aus, dessen Versionen
 [seine Release-Seite](https://github.com/Ben1991/hvv-anzeiger/releases)
-beschreibt. Die ESP32-Profile und ihre Firmware sind unverändert übernommen;
-neu hinzugekommen ist das Profil `hvv-jc3248w535`.
+beschreibt. Die ESP32-Profile und ihre Firmware sind übernommen; neu sind das
+Profil `hvv-jc3248w535`, die Linienfarben des Backends in der eigenständigen
+Firmware und ein skaliertes Layout für das JC3248W535.
 
 **Neu**
 
@@ -1219,6 +1222,14 @@ neu hinzugekommen ist das Profil `hvv-jc3248w535`.
   abgelehntes Formular ändert weder Konfiguration noch Zugangsdaten noch
   Webpasswort.
 - Ein `Makefile` fasst Build, lokalen Start, Tests und Prüfungen zusammen.
+- Das Profil `hvv-jc3248w535` für das Guition JC3248W535, ein ESP32-S3 mit
+  integriertem 3,5-Zoll-Display. Es fragt Geofox wie `hvv-cyd` direkt ab und
+  zeichnet das Layout um 4/3 vergrößert auf 480 × 320 Pixel, mit dem vollen
+  Haltestellennamen unter dem Ziel.
+- Profile, die Geofox selbst abfragen, färben Linienschilder nach denselben
+  Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
+- AKN-Linien erscheinen in Weboberfläche, Home Assistant und Firmware im
+  Orange des AKN-Logos, `#F68712`; die S7 behält `#E87511`.
 
 **Nicht kompatibel zum ursprünglichen Projekt**
 
@@ -1248,9 +1259,8 @@ neu hinzugekommen ist das Profil `hvv-jc3248w535`.
   `/api/departures` und `/api/display`; das Display-Datenmodell für ESP32
   bleibt Schema 1.
 - `web.env`, `credentials.env` und das Datenverzeichnis.
-- Die native Home-Assistant-Integration und die sechs ESPHome-Profile.
-- Das Profil `hvv-jc3248w535` für das Guition JC3248W535, ein ESP32-S3 mit
-  integriertem 3,5-Zoll-Display. Es fragt Geofox wie `hvv-cyd` direkt ab.
+- Die native Home-Assistant-Integration sowie Anschlüsse und Einstellungen der
+  fünf übernommenen ESPHome-Profile.
 - Der Nachtmodus pausiert die Daten für Home Assistant und ESP32.
 
 **Noch nicht geprüft**
@@ -1261,7 +1271,8 @@ neu hinzugekommen ist das Profil `hvv-jc3248w535`.
 - ein ESP32 mit dem Profil `hvv-direct` gegen das Backend, mit eigenem
   Zertifikat oder über Traefik
 - beim Profil `hvv-jc3248w535` OTA-Updates, Nachtabschaltung und Dauerbetrieb;
-  Anzeige und Abfahrten sind an einem Board geprüft
+  Anzeige und Abfahrten sind an einem Board geprüft, das skalierte Layout ist
+  dort geflasht, aber noch nicht am Display bestätigt
 - der Dauerbetrieb unter Linux sowie Docker Desktop und colima
 
 ## Haftungsausschluss
