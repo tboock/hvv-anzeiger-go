@@ -130,6 +130,7 @@ jobs:
           - hvv-cyd-ha.yaml
           - hvv-s3-ili9488.yaml
           - hvv-direct.yaml
+          - hvv-jc3248w535.yaml
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

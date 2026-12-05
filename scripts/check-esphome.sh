@@ -12,6 +12,7 @@ readonly CONFIGS=(
   hvv-cyd-ha.yaml
   hvv-s3-ili9488.yaml
   hvv-direct.yaml
+  hvv-jc3248w535.yaml
 )
 
 usage() {
