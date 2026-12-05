@@ -3,17 +3,16 @@
 HVV-Abfahrtsanzeige für ESP32, Home Assistant und ein Container-Backend in Go.
 
 > **Dies ist ein Fork** des
-> [HVV-Anzeigers von @Ben1991](https://github.com/Ben1991/hvv-anzeiger),
-> abgezweigt am 20. November 2026 nach dessen Version 3.0.1. Danke, Ben, für
-> das Projekt und die Arbeit, auf der dieser Fork aufbaut. Wer sie
-> unterstützen möchte:
+> [HVV-Anzeigers von @Ben1991](https://github.com/Ben1991/hvv-anzeiger).
+> Danke, Ben, für das Projekt und die Arbeit, auf der dieser Fork aufbaut. Wer Ben
+> unterstützen möchte, kann dies hier tun:
 >
 > [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U3D523YISZ)
 >
-> Der Fork ist zum ursprünglichen Projekt nicht kompatibel: Das Backend ist
-> neu geschrieben und läuft als Container. Den Raspberry Pi mit
-> angeschlossenem Display unterstützt dieser Fork nicht; dafür gibt es das
-> ursprüngliche Projekt.
+> Der Fork ist zum ursprünglichen Projekt nicht kompatibel: Das Backend wurde in Go
+> neu geschrieben und läuft als Container. Zur Anzeige wird ein ESP32 Board benötigt. Die Verwendung eines Raspberry Pi wird nicht unterstützt.
+>
+> Die Weiterentwicklung dieses Forks wurde durch [CODEGY](https://codegy.de/) ermöglicht. CODEGY ist ein Dienstleister aus Hamburg mit Spezialisierung auf KI-Integration, Automatisierung von Geschäftsprozessen, Schnittstellenentwicklung und Softwaremodernisierung.
 
 [![CI](https://github.com/tboock/hvv-anzeiger-go/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tboock/hvv-anzeiger-go/actions/workflows/ci.yml)
 [![Lizenz: GPL-3.0-only](https://img.shields.io/badge/Lizenz-GPL--3.0--only-blue.svg)](LICENSE)
