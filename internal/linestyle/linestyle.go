@@ -86,7 +86,7 @@ var catalog = [...]Style{
 	s3:       {Token: "s3", Shape: Circle, Background: 0x7b3f98, Foreground: white},
 	s5:       {Token: "s5", Shape: Circle, Background: 0x154273, Foreground: white},
 	s7:       {Token: "s7", Shape: Circle, Background: 0xe87511, Foreground: white},
-	akn:      {Token: "akn", Shape: Circle, Background: 0xe87511, Foreground: white},
+	akn:      {Token: "akn", Shape: Circle, Background: 0xf68712, Foreground: white},
 	regional: {Token: "regional", Shape: Rectangle, Background: 0x59636e, Foreground: white},
 	xpress:   {Token: "xpress", Shape: Pointed, Background: 0x006a9b, Foreground: white},
 	night:    {Token: "night", Shape: Pointed, Background: 0x473b8f, Foreground: white},

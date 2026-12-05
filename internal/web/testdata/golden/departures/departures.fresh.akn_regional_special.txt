@@ -332,7 +332,7 @@ json:
         "cancelled": false
       }
     ],
-    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"ok\",\"valid_for_seconds\":300,\"time_mode\":\"countdown\",\"minute_unit\":\"none\",\"departures\":[{\"line\":\"A1\",\"destination\":\"Kaltenkirchen\",\"station\":\"W\",\"time\":\"12:02\",\"departure_epoch\":1785146520,\"cancelled\":false,\"delay_seconds\":0,\"background\":15234321,\"foreground\":16777215,\"shape\":\"circle\"},{\"line\":\"RE7\",\"destination\":\"Kiel Hbf\",\"station\":\"W\",\"time\":\"12:08\",\"departure_epoch\":1785146880,\"cancelled\":false,\"delay_seconds\":0,\"background\":5858158,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"X35\",\"destination\":\"Hauptbahnhof\",\"station\":\"R\",\"time\":\"12:12\",\"departure_epoch\":1785147120,\"cancelled\":false,\"delay_seconds\":0,\"background\":27291,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"600\",\"destination\":\"Rathausmarkt\",\"station\":\"R\",\"time\":\"12:20\",\"departure_epoch\":1785147600,\"cancelled\":false,\"delay_seconds\":0,\"background\":4668303,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"62\",\"destination\":\"Finkenwerder\",\"station\":\"W\",\"time\":\"12:31\",\"departure_epoch\":1785148260,\"cancelled\":false,\"delay_seconds\":0,\"background\":31889,\"foreground\":16777215,\"shape\":\"pointed\"}]}"
+    "display_payload": "{\"schema_version\":1,\"generated_at\":1785146400,\"state\":\"ok\",\"valid_for_seconds\":300,\"time_mode\":\"countdown\",\"minute_unit\":\"none\",\"departures\":[{\"line\":\"A1\",\"destination\":\"Kaltenkirchen\",\"station\":\"W\",\"time\":\"12:02\",\"departure_epoch\":1785146520,\"cancelled\":false,\"delay_seconds\":0,\"background\":16156434,\"foreground\":16777215,\"shape\":\"circle\"},{\"line\":\"RE7\",\"destination\":\"Kiel Hbf\",\"station\":\"W\",\"time\":\"12:08\",\"departure_epoch\":1785146880,\"cancelled\":false,\"delay_seconds\":0,\"background\":5858158,\"foreground\":16777215,\"shape\":\"rectangle\"},{\"line\":\"X35\",\"destination\":\"Hauptbahnhof\",\"station\":\"R\",\"time\":\"12:12\",\"departure_epoch\":1785147120,\"cancelled\":false,\"delay_seconds\":0,\"background\":27291,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"600\",\"destination\":\"Rathausmarkt\",\"station\":\"R\",\"time\":\"12:20\",\"departure_epoch\":1785147600,\"cancelled\":false,\"delay_seconds\":0,\"background\":4668303,\"foreground\":16777215,\"shape\":\"pointed\"},{\"line\":\"62\",\"destination\":\"Finkenwerder\",\"station\":\"W\",\"time\":\"12:31\",\"departure_epoch\":1785148260,\"cancelled\":false,\"delay_seconds\":0,\"background\":31889,\"foreground\":16777215,\"shape\":\"pointed\"}]}"
   }
 
 == 6. GET /api/esphome
@@ -355,7 +355,7 @@ json:
         "departure_epoch": 1785146520,
         "cancelled": false,
         "delay_seconds": 0,
-        "background": 15234321,
+        "background": 16156434,
         "foreground": 16777215,
         "shape": "circle"
       },

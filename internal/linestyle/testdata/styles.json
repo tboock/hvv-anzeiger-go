@@ -63,7 +63,7 @@
   {
    "token": "akn",
    "shape": "circle",
-   "background": "#e87511",
+   "background": "#f68712",
    "foreground": "#ffffff"
   },
   {
@@ -97,7 +97,7 @@
    "foreground": "#ffffff"
   }
  ],
- "css": ".line-badge-bus{background:#d52b2f;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-u1{background:#1d75b8;color:#ffffff;border-radius:3px;}.line-badge-u2{background:#d52b2f;color:#ffffff;border-radius:3px;}.line-badge-u3{background:#f4c20d;color:#090b0d;border-radius:3px;}.line-badge-u4{background:#00a6d6;color:#ffffff;border-radius:3px;}.line-badge-sbahn{background:#168447;color:#ffffff;border-radius:999px;}.line-badge-s2{background:#c2188b;color:#ffffff;border-radius:999px;}.line-badge-s3{background:#7b3f98;color:#ffffff;border-radius:999px;}.line-badge-s5{background:#154273;color:#ffffff;border-radius:999px;}.line-badge-s7{background:#e87511;color:#ffffff;border-radius:999px;}.line-badge-akn{background:#e87511;color:#ffffff;border-radius:999px;}.line-badge-regional{background:#59636e;color:#ffffff;border-radius:3px;}.line-badge-xpress{background:#006a9b;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-night{background:#473b8f;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-ferry{background:#007c91;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-neutral{background:#59636e;color:#ffffff;border-radius:7px;}",
+ "css": ".line-badge-bus{background:#d52b2f;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-u1{background:#1d75b8;color:#ffffff;border-radius:3px;}.line-badge-u2{background:#d52b2f;color:#ffffff;border-radius:3px;}.line-badge-u3{background:#f4c20d;color:#090b0d;border-radius:3px;}.line-badge-u4{background:#00a6d6;color:#ffffff;border-radius:3px;}.line-badge-sbahn{background:#168447;color:#ffffff;border-radius:999px;}.line-badge-s2{background:#c2188b;color:#ffffff;border-radius:999px;}.line-badge-s3{background:#7b3f98;color:#ffffff;border-radius:999px;}.line-badge-s5{background:#154273;color:#ffffff;border-radius:999px;}.line-badge-s7{background:#e87511;color:#ffffff;border-radius:999px;}.line-badge-akn{background:#f68712;color:#ffffff;border-radius:999px;}.line-badge-regional{background:#59636e;color:#ffffff;border-radius:3px;}.line-badge-xpress{background:#006a9b;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-night{background:#473b8f;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-ferry{background:#007c91;color:#ffffff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);}.line-badge-neutral{background:#59636e;color:#ffffff;border-radius:7px;}",
  "lines": [
   "",
   " ",
