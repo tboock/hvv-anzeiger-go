@@ -1260,7 +1260,8 @@ neu hinzugekommen ist das Profil `hvv-jc3248w535`.
 - die Erkennung durch eine echte Home-Assistant-Instanz
 - ein ESP32 mit dem Profil `hvv-direct` gegen das Backend, mit eigenem
   Zertifikat oder über Traefik
-- das Profil `hvv-jc3248w535` an einem echten Guition JC3248W535
+- beim Profil `hvv-jc3248w535` OTA-Updates, Nachtabschaltung und Dauerbetrieb;
+  Anzeige und Abfahrten sind an einem Board geprüft
 - der Dauerbetrieb unter Linux sowie Docker Desktop und colima
 
 ## Haftungsausschluss

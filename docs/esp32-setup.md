@@ -320,8 +320,10 @@ Grenzen dieses Profils:
 - Es gibt Berichte, dass einzelne Chargen des AXS15231B Befehle für
   Teilbereiche des Bildes ignorieren. Bildfehler oder ein versetztes Bild nach
   einigen Minuten Laufzeit deuten darauf hin.
-- Das Profil ist mit ESPHome validiert und gebaut, aber noch nicht an einem
-  echten Board getestet.
+- Getestet ist ein Board mit ESP32-S3 (Revision v0.2), 8 MB PSRAM und 16 MB
+  Flash: per USB geflasht, Querformat, Farben, Uhr, Abfahrten und ein über
+  mehrere Minuten sauberes Bild. Noch nicht geprüft sind OTA-Updates,
+  Nachtabschaltung, Dimmen der Hintergrundbeleuchtung und der Dauerbetrieb.
 
 ## Darstellung auf dem Display
 
