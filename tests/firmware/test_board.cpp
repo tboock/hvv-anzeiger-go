@@ -61,7 +61,17 @@ int main(int argc, char **argv) {
     board.draw(display, &font, &font, 0, true);
     assert(contains(display, "sofort"));
     assert(contains(display, "AUS"));
+    // The scaled layout shows the same departures on every display size.
+    board.draw(display, &font, &font, 0, true, true);
+    assert(contains(display, "sofort"));
+    assert(contains(display, "AUS"));
   }
+  // Only the scaled layout writes the full station name.
+  named.tick(0, epoch, "12:00");
+  named.draw(display, &font, &font, 0, true);
+  assert(!contains(display, "Eidelstedter Brook"));
+  named.draw(display, &font, &font, 0, true, true);
+  assert(contains(display, "Eidelstedter Brook"));
   assert(!board.accept(root, 40000));  // Replayed snapshot cannot renew lease.
   assert(board.has_problem(46000));
   assert(!board.expired(299000));

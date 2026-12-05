@@ -6,11 +6,18 @@ int main(int argc, char **argv) {
   std::ifstream input(argv[1]);
   JsonDocument doc;
   assert(!deserializeJson(doc, input));
-  std::array<esphome::font::Font, 52> fonts;
-  for (int bold = 0; bold < 2; ++bold) for (int size = 8; size <= 25; ++size) {
-    auto &f = fonts[bold * 26 + size];
+  // Every font with measured glyph advances is registered, under the key
+  // "<bold 0|1>:<size>" of the metrics.
+  constexpr int kSizes = 34;
+  std::array<esphome::font::Font, 2 * kSizes> fonts;
+  for (JsonPair entry : doc["metrics"].as<JsonObject>()) {
+    const std::string key = entry.key().c_str();
+    const int bold = key[0] == '1';
+    const int size = std::stoi(key.substr(2));
+    assert(size > 0 && size < kSizes);
+    auto &f = fonts[bold * kSizes + size];
     f.size = size; f.bold = bold;
-    f.metrics = doc["metrics"][std::to_string(bold) + ":" + std::to_string(size)].as<JsonObject>();
+    f.metrics = entry.value().as<JsonObject>();
     (bold ? hvv::board_fonts.bold : hvv::board_fonts.regular)[size] = &f;
   }
   hvv::Board board;
@@ -18,6 +25,9 @@ int main(int argc, char **argv) {
   if (!doc["no_clock"].as<bool>()) board.tick(0, epoch, doc["clock"] | "12:08");
   if (!doc["no_data"].as<bool>()) assert(board.accept(doc["payload"].as<JsonObject>(), 0));
   esphome::display::Display display;
-  board.draw(display, &fonts[18], &fonts[10], doc["elapsed"] | 0, !(doc["disabled"] | false));
+  display.width = doc["width"] | 320;
+  display.height = doc["height"] | 240;
+  board.draw(display, &fonts[18], &fonts[10], doc["elapsed"] | 0, !(doc["disabled"] | false),
+             doc["scaled"] | false);
   serializeJson(display.operations, std::cout);
 }

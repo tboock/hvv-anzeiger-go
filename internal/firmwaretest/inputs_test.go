@@ -2,6 +2,7 @@ package firmwaretest
 
 import (
 	"encoding/json"
+	"fmt"
 	"maps"
 	"os"
 	"path/filepath"
@@ -57,11 +58,15 @@ type departure struct {
 	Destination string `json:"destination"`
 	// OffsetMinutes is the departure relative to now. The delay is already
 	// part of it.
-	OffsetMinutes int     `json:"offset_minutes"`
-	DelaySeconds  int     `json:"delay_seconds"`
-	Cancelled     bool    `json:"cancelled"`
-	StationLabel  string  `json:"station_label"`
-	Product       *string `json:"product"`
+	OffsetMinutes int    `json:"offset_minutes"`
+	DelaySeconds  int    `json:"delay_seconds"`
+	Cancelled     bool   `json:"cancelled"`
+	StationLabel  string `json:"station_label"`
+	// StationName is the full name of the station. The producer of the
+	// backend leaves it out; the firmware's Geofox client adds it, and so
+	// does renderInput.
+	StationName string  `json:"station_name,omitempty"`
+	Product     *string `json:"product"`
 }
 
 // A visualCase is one screen that the firmware is asked to draw.
@@ -75,6 +80,11 @@ type visualCase struct {
 	NoClock          bool           `json:"no_clock"`
 	Disabled         bool           `json:"disabled"`
 	Elapsed          int            `json:"elapsed"`
+	// Width and Height are the size of the display; zero means 320x240.
+	Width  int `json:"width,omitempty"`
+	Height int `json:"height,omitempty"`
+	// Scaled draws the layout grown to the size of the display.
+	Scaled bool `json:"scaled,omitempty"`
 }
 
 // A renderInput is what tests/firmware/render_board.cpp reads.
@@ -87,6 +97,9 @@ type renderInput struct {
 	NoClock  bool            `json:"no_clock"`
 	Disabled bool            `json:"disabled"`
 	Elapsed  int             `json:"elapsed"`
+	Width    int             `json:"width,omitempty"`
+	Height   int             `json:"height,omitempty"`
+	Scaled   bool            `json:"scaled,omitempty"`
 }
 
 // readFile returns the content of a file below this package's directory.
@@ -176,6 +189,9 @@ func (in *inputs) renderInput(c visualCase) (renderInput, error) {
 	if err := json.Unmarshal([]byte(document), &payload); err != nil {
 		return renderInput{}, err
 	}
+	if err := addStationNames(payload, c.Departures); err != nil {
+		return renderInput{}, err
+	}
 	maps.Copy(payload, c.PayloadOverrides)
 	return renderInput{
 		Payload:  payload,
@@ -183,7 +199,31 @@ func (in *inputs) renderInput(c visualCase) (renderInput, error) {
 		NoClock:  c.NoClock,
 		Disabled: c.Disabled,
 		Elapsed:  c.Elapsed,
+		Width:    c.Width,
+		Height:   c.Height,
+		Scaled:   c.Scaled,
 	}, nil
+}
+
+// addStationNames writes the full station names of departures into the rows
+// of a display payload, as the firmware's Geofox client does. The producer
+// keeps the order of the departures, so row i belongs to departure i.
+func addStationNames(payload map[string]any, departures []departure) error {
+	rows, _ := payload["departures"].([]any)
+	for i, d := range departures {
+		if d.StationName == "" {
+			continue
+		}
+		if i >= len(rows) {
+			return fmt.Errorf("departure %d (%s) has a station name but no row in the payload", i, d.Line)
+		}
+		row, ok := rows[i].(map[string]any)
+		if !ok {
+			return fmt.Errorf("row %d of the payload is %T, want an object", i, rows[i])
+		}
+		row["station_name"] = d.StationName
+	}
+	return nil
 }
 
 // decoded returns v as the JSON value it encodes to, so that documents from

@@ -8,11 +8,11 @@ backend's Geofox client, `../../geofox/testdata/requests.json`.
 texts against it, so a change of that table is also a statement about the
 firmware.
 
-- `inputs.json`: what the producer of the backend is given for the snapshot and for every rendering case (`visual.cases`), the changes applied to each payload afterwards (`payload_overrides`) and the state of the device. `assertions` states in words the rules that `../operations_test.go` checks on the draw operations; no test reads that list. Edit the file by hand.
+- `inputs.json`: what the producer of the backend is given for the snapshot and for every rendering case (`visual.cases`), the changes applied to each payload afterwards (`payload_overrides`), the full station names that the firmware's Geofox client would add (`station_name` of a departure) and the state and size of the device (`width`, `height`, `scaled`). `assertions` states in words the rules that `../operations_test.go` checks on the draw operations; no test reads that list. Edit the file by hand.
 - `snapshot.json`: the display payload that `tests/firmware/test_board.cpp` reads. It is byte for byte what the producer builds from `snapshot` in `inputs.json`.
 - `cases/<name>.input.json`: what `tests/firmware/render_board.cpp` is given for a case, without the glyph metrics. The test merges `metrics.json` under the key `metrics` before it runs the program.
 - `cases/<name>.ops.json`: the draw operations `Board::draw` produces for that input, one per line.
-- `metrics.json`: glyph advances per `<bold 0|1>:<size 8..25>` of the fonts pinned in `fonts.json`, as ESPHome renders them (FreeType, whole pixels, no kerning).
+- `metrics.json`: glyph advances per `<bold 0|1>:<size>` of the fonts pinned in `fonts.json`, as ESPHome renders them (FreeType, whole pixels, no kerning): sizes 8 to 25 of both weights, and bold 29 and 33 for the scaled layout. `render_board.cpp` registers exactly these fonts; a size without advances falls back to the next smaller one, as on the device.
 - `fonts.json`: SHA-256 and size in bytes of the font files the advances were measured from.
 
 ## Changing the files

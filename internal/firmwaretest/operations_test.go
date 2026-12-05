@@ -110,6 +110,8 @@ func rules() []rule {
 		black     = [3]int{0, 0, 0}
 		alarmRed  = [3]int{213, 43, 47}
 		separator = [3]int{72, 81, 90}
+		muted     = [3]int{185, 192, 199}
+		aknOrange = [3]int{246, 135, 18}
 	)
 	return []rule{
 		{
@@ -219,6 +221,85 @@ func rules() []rule {
 					}
 				}
 				return nil
+			},
+		},
+		{
+			name:  "the scaled header grows by 4/3",
+			cases: []string{"large"},
+			check: func(ops []operation) error {
+				for _, op := range ops {
+					if op.Kind == "text" && op.Text == "12:08" && op.Y == 7 && op.Size == 33 && op.Bold {
+						return nil
+					}
+				}
+				return fmt.Errorf("no bold text \"12:08\" of size 33 at y 7; texts are %q", texts(ops))
+			},
+		},
+		{
+			name:  "five scaled rows are divided by separator lines across the width",
+			cases: []string{"large"},
+			check: func(ops []operation) error {
+				for _, y := range []int{107, 159, 211, 263, 315} {
+					op, _ := background(ops, 11, y)
+					if !op.isRectangle(separator, 11, y, 459, 1) {
+						return fmt.Errorf("pixel (11,%d) is covered by %+v, want a separator line of width 459", y, op)
+					}
+				}
+				return nil
+			},
+		},
+		{
+			name:  "the full station name stands in grey under the destination",
+			cases: []string{"large"},
+			check: func(ops []operation) error {
+				if err := printsAt(ops, "Teufelsbrück (Fähre)", 59); err != nil {
+					return err
+				}
+				named, shortened := false, false
+				for _, op := range ops {
+					if op.Kind != "text" || op.Color != muted {
+						continue
+					}
+					named = named || (op.Text == "Eidelstedter Brook" && op.Y == 87)
+					shortened = shortened || strings.HasPrefix(op.Text, "Bahnhof Barmbek") && strings.HasSuffix(op.Text, "…")
+				}
+				if !named || !shortened {
+					return fmt.Errorf("want grey texts \"Eidelstedter Brook\" at y 87 and a shortened \"Bahnhof Barmbek…\"; texts are %q", texts(ops))
+				}
+				for _, label := range []string{"E", "W", "H", "B"} {
+					if slices.Contains(texts(ops), label) {
+						return fmt.Errorf("the label %q of a row with a station name is printed", label)
+					}
+				}
+				if !slices.Contains(texts(ops), "K") {
+					return fmt.Errorf("the label \"K\" of the row without a station name is missing")
+				}
+				return nil
+			},
+		},
+		{
+			name:  "the destination takes the extra width",
+			cases: []string{"large"},
+			check: func(ops []operation) error {
+				for _, op := range ops {
+					// Without the extra width the scaled column would end at x 320.
+					if op.Kind == "clip" && len(op.Box) == 4 && op.Box[0] == 101 && op.Box[2] > 360 {
+						return nil
+					}
+				}
+				return errors.New("no clip box of a destination runs from x 101 beyond x 360")
+			},
+		},
+		{
+			name:  "AKN lines have an orange badge",
+			cases: []string{"large"},
+			check: func(ops []operation) error {
+				for _, op := range ops {
+					if op.Color == aknOrange && op.Kind != "text" {
+						return nil
+					}
+				}
+				return fmt.Errorf("no badge is drawn in %v", aknOrange)
 			},
 		},
 	}

@@ -464,6 +464,70 @@
         "no_clock": false,
         "disabled": false,
         "elapsed": 0
+      },
+      {
+        "name": "large",
+        "departures": [
+          {
+            "line": "21",
+            "destination": "Teufelsbrück (Fähre)",
+            "offset_minutes": 6,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "E",
+            "station_name": "Eidelstedter Brook",
+            "product": null
+          },
+          {
+            "line": "284",
+            "destination": "AK Altona (Eingang)",
+            "offset_minutes": 13,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "W",
+            "station_name": "Wietersheim",
+            "product": null
+          },
+          {
+            "line": "A1",
+            "destination": "Eidelstedt",
+            "offset_minutes": 15,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "H",
+            "station_name": "Hörgensweg",
+            "product": null
+          },
+          {
+            "line": "U3",
+            "destination": "Barmbek über Hauptbahnhof Süd, Landungsbrücken und Schlump",
+            "offset_minutes": 16,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "B",
+            "station_name": "Bahnhof Barmbek Nord, Ausgang Fuhlsbüttler Straße und Busanlage",
+            "product": null
+          },
+          {
+            "line": "S7",
+            "destination": "Altona",
+            "offset_minutes": 28,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "K",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0,
+        "width": 480,
+        "height": 320,
+        "scaled": true
       }
     ]
   },
@@ -547,6 +611,36 @@
         "mockup"
       ],
       "on_operations": "operations equal cases/mockup.ops.json"
+    },
+    {
+      "cases": [
+        "large"
+      ],
+      "on_operations": "a text operation \"12:08\" with y 7 and size 33: the scaled header grows by 4/3"
+    },
+    {
+      "cases": [
+        "large"
+      ],
+      "on_operations": "for y in 107, 159, 211, 263, 315 the operation {\"kind\":\"rectangle\",\"color\":[72,81,90],\"x\":11,\"y\":y,\"w\":459,\"h\":1} exists and is the last fill or rectangle outside a clip box that covers pixel (11,y)"
+    },
+    {
+      "cases": [
+        "large"
+      ],
+      "on_operations": "\"Teufelsbrück (Fähre)\" is printed at y 59 and the station name \"Eidelstedter Brook\" under it at y 87 in color [185,192,199]; a station name that does not fit ends with \"…\"; the labels E, W, H and B of named rows are not printed, the label K of the row without a name is"
+    },
+    {
+      "cases": [
+        "large"
+      ],
+      "on_operations": "the destination of a named row is clipped at a box from x 101 to beyond x 360; without the extra width the scaled column would end at x 320"
+    },
+    {
+      "cases": [
+        "large"
+      ],
+      "on_operations": "the A1 badge is drawn in the AKN orange [246,135,18]"
     }
   ]
 }
