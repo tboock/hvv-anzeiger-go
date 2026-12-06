@@ -28,6 +28,11 @@ globals:
     type: std::string
     restore_value: false
     initial_value: '"unavailable"'
+  # Whether the last check found the display asleep, see the intervals below.
+  - id: hvv_geofox_paused
+    type: bool
+    restore_value: false
+    initial_value: 'false'
 
 http_request:
   verify_ssl: true
@@ -75,7 +80,27 @@ text_sensor:
     lambda: return hvv::departure_text(4, millis());
 
 interval:
+  # Geofox is asked every 15 seconds, but not while the display sleeps.
   - interval: 15s
+    then:
+      - if:
+          condition:
+            lambda: return !hvv::display_schedule.asleep();
+          then:
+            - script.execute: hvv_geofox_fetch
+  # A display that wakes, by its schedule or a touch, asks at once.
+  - interval: 1s
+    then:
+      - lambda: |-
+          const bool paused = hvv::display_schedule.asleep();
+          const bool resumed = id(hvv_geofox_paused) && !paused;
+          id(hvv_geofox_paused) = paused;
+          if (resumed) id(hvv_geofox_fetch).execute();
+
+script:
+  # One request to Geofox; its response replaces the board's data.
+  - id: hvv_geofox_fetch
+    mode: single
     then:
       - lambda: |-
           const auto now = id(hvv_clock).now();

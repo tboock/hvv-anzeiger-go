@@ -235,8 +235,29 @@ text_sensor:
   - platform: template
     name: Abfahrtsdaten veraltet
     update_interval: 1s
+    # A sleeping display does not renew its data on purpose, see
+    # hvv::Schedule.
     lambda: |-
-      return {hvv_board.has_problem(millis()) ? "true" : "false"};
+      const bool problem = hvv_board.has_problem(millis()) &&
+                           !hvv::display_schedule.asleep();
+      return {problem ? "true" : "false"};
+
+script:
+  # Lights the backlight while the board shows something: the display is
+  # switched on, its schedule lets it wake, and the backend reports no night.
+  - id: hvv_apply_backlight
+    then:
+      - lambda: |-
+          const bool active = id(hvv_display_enabled) &&
+                              !hvv::display_schedule.asleep() &&
+                              !hvv_board.night(millis());
+          if (id(hvv_blanked) == !active) return;
+          id(hvv_blanked) = !active;
+          ESP_LOGI("hvv.display", "Backlight %s", active ? "on" : "off");
+          auto call = id(hvv_backlight).make_call();
+          call.set_state(active);
+          call.set_transition_length(0);
+          call.perform();
 
 interval:
   - interval: 1s
@@ -245,10 +266,5 @@ interval:
           auto now = id(hvv_clock).now();
           hvv_board.tick(millis(), now.is_valid() ? now.timestamp : 0,
                          now.is_valid() ? now.strftime("%H:%M").c_str() : nullptr);
-          const bool active = id(hvv_display_enabled) && !hvv_board.night(millis());
-          if (id(hvv_blanked) == !active) return;
-          id(hvv_blanked) = !active;
-          auto call = id(hvv_backlight).make_call();
-          call.set_state(active);
-          call.set_transition_length(0);
-          call.perform();
+          hvv::display_schedule.update(now.is_valid() ? now.hour * 60 + now.minute : -1);
+      - script.execute: hvv_apply_backlight
