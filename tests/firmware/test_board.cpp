@@ -13,6 +13,43 @@ static std::string formatted_time(const hvv::Board &board, const hvv::Row &row,
   return buffer;
 }
 
+static void test_schedule() {
+  static_assert(hvv::minutes("06:00") == 360);
+  static_assert(hvv::minutes("23:59") == 1439);
+  assert(hvv::minutes("00:00") == 0);
+  for (const char *wrong : {"", "6:00", "24:00", "06:60", "06:00x", "06-00", "0600"})
+    assert(hvv::minutes(wrong) == -1);
+
+  // Without a window, the display of the other profiles never sleeps.
+  hvv::Schedule unset;
+  assert(!unset.update(0) && !unset.update(1080) && !unset.asleep());
+
+  hvv::Schedule day;
+  day.set_window(360, 1080);
+  assert(day.update(359) && day.asleep());
+  assert(!day.update(360) && !day.update(1079));
+  assert(day.update(1080) && day.update(0));
+  // While the time is unknown the display stays lit.
+  assert(!day.update(-1));
+
+  // A touch wakes the display at once and keeps it lit until it lets go.
+  assert(day.update(1200));
+  day.set_woken(true);
+  assert(!day.asleep());
+  assert(!day.update(1201));
+  day.set_woken(false);
+  assert(day.asleep() == false && day.update(1202));
+
+  hvv::Schedule night;
+  night.set_window(1320, 360);
+  assert(!night.update(1320) && !night.update(0) && !night.update(359));
+  assert(night.update(360) && night.update(1319));
+
+  hvv::Schedule always;
+  always.set_window(360, 360);
+  for (int minute : {0, 359, 360, 1439}) assert(!always.update(minute));
+}
+
 int main(int argc, char **argv) {
   assert(argc == 2);
   std::ifstream input(argv[1]);
@@ -152,5 +189,6 @@ int main(int argc, char **argv) {
   rollover.tick(UINT32_MAX - 10000, epoch + 1);
   assert(!rollover.expired(10000));
   assert(rollover.expired(60000));
-  std::cout << "ESPHome board protocol, rendering and failure tests passed\n";
+  test_schedule();
+  std::cout << "ESPHome board protocol, rendering, failure and schedule tests passed\n";
 }

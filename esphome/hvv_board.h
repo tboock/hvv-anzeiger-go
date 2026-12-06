@@ -304,6 +304,55 @@ class Board {
   uint32_t received_ = 0, clock_tick_ = 0;
   int ttl_ = 0;
 };
+
+// minutes returns the minutes after midnight of the clock time "HH:MM", or -1
+// if the text is anything else.
+constexpr int minutes(const char *clock) {
+  auto digit = [](char c) { return c >= '0' && c <= '9'; };
+  // Each test runs only if the characters before it matched, so the check
+  // never reads past the end of the text.
+  if (!digit(clock[0]) || !digit(clock[1]) || clock[2] != ':' ||
+      !digit(clock[3]) || !digit(clock[4]) || clock[5] != '\0') return -1;
+  const int hours = (clock[0] - '0') * 10 + (clock[1] - '0');
+  const int mins = (clock[3] - '0') * 10 + (clock[4] - '0');
+  return hours < 24 && mins < 60 ? hours * 60 + mins : -1;
+}
+
+// Schedule decides whether the display sleeps. It is lit every day from on,
+// included, until off, excluded, both in minutes after local midnight, and
+// while a touch keeps it woken. A window that ends before it starts runs
+// across midnight. Without a window, or with on equal to off, the display
+// never sleeps.
+class Schedule {
+ public:
+  void set_window(int on, int off) {
+    on_ = on;
+    off_ = off;
+  }
+  // set_woken keeps the display lit while woken is true; a woken display
+  // stops sleeping at once.
+  void set_woken(bool woken) {
+    woken_ = woken;
+    if (woken) asleep_ = false;
+  }
+  // update decides at minute, the local minute of the day or -1 while the
+  // time is unknown, whether the display sleeps, and returns that.
+  bool update(int minute) {
+    asleep_ = minute >= 0 && on_ != off_ && !woken_ && !lit(minute);
+    return asleep_;
+  }
+  // asleep returns what update last decided.
+  bool asleep() const { return asleep_; }
+
+ private:
+  bool lit(int minute) const {
+    return on_ < off_ ? on_ <= minute && minute < off_
+                      : on_ <= minute || minute < off_;
+  }
+  int on_ = 0, off_ = 0;
+  bool woken_ = false, asleep_ = false;
+};
+inline Schedule display_schedule;
 }  // namespace hvv
 
 inline hvv::Board hvv_board;
