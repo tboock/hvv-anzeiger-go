@@ -238,8 +238,11 @@ Die Profile `hvv-cyd` und `hvv-jc3248w535` schicken die Geofox-Anfrage in
 einem eigenen Task (`hvv_fetch.h`, ESP-IDF-HTTP-Client). Anzeige und
 Touchscreen laufen währenddessen weiter. Der Server wird wie bisher über das
 Zertifikatspaket von ESP-IDF geprüft, Weiterleitungen folgt das Board nicht,
-und eine Antwort darf höchstens 32 KiB groß sein. Auf dem JC3248W535 ist das
-am Gerät geprüft, beim `hvv-cyd` nur gebaut.
+und eine Antwort darf höchstens 32 KiB groß sein. Nach dem Start wartet die
+erste Abfrage, bis das WLAN verbunden ist, und folgt dann sofort; ohne dieses
+Warten schlug sie fehl, wenn die Uhr nach einem Neustart schon lief. Fällt das
+WLAN später aus, zählt das als fehlgeschlagene Abfrage. Auf dem JC3248W535 ist
+die Abfrage im Hintergrund am Gerät geprüft, beim `hvv-cyd` nur gebaut.
 
 Im ESPHome Device Builder kopierst du den kompletten Ordner `esphome/` in den
 Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `hvv_fetch.h`, `boards/`, `packages/` und `fonts/`.
@@ -333,8 +336,8 @@ Ziel; Ziel und Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. 
 nötigen größeren Schriften bindet `boards/jc3248w535.yaml` über
 `packages/fonts-large.yaml` ein.
 
-Das Display leuchtet täglich von 06:00 bis 18:00 Uhr Ortszeit, auch am
-Wochenende, und schläft sonst: Hintergrundbeleuchtung aus, Bild schwarz, keine
+Das Display leuchtet in der Vorgabe täglich von 06:00 bis 18:00 Uhr Ortszeit,
+auch am Wochenende, und schläft sonst: Hintergrundbeleuchtung aus, Bild schwarz, keine
 Geofox-Abfragen. Eine Berührung weckt es; es leuchtet dann bis drei Minuten
 nach der letzten Berührung. Beim Aufwachen fragt das Board sofort Geofox ab.
 Bis die Antwort da ist, meist nach etwa einer Sekunde, zeigt es den letzten
@@ -346,20 +349,31 @@ Start noch nicht per SNTP gestellt ist, leuchtet das Display. Der Schalter
 nach einer Berührung dunkel. Im Schlaf meldet der Sensor „Abfahrtsdaten
 veraltet“ `false`, weil die Daten dann absichtlich nicht erneuert werden.
 
-Die Zeiten sind Substitutionen in `boards/jc3248w535.yaml`. Die eigene
-`hvv-jc3248w535.local.yaml` überschreibt sie unter `substitutions:`:
+Tage und Zeiten sind Substitutionen in `boards/jc3248w535.yaml`. Die eigene
+`hvv-jc3248w535.local.yaml` überschreibt sie unter `substitutions:`, etwa für
+die Werktage von 06:00 bis 09:00 Uhr:
 
 ```yaml
 substitutions:
-  display_on: '06:30'
-  display_off: '22:00'
+  display_days: 'Mo-Fr'
+  display_on: '06:00'
+  display_off: '09:00'
   display_wake: 5min
 ```
 
+`display_days` nennt die Tage mit `Mo`, `Di`, `Mi`, `Do`, `Fr`, `Sa` und `So`,
+durch Kommas getrennt, jeweils einzeln oder als Bereich: `'Mo-Fr'`,
+`'Sa,So'`, `'Mo-Mi,Fr'`. Vorgegeben ist `'Mo-So'`. An den übrigen Tagen
+schläft das Display ganztägig und lässt sich ebenso per Berührung wecken.
+Feiertage kennt die Firmware nicht; ein Feiertag an einem Werktag zählt als
+Werktag.
+
 `display_on` zählt mit, `display_off` nicht. Eine Zeitspanne über Mitternacht
-ist erlaubt, etwa von `'22:00'` bis `'02:00'`; gleiche Zeiten lassen das
-Display dauerhaft leuchten. Eine Uhrzeit, die nicht genau `HH:MM` lautet, etwa
-`6:00`, bricht den Build ab.
+ist erlaubt, etwa von `'22:00'` bis `'02:00'`; sie gehört zu dem Tag, an dem
+sie beginnt. Gleiche Zeiten lassen das Display an den gewählten Tagen
+ganztägig leuchten. Eine Uhrzeit, die nicht genau `HH:MM` lautet, etwa
+`6:00`, oder eine Tagesangabe in anderer Form, etwa `'mo-fr'`, bricht den
+Build ab.
 
 Grenzen dieses Profils:
 
