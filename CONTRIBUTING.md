@@ -91,7 +91,9 @@ Je nach Änderung kommen weitere Prüfungen hinzu:
   `internal/web/testdata/README.md`.
 - Anzeigedaten oder `esphome/hvv_board.h`: `make firmware`, die Host-Tests der
   Firmware. Sie brauchen einen C++17-Compiler und ArduinoJson v7.4.3, dessen
-  Verzeichnis `src` die Variable `HVV_ARDUINOJSON` nennt.
+  Verzeichnis `src` die Variable `HVV_ARDUINOJSON` nennt. Ändert sich das
+  Layout, zeichnet `make screens` die ESP32-Bilder der README aus den neu
+  aufgezeichneten Zeichenbefehlen.
 - ESPHome-Profile: `make esphome` prüft alle sechs Profile in einer isolierten
   Kopie ohne eigene Geheimnisse; mit `ARGS="--compile <Profil>"` wird ein
   Profil zusätzlich gebaut. Dafür muss ESPHome installiert sein.

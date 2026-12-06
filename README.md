@@ -351,11 +351,22 @@ aktiv. Siehe [Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
 Welches ESP32-Profil welchen Datenweg nutzt, steht unter
 [Weitere Profile](docs/esp32-setup.md#weitere-profile).
 
-![Beispielhafte Abfahrten ab Jungfernstieg Richtung Hauptbahnhof mit Bus, U-Bahn und S-Bahn](docs/hvv-anzeiger-preview.png)
+![Abfahrten an Eidelstedter Brook, Hörgensweg und Wietersheim auf dem CYD mit 320 × 240 Pixeln und Stationskürzeln](docs/hvv-anzeiger-preview.png)
 
-Das Bild zeigt Beispielabfahrten ab Jungfernstieg in Richtung Hauptbahnhof,
-mit den Linienfarben und -formen von Bus, U-Bahn und S-Bahn. Die Zeiten sind
-Beispielwerte.
+![Dieselben Abfahrten auf dem Guition JC3248W535 mit 480 × 320 Pixeln: Zahnrad in der Kopfzeile, volle Haltestellennamen und Ladebalken am unteren Rand](docs/hvv-anzeiger-jc3248w535.png)
+
+Die Bilder zeigen Abfahrten an den Haltestellen des Beispielprofils
+`esphome/hvv-jc3248w535.yaml` mit den Linien 21 und 284 und der AKN-Linie A1.
+Das erste zeigt das CYD ESP32-2432S028 mit 320 × 240 Pixeln und
+Stationskürzeln, das zweite das Guition JC3248W535 mit dem um 4/3
+vergrößerten Layout, vollen Haltestellennamen, dem Zahnrad und dem Ladebalken
+bis zur nächsten Abfrage. Die Zeiten sind Beispielwerte.
+
+Die Bilder sind keine Fotos: `make screens` zeichnet sie aus den
+aufgezeichneten Zeichenbefehlen der Firmware, in den Farben, die das jeweilige
+Board darstellen kann. Das CYD speichert nur 8 Bit pro Pixel, deshalb wirkt
+Rot dort orangestichig. Die Kantenglättung der Schrift weicht leicht vom Gerät
+ab.
 
 
 
@@ -1115,6 +1126,7 @@ make python       # Ruff und Tests für den Python-Code
 make shell        # Shell-Syntax und ShellCheck
 make smoke        # Installationstest; der Compose-Teil braucht Docker auf Linux
 make golden       # Sollwerte der Web- und Konfigurationstests neu schreiben
+make screens      # ESP32-Bilder dieser README aus den Zeichenbefehlen erzeugen
 ```
 
 Die Werkzeuge für `make python` installierst du mit
