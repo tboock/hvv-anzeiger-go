@@ -32,6 +32,17 @@ globals:
     restore_value: false
     initial_value: 'false'
 
+# Once the network is up, the board asks at once instead of waiting for the
+# next interval; the first request after a start waits for this, see the
+# script.
+wifi:
+  on_connect:
+    - if:
+        condition:
+          lambda: return !hvv::display_schedule.asleep();
+        then:
+          - script.execute: hvv_geofox_fetch
+
 # The request itself runs in hvv_fetch.h with the ESP-IDF client. This
 # component builds that client and esp-tls, loads the certificate bundle and
 # keeps the server verification on.
@@ -153,6 +164,12 @@ script:
   - id: hvv_geofox_fetch
     then:
       - lambda: |-
+          // Until the network is up for the first time after a start, a
+          // request could only fail; it waits for wifi on_connect instead.
+          // A network lost later shows as a failed request.
+          static bool online = false;
+          if (!online && !network::is_connected()) return;
+          online = true;
           const auto now = id(hvv_clock).now();
           if (!now.is_valid() || hvv::geofox_fetcher.busy()) return;
           id(hvv_geofox_request_epoch) = now.timestamp - (now.timestamp % 60);
