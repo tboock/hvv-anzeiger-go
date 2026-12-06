@@ -21,6 +21,16 @@ struct Row {
   uint32_t background = 0, foreground = 0xffffff;
 };
 
+// Lateness grades the delay of a departure for the colors of its times:
+// from one minute late, and from five minutes very late. An early departure
+// counts as on time.
+enum class Lateness { kOnTime, kLate, kVeryLate };
+constexpr Lateness lateness(int delay_seconds) {
+  return delay_seconds >= 300 ? Lateness::kVeryLate
+       : delay_seconds >= 60  ? Lateness::kLate
+                              : Lateness::kOnTime;
+}
+
 // Fonts live in flash; the registry contains only pointers, never a framebuffer.
 struct Fonts {
   std::array<esphome::font::Font *, 34> regular{}, bold{};
@@ -204,12 +214,14 @@ class Board {
   // short label. The scaled layout also has a flat header with a gear that
   // turns while a request runs, red after a failed one, and the clock,
   // separators only between rows, and a thin bar along the bottom that fills
-  // up until the next request.
+  // up until the next request. The times of a departure turn yellow when it
+  // is late and red when it is very late or cancelled.
   void draw(esphome::display::Display &it, esphome::font::Font *font,
             esphome::font::Font *small, uint32_t now, bool enabled,
             bool scaled = false) const {
     using namespace esphome;
-    const Color white(255, 255, 255), muted(185, 192, 199), red(213, 43, 47);
+    const Color white(255, 255, 255), muted(185, 192, 199), red(213, 43, 47),
+        yellow(255, 204, 0);
     it.fill(Color(9, 11, 13));
     if (!enabled || night(now)) { it.fill(Color::BLACK); return; }
     const int w = it.get_width(), h = it.get_height();
@@ -336,11 +348,16 @@ class Board {
         it.print(x, y + sc(23), nf, muted, name.c_str());
       }
       it.end_clipping();
-      it.print(w - sc(8), y + sc(5), tf, r.cancelled ? red : white,
+      // A cancelled departure keeps its red "AUS" and its grey time.
+      const Lateness late = r.cancelled ? Lateness::kOnTime : lateness(r.delay);
+      auto time_color = [&](Color on_time) {
+        return late == Lateness::kVeryLate ? red : late == Lateness::kLate ? yellow : on_time;
+      };
+      it.print(w - sc(8), y + sc(5), tf, r.cancelled ? red : time_color(white),
                display::TextAlign::TOP_RIGHT, time);
       // departure_epoch/time already include the forecast; never add delay twice.
       if (mode_ == "countdown")
-        it.print(w - sc(8), y + sc(25), face(sc(10)), muted,
+        it.print(w - sc(8), y + sc(25), face(sc(10)), time_color(muted),
                  display::TextAlign::TOP_RIGHT, r.time.c_str());
       const Color separator(72, 81, 90);
       if (!scaled)

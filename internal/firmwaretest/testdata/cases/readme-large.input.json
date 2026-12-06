@@ -41,7 +41,7 @@
         "time": "12:15",
         "departure_epoch": 1792059300,
         "cancelled": false,
-        "delay_seconds": 0,
+        "delay_seconds": 120,
         "background": 13970223,
         "foreground": 16777215,
         "shape": "pointed"
@@ -67,7 +67,7 @@
         "time": "12:22",
         "departure_epoch": 1792059720,
         "cancelled": false,
-        "delay_seconds": 0,
+        "delay_seconds": 360,
         "background": 13970223,
         "foreground": 16777215,
         "shape": "pointed"

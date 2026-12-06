@@ -596,7 +596,7 @@
             "line": "284",
             "destination": "AK Altona (Eingang)",
             "offset_minutes": 7,
-            "delay_seconds": 0,
+            "delay_seconds": 120,
             "cancelled": false,
             "station_label": "W",
             "station_name": "Wietersheim",
@@ -616,7 +616,7 @@
             "line": "284",
             "destination": "Rugenbarg (Nord)",
             "offset_minutes": 14,
-            "delay_seconds": 0,
+            "delay_seconds": 360,
             "cancelled": false,
             "station_label": "W",
             "station_name": "Wietersheim",
@@ -658,7 +658,7 @@
             "line": "284",
             "destination": "AK Altona (Eingang)",
             "offset_minutes": 7,
-            "delay_seconds": 0,
+            "delay_seconds": 120,
             "cancelled": false,
             "station_label": "W",
             "station_name": "Wietersheim",
@@ -678,7 +678,7 @@
             "line": "284",
             "destination": "Rugenbarg (Nord)",
             "offset_minutes": 14,
-            "delay_seconds": 0,
+            "delay_seconds": 360,
             "cancelled": false,
             "station_label": "W",
             "station_name": "Wietersheim",
@@ -868,6 +868,33 @@
         "readme-large"
       ],
       "on_operations": "the station names \"Eidelstedter Brook\", \"Hörgensweg\" and \"Wietersheim\" are printed and the labels \"E\", \"H\" and \"W\" are not: the README screen of 480x320 names the stations of esphome/hvv-jc3248w535.yaml"
+    },
+    {
+      "cases": [
+        "readme",
+        "readme-large"
+      ],
+      "on_operations": "text operations \"7 min\" and \"12:15\" have color [255,204,0]: the departure two minutes late has both times in yellow"
+    },
+    {
+      "cases": [
+        "readme",
+        "readme-large"
+      ],
+      "on_operations": "text operations \"14 min\" and \"12:22\" have color [213,43,47]: the departure six minutes late has both times in red"
+    },
+    {
+      "cases": [
+        "readme",
+        "readme-large"
+      ],
+      "on_operations": "a text operation \"2 min\" has color [255,255,255] and one \"12:10\" color [185,192,199]: a departure on time keeps white and grey times"
+    },
+    {
+      "cases": [
+        "delay-cancel"
+      ],
+      "on_operations": "text operations \"sofort\" and \"12:08\" have color [255,204,0] and \"AUS\" has color [213,43,47]: the U3 two minutes late has yellow times, the cancelled S3 keeps its red \"AUS\""
     }
   ]
 }

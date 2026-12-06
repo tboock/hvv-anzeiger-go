@@ -81,8 +81,8 @@
 {"kind":"clip","color":[0,0,0],"box":[99,120,258,157]},
 {"kind":"text","color":[255,255,255],"x":99,"y":127,"size":14,"bold":false,"text":"AK Altona (Eingang)"},
 {"kind":"unclip","color":[0,0,0]},
-{"kind":"text","color":[255,255,255],"x":258,"y":125,"size":17,"bold":true,"text":"7 min"},
-{"kind":"text","color":[185,192,199],"x":285,"y":145,"size":10,"bold":false,"text":"12:15"},
+{"kind":"text","color":[255,204,0],"x":258,"y":125,"size":17,"bold":true,"text":"7 min"},
+{"kind":"text","color":[255,204,0],"x":285,"y":145,"size":10,"bold":false,"text":"12:15"},
 {"kind":"rectangle","color":[72,81,90],"x":8,"y":158,"w":304,"h":1},
 {"kind":"triangle","color":[213,43,47],"points":[17,165,67,165,59,192]},
 {"kind":"triangle","color":[213,43,47],"points":[17,165,59,192,9,192]},
@@ -117,7 +117,7 @@
 {"kind":"clip","color":[0,0,0],"box":[99,198,246,235]},
 {"kind":"text","color":[255,255,255],"x":99,"y":205,"size":15,"bold":false,"text":"Rugenbarg (Nord)"},
 {"kind":"unclip","color":[0,0,0]},
-{"kind":"text","color":[255,255,255],"x":246,"y":203,"size":17,"bold":true,"text":"14 min"},
-{"kind":"text","color":[185,192,199],"x":285,"y":223,"size":10,"bold":false,"text":"12:22"},
+{"kind":"text","color":[213,43,47],"x":246,"y":203,"size":17,"bold":true,"text":"14 min"},
+{"kind":"text","color":[213,43,47],"x":285,"y":223,"size":10,"bold":false,"text":"12:22"},
 {"kind":"rectangle","color":[72,81,90],"x":8,"y":236,"w":304,"h":1}
 ]

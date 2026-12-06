@@ -1,6 +1,7 @@
 #include "../../esphome/hvv_board.h"
 #include <fstream>
 #include <iostream>
+#include <tuple>
 
 static bool contains(const esphome::display::Display &d, const std::string &s) {
   return std::find(d.texts.begin(), d.texts.end(), s) != d.texts.end();
@@ -262,6 +263,42 @@ int main(int argc, char **argv) {
   polled.set_request_failed(false);
   polled.draw(display, &font, &font, 6500, true, true);
   assert(gear_color() == 0xb9c0c7);
+
+  // From one minute late both times of a departure turn yellow, from five
+  // minutes red; an early departure counts as on time.
+  static_assert(hvv::lateness(-120) == hvv::Lateness::kOnTime);
+  static_assert(hvv::lateness(0) == hvv::Lateness::kOnTime);
+  static_assert(hvv::lateness(59) == hvv::Lateness::kOnTime);
+  static_assert(hvv::lateness(60) == hvv::Lateness::kLate);
+  static_assert(hvv::lateness(299) == hvv::Lateness::kLate);
+  static_assert(hvv::lateness(300) == hvv::Lateness::kVeryLate);
+  static_assert(hvv::lateness(3600) == hvv::Lateness::kVeryLate);
+  auto text_color = [&display](const char *text) {
+    for (JsonObject op : display.operations.as<JsonArray>())
+      if (op["kind"] == "text" && op["text"] == text)
+        return op["color"][0].as<int>() * 65536 + op["color"][1].as<int>() * 256 +
+               op["color"][2].as<int>();
+    return -1;
+  };
+  // In the snapshot the U3 leaves at once and the S3, two minutes late, is
+  // cancelled.
+  std::ifstream again(argv[1]);
+  JsonDocument late_source;
+  assert(!deserializeJson(late_source, again));
+  auto late_root = late_source.as<JsonObject>();
+  for (const auto &[delay, big, small] : {std::tuple{-120, 0xffffff, 0xb9c0c7},
+                                          std::tuple{120, 0xffcc00, 0xffcc00},
+                                          std::tuple{360, 0xd52b2f, 0xd52b2f}}) {
+    late_root["departures"][0]["delay_seconds"] = delay;
+    hvv::Board late;
+    late.tick(0, epoch, "11:59");  // Not the "12:00" of the U3.
+    assert(late.accept(late_root, 0));
+    for (bool scaled : {false, true}) {
+      late.draw(display, &font, &font, 0, true, scaled);
+      assert(text_color("sofort") == big && text_color("12:00") == small);
+      assert(text_color("AUS") == 0xd52b2f && text_color("12:05") == 0xb9c0c7);
+    }
+  }
   test_schedule();
   std::cout << "ESPHome board protocol, rendering, failure and schedule tests passed\n";
 }

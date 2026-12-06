@@ -103,8 +103,8 @@
 {"kind":"text","color":[255,255,255],"x":101,"y":154,"size":24,"bold":false,"text":"AK Altona (Eingang)"},
 {"kind":"text","color":[185,192,199],"x":101,"y":182,"size":15,"bold":false,"text":"Wietersheim"},
 {"kind":"unclip","color":[0,0,0]},
-{"kind":"text","color":[255,255,255],"x":397,"y":158,"size":23,"bold":true,"text":"7 min"},
-{"kind":"text","color":[185,192,199],"x":433,"y":184,"size":13,"bold":false,"text":"12:15"},
+{"kind":"text","color":[255,204,0],"x":397,"y":158,"size":23,"bold":true,"text":"7 min"},
+{"kind":"text","color":[255,204,0],"x":433,"y":184,"size":13,"bold":false,"text":"12:15"},
 {"kind":"rectangle","color":[72,81,90],"x":11,"y":204,"w":459,"h":1},
 {"kind":"triangle","color":[213,43,47],"points":[23,214,89,214,79,250]},
 {"kind":"triangle","color":[213,43,47],"points":[23,214,79,250,12,250]},
@@ -127,6 +127,6 @@
 {"kind":"text","color":[255,255,255],"x":101,"y":264,"size":24,"bold":false,"text":"Rugenbarg (Nord)"},
 {"kind":"text","color":[185,192,199],"x":101,"y":292,"size":15,"bold":false,"text":"Wietersheim"},
 {"kind":"unclip","color":[0,0,0]},
-{"kind":"text","color":[255,255,255],"x":381,"y":268,"size":23,"bold":true,"text":"14 min"},
-{"kind":"text","color":[185,192,199],"x":433,"y":294,"size":13,"bold":false,"text":"12:22"}
+{"kind":"text","color":[213,43,47],"x":381,"y":268,"size":23,"bold":true,"text":"14 min"},
+{"kind":"text","color":[213,43,47],"x":433,"y":294,"size":13,"bold":false,"text":"12:22"}
 ]

@@ -93,6 +93,19 @@ func printsAt(ops []operation, text string, y int) error {
 	return fmt.Errorf("no text %q at y %d; texts are %q", text, y, texts(ops))
 }
 
+// printsIn returns nil if every one of want is printed in color c.
+func printsIn(ops []operation, c [3]int, want ...string) error {
+	for _, text := range want {
+		printed := slices.ContainsFunc(ops, func(op operation) bool {
+			return op.Kind == "text" && op.Text == text && op.Color == c
+		})
+		if !printed {
+			return fmt.Errorf("no text %q in color %v", text, c)
+		}
+	}
+	return nil
+}
+
 // rectanglesIn returns the rectangles drawn in color, in drawing order.
 func rectanglesIn(ops []operation, color [3]int) []operation {
 	var found []operation
@@ -195,11 +208,13 @@ type rule struct {
 func rules() []rule {
 	// Colors of the firmware's palette that the rules name.
 	var (
-		black     = [3]int{0, 0, 0}
-		alarmRed  = [3]int{213, 43, 47}
-		separator = [3]int{72, 81, 90}
-		muted     = [3]int{185, 192, 199}
-		aknOrange = [3]int{246, 135, 18}
+		black      = [3]int{0, 0, 0}
+		alarmRed   = [3]int{213, 43, 47}
+		separator  = [3]int{72, 81, 90}
+		muted      = [3]int{185, 192, 199}
+		aknOrange  = [3]int{246, 135, 18}
+		white      = [3]int{255, 255, 255}
+		lateYellow = [3]int{255, 204, 0}
 		// Colors of the header and of the request bar of the scaled layout.
 		headerBlue = [3]int{0, 60, 120}
 		// Half the brightness of dark blue #00205B and cobalt #0047AB.
@@ -464,6 +479,36 @@ func rules() []rule {
 					}
 				}
 				return nil
+			},
+		},
+		{
+			name:  "a departure one to four minutes late has both times in yellow",
+			cases: []string{"readme", "readme-large"},
+			check: func(ops []operation) error { return printsIn(ops, lateYellow, "7 min", "12:15") },
+		},
+		{
+			name:  "a departure five or more minutes late has both times in red",
+			cases: []string{"readme", "readme-large"},
+			check: func(ops []operation) error { return printsIn(ops, alarmRed, "14 min", "12:22") },
+		},
+		{
+			name:  "a departure on time keeps white and grey times",
+			cases: []string{"readme", "readme-large"},
+			check: func(ops []operation) error {
+				if err := printsIn(ops, white, "2 min"); err != nil {
+					return err
+				}
+				return printsIn(ops, muted, "12:10")
+			},
+		},
+		{
+			name:  "the late U3 has yellow times and the cancelled S3 keeps its red AUS",
+			cases: []string{"delay-cancel"},
+			check: func(ops []operation) error {
+				if err := printsIn(ops, lateYellow, "sofort", "12:08"); err != nil {
+					return err
+				}
+				return printsIn(ops, alarmRed, "AUS")
 			},
 		},
 		{
