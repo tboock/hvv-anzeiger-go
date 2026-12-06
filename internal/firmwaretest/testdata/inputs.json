@@ -527,7 +527,45 @@
         "elapsed": 0,
         "width": 480,
         "height": 320,
-        "scaled": true
+        "scaled": true,
+        "request_elapsed": 9000,
+        "request_period": 15000
+      },
+      {
+        "name": "large-requesting",
+        "departures": [
+          {
+            "line": "21",
+            "destination": "Teufelsbrück (Fähre)",
+            "offset_minutes": 6,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "E",
+            "station_name": "Eidelstedter Brook",
+            "product": null
+          },
+          {
+            "line": "284",
+            "destination": "AK Altona (Eingang)",
+            "offset_minutes": 13,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "W",
+            "station_name": "Wietersheim",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0,
+        "width": 480,
+        "height": 320,
+        "scaled": true,
+        "requesting": true
       }
     ]
   },
@@ -614,21 +652,22 @@
     },
     {
       "cases": [
-        "large"
+        "large",
+        "large-requesting"
       ],
-      "on_operations": "a text operation \"12:08\" with y 7 and size 33: the scaled header grows by 4/3"
+      "on_operations": "the operation {\"kind\":\"rectangle\",\"color\":[0,60,120],\"x\":0,\"y\":0,\"w\":480,\"h\":40} exists, a bold text operation \"12:08\" has y 4 and size 29, and no text \"HVV  ABFAHRT\" is printed: the flat scaled header shows only the clock"
     },
     {
       "cases": [
         "large"
       ],
-      "on_operations": "for y in 107, 159, 211, 263, 315 the operation {\"kind\":\"rectangle\",\"color\":[72,81,90],\"x\":11,\"y\":y,\"w\":459,\"h\":1} exists and is the last fill or rectangle outside a clip box that covers pixel (11,y)"
+      "on_operations": "the rectangles in color [72,81,90] are exactly {\"x\":11,\"y\":y,\"w\":459,\"h\":1} for y in 93, 147, 201, 255: separators stand only between the five rows, none under the last"
     },
     {
       "cases": [
         "large"
       ],
-      "on_operations": "\"Teufelsbrück (Fähre)\" is printed at y 59 and the station name \"Eidelstedter Brook\" under it at y 87 in color [185,192,199]; a station name that does not fit ends with \"…\"; the labels E, W, H and B of named rows are not printed, the label K of the row without a name is"
+      "on_operations": "\"Teufelsbrück (Fähre)\" is printed at y 44 and the station name \"Eidelstedter Brook\" under it at y 72 in color [185,192,199]; a station name that does not fit ends with \"…\"; the labels E, W, H and B of named rows are not printed, the label K of the row without a name is"
     },
     {
       "cases": [
@@ -641,6 +680,24 @@
         "large"
       ],
       "on_operations": "the A1 badge is drawn in the AKN orange [246,135,18]"
+    },
+    {
+      "cases": [
+        "large-requesting"
+      ],
+      "on_operations": "the only rectangle in color [72,81,90] is {\"x\":11,\"y\":93,\"w\":459,\"h\":1}: two rows have one separator between them"
+    },
+    {
+      "cases": [
+        "large"
+      ],
+      "on_operations": "the operation {\"kind\":\"rectangle\",\"color\":[24,30,38],\"x\":0,\"y\":313,\"w\":480,\"h\":7} exists; the other rectangles at y 313 with height 7 start at x 0 in color [0,32,91] and end at x 288: 9 of 15 seconds until the next request fill the bar from dark blue towards cobalt, and nothing is drawn in light cobalt [77,141,255]"
+    },
+    {
+      "cases": [
+        "large-requesting"
+      ],
+      "on_operations": "the rectangles at y 313 with height 7 other than the track in [24,30,38] run from x 0 in color [0,71,171] to x 480 in color [77,141,255]: while a request runs the bar is full and brighter"
     }
   ]
 }

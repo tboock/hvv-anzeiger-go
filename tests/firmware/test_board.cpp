@@ -220,6 +220,27 @@ int main(int argc, char **argv) {
   assert(!contains(display, "Letzter Stand zu alt"));
   woken.draw(display, &font, &font, 515000, true);
   assert(contains(display, "Letzter Stand zu alt"));
+
+  // The request timer drives the bar of the scaled layout; the layout of
+  // 320x240 keeps its title.
+  hvv::Board polled;
+  assert(polled.request_progress(0) == -1);
+  polled.request_timer(0, 15000);
+  assert(polled.request_progress(7500) == 0.5);
+  assert(polled.request_progress(30000) == 1);
+  polled.request_timer(UINT32_MAX - 999, 15000);  // 1000 ms before millis() wraps
+  assert(polled.request_progress(6500) == 0.5);
+  assert(!polled.requesting());
+  polled.set_requesting(true);
+  assert(polled.requesting());
+  display.width = 320;
+  display.height = 240;
+  polled.draw(display, &font, &font, 6500, true);
+  assert(contains(display, "HVV  ABFAHRT"));
+  display.width = 480;
+  display.height = 320;
+  polled.draw(display, &font, &font, 6500, true, true);
+  assert(!contains(display, "HVV  ABFAHRT"));
   test_schedule();
   std::cout << "ESPHome board protocol, rendering, failure and schedule tests passed\n";
 }

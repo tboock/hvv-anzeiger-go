@@ -85,6 +85,12 @@ type visualCase struct {
 	Height int `json:"height,omitempty"`
 	// Scaled draws the layout grown to the size of the display.
 	Scaled bool `json:"scaled,omitempty"`
+	// RequestElapsed is how many milliseconds ago the request timer fired,
+	// RequestPeriod how often it fires; zero means no timer is known.
+	RequestElapsed int `json:"request_elapsed,omitempty"`
+	RequestPeriod  int `json:"request_period,omitempty"`
+	// Requesting says that a request is in flight.
+	Requesting bool `json:"requesting,omitempty"`
 }
 
 // A renderInput is what tests/firmware/render_board.cpp reads.
@@ -100,6 +106,10 @@ type renderInput struct {
 	Width    int             `json:"width,omitempty"`
 	Height   int             `json:"height,omitempty"`
 	Scaled   bool            `json:"scaled,omitempty"`
+
+	RequestElapsed int  `json:"request_elapsed,omitempty"`
+	RequestPeriod  int  `json:"request_period,omitempty"`
+	Requesting     bool `json:"requesting,omitempty"`
 }
 
 // readFile returns the content of a file below this package's directory.
@@ -202,6 +212,10 @@ func (in *inputs) renderInput(c visualCase) (renderInput, error) {
 		Width:    c.Width,
 		Height:   c.Height,
 		Scaled:   c.Scaled,
+
+		RequestElapsed: c.RequestElapsed,
+		RequestPeriod:  c.RequestPeriod,
+		Requesting:     c.Requesting,
 	}, nil
 }
 

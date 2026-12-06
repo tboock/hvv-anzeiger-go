@@ -116,6 +116,23 @@ class Board {
     return awaiting_ && static_cast<uint32_t>(now - awaited_) < kAwaitMillis;
   }
 
+  // request_timer tells the board that the transport's request timer fired
+  // at now and fires again after period milliseconds.
+  void request_timer(uint32_t now, uint32_t period) {
+    request_tick_ = now;
+    request_period_ = period;
+  }
+  // set_requesting tells the board whether a request is in flight.
+  void set_requesting(bool requesting) { requesting_ = requesting; }
+  bool requesting() const { return requesting_; }
+  // request_progress returns how far the request timer has run towards its
+  // next firing, from 0 to 1, or -1 while no timer is known.
+  double request_progress(uint32_t now) const {
+    if (!request_period_) return -1;
+    const uint32_t elapsed = now - request_tick_;
+    return std::min(1.0, static_cast<double>(elapsed) / request_period_);
+  }
+
   void tick(uint32_t now, int64_t clock_epoch, const char *local_clock = nullptr) {
     if (clock_epoch > 0) {
       clock_epoch_ = clock_epoch;
@@ -167,7 +184,9 @@ class Board {
   // every length and font size grows by the factor that fits the display, at
   // least 1, the remaining width goes to the destination column, and a row
   // with a full station name shows it under the destination instead of the
-  // short label.
+  // short label. The scaled layout also has a flat header with only the
+  // clock, separators only between rows, and a bar along the bottom that
+  // fills up until the next request.
   void draw(esphome::display::Display &it, esphome::font::Font *font,
             esphome::font::Font *small, uint32_t now, bool enabled,
             bool scaled = false) const {
@@ -204,13 +223,21 @@ class Board {
       }
       return std::string("…");
     };
-    it.filled_rectangle(0, 0, w, sc(42), Color(0, 60, 120));
-    it.filled_rectangle(0, sc(38), std::min(w, sc(211)), sc(5), Color(29, 117, 184));
-    const int title_space = std::max(1, w - sc(30) - width(face(sc(25), true), clock_label_));
-    it.print(sc(10), sc(8), face(fit("HVV  ABFAHRT", title_space, sc(19), sc(10), true), true),
-             white, "HVV  ABFAHRT");
-    it.print(w - sc(9), sc(5), face(sc(25), true), white, display::TextAlign::TOP_RIGHT,
-             clock_label_.c_str());
+    const int header = scaled ? sc(30) : sc(42);
+    const int bar = scaled ? sc(5) : 0;
+    it.filled_rectangle(0, 0, w, header, Color(0, 60, 120));
+    if (scaled) {
+      it.print(w - sc(9), sc(3), face(sc(22), true), white, display::TextAlign::TOP_RIGHT,
+               clock_label_.c_str());
+      draw_request_bar(it, h - bar, w, bar, now);
+    } else {
+      it.filled_rectangle(0, sc(38), std::min(w, sc(211)), sc(5), Color(29, 117, 184));
+      const int title_space = std::max(1, w - sc(30) - width(face(sc(25), true), clock_label_));
+      it.print(sc(10), sc(8), face(fit("HVV  ABFAHRT", title_space, sc(19), sc(10), true), true),
+               white, "HVV  ABFAHRT");
+      it.print(w - sc(9), sc(5), face(sc(25), true), white, display::TextAlign::TOP_RIGHT,
+               clock_label_.c_str());
+    }
     if (!generated_ || !clock_epoch_ || expired(now)) {
       const char *text = !generated_ ? "Warte auf Abfahrtsdaten" :
           !clock_epoch_ ? "Warte auf Systemzeit" :
@@ -220,11 +247,14 @@ class Board {
                display::TextAlign::TOP_CENTER, text);
       return;
     }
-    const int header = sc(42), pitch = sc(39);
-    const int shown = std::min<int>(count_, std::min(5, (h - header) / pitch));
+    // A scaled row takes its share of the height; inset centres its content,
+    // which is laid out for sc(39), in it.
+    const int pitch = scaled ? std::max(sc(39), (h - header - bar) / 5) : sc(39);
+    const int inset = (pitch - sc(39)) / 2;
+    const int shown = std::min<int>(count_, std::min(5, (h - header - bar) / pitch));
     for (int i = 0; i < shown; ++i) {
       const Row &r = rows_[i];
-      const int y = header + i * pitch;
+      const int top = header + i * pitch, y = top + inset;
       const Color bg((r.background >> 16) & 255, (r.background >> 8) & 255, r.background & 255);
       const Color fg((r.foreground >> 16) & 255, (r.foreground >> 8) & 255, r.foreground & 255);
       if (r.shape == "circle") {
@@ -292,7 +322,11 @@ class Board {
       if (mode_ == "countdown")
         it.print(w - sc(8), y + sc(25), face(sc(10)), muted,
                  display::TextAlign::TOP_RIGHT, r.time.c_str());
-      it.horizontal_line(sc(8), y + sc(38), w - sc(16), Color(72, 81, 90));
+      const Color separator(72, 81, 90);
+      if (!scaled)
+        it.horizontal_line(sc(8), y + sc(38), w - sc(16), separator);
+      else if (i + 1 < shown)
+        it.horizontal_line(sc(8), top + pitch - 1, w - sc(16), separator);
     }
     if (!shown) {
       const char *message = "Keine passenden Abfahrten";
@@ -303,15 +337,41 @@ class Board {
         it.print(sc(42), sc(136), face(sc(14)), muted, "Nächster Versuch automatisch");
     }
     if (has_problem(now)) {
-      it.filled_rectangle(0, h - sc(14), w, sc(14), red);
+      it.filled_rectangle(0, h - bar - sc(14), w, sc(14), red);
       const char *status = static_cast<uint32_t>(now - received_) > 45000 ?
           "Verbindung fehlt – letzter Stand" : "Veraltete Daten – letzter Stand";
-      it.print(sc(7), h - sc(14), face(fit(status, w - sc(14), sc(10), sc(8), true), true),
+      it.print(sc(7), h - bar - sc(14), face(fit(status, w - sc(14), sc(10), sc(8), true), true),
                white, status);
     }
   }
 
  private:
+  // draw_request_bar paints, at y over the whole width w, the bar that fills
+  // up until the next request: from dark blue to cobalt, in a gradient fixed
+  // to the width, and full from cobalt to light cobalt while a request runs.
+  void draw_request_bar(esphome::display::Display &it, int y, int w, int height,
+                        uint32_t now) const {
+    using esphome::Color;
+    it.filled_rectangle(0, y, w, height, Color(0x18, 0x1e, 0x26));
+    const double progress = requesting_ ? 1.0 : request_progress(now);
+    if (progress <= 0) return;
+    const uint32_t from = requesting_ ? 0x0047ab : 0x00205b;
+    const uint32_t to = requesting_ ? 0x4d8dff : 0x0047ab;
+    const int end = static_cast<int>(std::lround(progress * w));
+    // RGB565 tells no more than about 24 shades of these colors apart.
+    constexpr int kSteps = 24;
+    for (int i = 0; i < kSteps; ++i) {
+      const int left = w * i / kSteps, right = std::min(end, w * (i + 1) / kSteps);
+      if (right <= left) break;
+      auto channel = [&](int shift) {
+        const int a = (from >> shift) & 255, b = (to >> shift) & 255;
+        return a + (b - a) * i / (kSteps - 1);
+      };
+      it.filled_rectangle(left, y, right - left, height,
+                          Color(channel(16), channel(8), channel(0)));
+    }
+  }
+
   // The Geofox client asks every 15 s; a wait lasts one such interval.
   static constexpr uint32_t kAwaitMillis = 15000;
   std::array<Row, 5> rows_{};
@@ -319,8 +379,9 @@ class Board {
   std::string state_, mode_, unit_, clock_label_ = "--:--";
   int64_t generated_ = 0, clock_epoch_ = 0;
   uint32_t received_ = 0, clock_tick_ = 0, awaited_ = 0;
+  uint32_t request_tick_ = 0, request_period_ = 0;
   int ttl_ = 0;
-  bool awaiting_ = false;
+  bool awaiting_ = false, requesting_ = false;
 };
 
 // minutes returns the minutes after midnight of the clock time "HH:MM", or -1
