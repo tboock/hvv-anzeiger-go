@@ -209,7 +209,7 @@ func rules() []rule {
 	return []rule{
 		{
 			name:  "the header shows the clock",
-			cases: []string{"mockup", "delay-cancel", "long-text", "empty", "absolute", "stale", "expired"},
+			cases: []string{"mockup", "delay-cancel", "long-text", "empty", "absolute", "stale", "expired", "readme"},
 			check: func(ops []operation) error { return printsAt(ops, "12:08", 5) },
 		},
 		{
@@ -305,7 +305,7 @@ func rules() []rule {
 		},
 		{
 			name:  "five rows are divided by separator lines",
-			cases: []string{"mockup"},
+			cases: []string{"mockup", "readme"},
 			check: func(ops []operation) error {
 				for _, y := range []int{80, 119, 158, 197, 236} {
 					op, _ := background(ops, 8, y)
@@ -318,7 +318,7 @@ func rules() []rule {
 		},
 		{
 			name:  "the flat scaled header shows the clock and no title",
-			cases: []string{"large", "large-requesting"},
+			cases: []string{"large", "large-requesting", "readme-large"},
 			check: func(ops []operation) error {
 				if !slices.ContainsFunc(ops, func(op operation) bool { return op.isRectangle(headerBlue, 0, 0, 480, 40) }) {
 					return errors.New("no header rectangle of height 40 across the width")
@@ -336,7 +336,7 @@ func rules() []rule {
 		},
 		{
 			name:  "a small gear sits at the left of the header",
-			cases: []string{"large", "large-requesting"},
+			cases: []string{"large", "large-requesting", "readme-large"},
 			check: func(ops []operation) error {
 				body := slices.ContainsFunc(ops, func(op operation) bool {
 					return op.Kind == "circle" && op.Color == muted && op.X == 20 && op.Y == 20 && op.Radius == 9
@@ -355,7 +355,7 @@ func rules() []rule {
 		},
 		{
 			name:  "between requests a tooth of the gear points straight up",
-			cases: []string{"large"},
+			cases: []string{"large", "readme-large"},
 			check: func(ops []operation) error {
 				if !toothUp(gearTriangles(ops, muted)) {
 					return errors.New("no tooth of the gear points straight up")
@@ -375,7 +375,7 @@ func rules() []rule {
 		},
 		{
 			name:  "separators stand only between the five scaled rows",
-			cases: []string{"large"},
+			cases: []string{"large", "readme-large"},
 			check: func(ops []operation) error { return separatorsAt(ops, separator, 94, 149, 204, 259) },
 		},
 		{
@@ -385,7 +385,7 @@ func rules() []rule {
 		},
 		{
 			name:  "a thin, dim bar along the bottom fills up until the next request",
-			cases: []string{"large"},
+			cases: []string{"large", "readme-large"},
 			// 9 of 15 seconds fill 60 % of the 480 pixels.
 			check: func(ops []operation) error { return barRuns(barSegments(ops), dimDarkBlue, 288, dimCobalt) },
 		},
@@ -438,8 +438,37 @@ func rules() []rule {
 			},
 		},
 		{
+			name:  "the README screen of 320x240 shows the stations of the example profile by their labels",
+			cases: []string{"readme"},
+			check: func(ops []operation) error {
+				for _, want := range []string{"E", "H", "W", "Teufelsbrück (Fähre)"} {
+					if !slices.Contains(texts(ops), want) {
+						return fmt.Errorf("no text %q; texts are %q", want, texts(ops))
+					}
+				}
+				return nil
+			},
+		},
+		{
+			name:  "the README screen of 480x320 names the stations of the example profile",
+			cases: []string{"readme-large"},
+			check: func(ops []operation) error {
+				for _, want := range []string{"Eidelstedter Brook", "Hörgensweg", "Wietersheim"} {
+					if !slices.Contains(texts(ops), want) {
+						return fmt.Errorf("no text %q; texts are %q", want, texts(ops))
+					}
+				}
+				for _, label := range []string{"E", "H", "W"} {
+					if slices.Contains(texts(ops), label) {
+						return fmt.Errorf("the label %q of a row with a station name is printed", label)
+					}
+				}
+				return nil
+			},
+		},
+		{
 			name:  "AKN lines have an orange badge",
-			cases: []string{"large"},
+			cases: []string{"large", "readme-large"},
 			check: func(ops []operation) error {
 				for _, op := range ops {
 					if op.Color == aknOrange && op.Kind != "text" {
