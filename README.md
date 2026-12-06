@@ -2,6 +2,8 @@
 
 HVV-Abfahrtsanzeige für ESP32, Home Assistant und ein Container-Backend in Go.
 
+![Foto eines Guition JC3248W535 im Betrieb](docs/hvv-anzeiger-jc3248w535-photo.webp)
+
 > **Dies ist ein Fork** des
 > [HVV-Anzeigers von @Ben1991](https://github.com/Ben1991/hvv-anzeiger).
 > Danke, Ben, für das Projekt und die Arbeit, auf der dieser Fork aufbaut. Wer Ben
