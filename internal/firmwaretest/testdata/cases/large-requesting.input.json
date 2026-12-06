@@ -42,5 +42,7 @@
   "width": 480,
   "height": 320,
   "scaled": true,
-  "requesting": true
+  "request_elapsed": 250,
+  "request_period": 15000,
+  "requesting_elapsed": 250
 }

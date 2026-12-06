@@ -565,7 +565,9 @@
         "width": 480,
         "height": 320,
         "scaled": true,
-        "requesting": true
+        "request_elapsed": 250,
+        "request_period": 15000,
+        "requesting_elapsed": 250
       }
     ]
   },
@@ -659,9 +661,28 @@
     },
     {
       "cases": [
+        "large",
+        "large-requesting"
+      ],
+      "on_operations": "the operations {\"kind\":\"circle\",\"color\":[185,192,199],\"x\":20,\"y\":20,\"radius\":9} and {\"kind\":\"circle\",\"color\":[0,60,120],\"x\":20,\"y\":20,\"radius\":4} exist with 16 triangles in color [185,192,199]: a small gear sits at the left of the header"
+    },
+    {
+      "cases": [
         "large"
       ],
-      "on_operations": "the rectangles in color [72,81,90] are exactly {\"x\":11,\"y\":y,\"w\":459,\"h\":1} for y in 93, 147, 201, 255: separators stand only between the five rows, none under the last"
+      "on_operations": "one triangle in color [185,192,199] has two points above y 20 at the same height and mirrored about x 20: between requests a tooth of the gear points straight up"
+    },
+    {
+      "cases": [
+        "large-requesting"
+      ],
+      "on_operations": "no triangle in color [185,192,199] has two points above y 20 at the same height and mirrored about x 20: 250 ms into a request the gear has turned by 22.5 degrees"
+    },
+    {
+      "cases": [
+        "large"
+      ],
+      "on_operations": "the rectangles in color [72,81,90] are exactly {\"x\":11,\"y\":y,\"w\":459,\"h\":1} for y in 94, 149, 204, 259: separators stand only between the five rows, none under the last"
     },
     {
       "cases": [
@@ -685,19 +706,19 @@
       "cases": [
         "large-requesting"
       ],
-      "on_operations": "the only rectangle in color [72,81,90] is {\"x\":11,\"y\":93,\"w\":459,\"h\":1}: two rows have one separator between them"
+      "on_operations": "the only rectangle in color [72,81,90] is {\"x\":11,\"y\":94,\"w\":459,\"h\":1}: two rows have one separator between them"
     },
     {
       "cases": [
         "large"
       ],
-      "on_operations": "the operation {\"kind\":\"rectangle\",\"color\":[24,30,38],\"x\":0,\"y\":313,\"w\":480,\"h\":7} exists; the other rectangles at y 313 with height 7 start at x 0 in color [0,32,91] and end at x 288: 9 of 15 seconds until the next request fill the bar from dark blue towards cobalt, and nothing is drawn in light cobalt [77,141,255]"
+      "on_operations": "the rectangles at y 316 with height 4 start at x 0 in color [0,16,45] and end at x 288, and none has a channel brighter than [0,35,85]: 9 of 15 seconds until the next request fill a thin, dim bar from dark blue towards cobalt"
     },
     {
       "cases": [
         "large-requesting"
       ],
-      "on_operations": "the rectangles at y 313 with height 7 other than the track in [24,30,38] run from x 0 in color [0,71,171] to x 480 in color [77,141,255]: while a request runs the bar is full and brighter"
+      "on_operations": "the rectangles at y 316 with height 4 end at x 8 in color [0,16,45]: 250 ms after the timer fired the bar starts anew and does not light up"
     }
   ]
 }

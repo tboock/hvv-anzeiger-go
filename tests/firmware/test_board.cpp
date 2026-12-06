@@ -230,9 +230,15 @@ int main(int argc, char **argv) {
   assert(polled.request_progress(30000) == 1);
   polled.request_timer(UINT32_MAX - 999, 15000);  // 1000 ms before millis() wraps
   assert(polled.request_progress(6500) == 0.5);
-  assert(!polled.requesting());
-  polled.set_requesting(true);
-  assert(polled.requesting());
+  // The gear turns by 90 degrees per second while requests run and keeps
+  // its position in between.
+  assert(!polled.requesting() && polled.gear_angle(1000) == 0);
+  polled.set_requesting(true, 1000);
+  assert(polled.requesting() && polled.gear_angle(1500) == 45);
+  polled.set_requesting(false, 2000);
+  assert(!polled.requesting() && polled.gear_angle(5000) == 90);
+  polled.set_requesting(true, 6000);
+  assert(polled.gear_angle(7000) == 180);
   display.width = 320;
   display.height = 240;
   polled.draw(display, &font, &font, 6500, true);

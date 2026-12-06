@@ -117,7 +117,7 @@ script:
           then:
             # The request blocks the main loop, so the display shows it
             # before it starts.
-            - lambda: hvv_board.set_requesting(true);
+            - lambda: hvv_board.set_requesting(true, millis());
             - component.update: hvv_screen
             - http_request.post:
                 url: https://gti.geofox.de/gti/public/departureList
@@ -170,5 +170,5 @@ script:
                 on_error:
                   then:
                     - lambda: id(hvv_backend_state) = "unavailable";
-            - lambda: hvv_board.set_requesting(false);
+            - lambda: hvv_board.set_requesting(false, millis());
             - component.update: hvv_screen

@@ -30,7 +30,10 @@ int main(int argc, char **argv) {
   if (doc["request_period"].is<uint32_t>())
     board.request_timer(static_cast<uint32_t>(elapsed - (doc["request_elapsed"] | 0)),
                         doc["request_period"].as<uint32_t>());
-  board.set_requesting(doc["requesting"] | false);
+  // requesting_elapsed says how long ago the running request started.
+  if (doc["requesting_elapsed"].is<int>())
+    board.set_requesting(true,
+                         static_cast<uint32_t>(elapsed - doc["requesting_elapsed"].as<int>()));
   esphome::display::Display display;
   display.width = doc["width"] | 320;
   display.height = doc["height"] | 240;

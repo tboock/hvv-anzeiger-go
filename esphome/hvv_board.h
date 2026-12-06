@@ -122,9 +122,23 @@ class Board {
     request_tick_ = now;
     request_period_ = period;
   }
-  // set_requesting tells the board whether a request is in flight.
-  void set_requesting(bool requesting) { requesting_ = requesting; }
+  // set_requesting tells the board at now whether a request is in flight.
+  void set_requesting(bool requesting, uint32_t now) {
+    if (requesting == requesting_) return;
+    if (requesting) {
+      spin_started_ = now;
+    } else {
+      spun_ += now - spin_started_;
+    }
+    requesting_ = requesting;
+  }
   bool requesting() const { return requesting_; }
+  // gear_angle returns in degrees how far the gear of the scaled layout has
+  // turned: by 90 degrees per second while requests run, and not in between.
+  double gear_angle(uint32_t now) const {
+    const uint32_t spun = spun_ + (requesting_ ? now - spin_started_ : 0);
+    return (spun % 4000) * 360.0 / 4000;
+  }
   // request_progress returns how far the request timer has run towards its
   // next firing, from 0 to 1, or -1 while no timer is known.
   double request_progress(uint32_t now) const {
@@ -184,9 +198,9 @@ class Board {
   // every length and font size grows by the factor that fits the display, at
   // least 1, the remaining width goes to the destination column, and a row
   // with a full station name shows it under the destination instead of the
-  // short label. The scaled layout also has a flat header with only the
-  // clock, separators only between rows, and a bar along the bottom that
-  // fills up until the next request.
+  // short label. The scaled layout also has a flat header with a gear that
+  // turns while a request runs and the clock, separators only between rows,
+  // and a thin bar along the bottom that fills up until the next request.
   void draw(esphome::display::Display &it, esphome::font::Font *font,
             esphome::font::Font *small, uint32_t now, bool enabled,
             bool scaled = false) const {
@@ -224,9 +238,10 @@ class Board {
       return std::string("…");
     };
     const int header = scaled ? sc(30) : sc(42);
-    const int bar = scaled ? sc(5) : 0;
+    const int bar = scaled ? sc(3) : 0;
     it.filled_rectangle(0, 0, w, header, Color(0, 60, 120));
     if (scaled) {
+      draw_gear(it, sc(15), header / 2, sc(9), gear_angle(now), muted, Color(0, 60, 120));
       it.print(w - sc(9), sc(3), face(sc(22), true), white, display::TextAlign::TOP_RIGHT,
                clock_label_.c_str());
       draw_request_bar(it, h - bar, w, bar, now);
@@ -346,19 +361,45 @@ class Board {
   }
 
  private:
+  // draw_gear paints a gear of eight teeth around (cx, cy) with the outer
+  // radius r, turned clockwise by angle degrees from a tooth pointing up, and
+  // a hole in the color of the background.
+  static void draw_gear(esphome::display::Display &it, int cx, int cy, int r, double angle,
+                        esphome::Color color, esphome::Color hole) {
+    constexpr int kTeeth = 8;
+    constexpr double kDegree = 3.14159265358979323846 / 180;
+    const int body = std::lround(r * 0.75);
+    auto point = [&](double degrees, int radius, int &x, int &y) {
+      x = cx + static_cast<int>(std::lround(std::sin(degrees * kDegree) * radius));
+      y = cy - static_cast<int>(std::lround(std::cos(degrees * kDegree) * radius));
+    };
+    it.filled_circle(cx, cy, body, color);
+    for (int t = 0; t < kTeeth; ++t) {
+      // A tooth is a trapezoid, wider at its root than at its tip.
+      const double centre = angle + t * 360.0 / kTeeth;
+      int x1, y1, x2, y2, x3, y3, x4, y4;
+      point(centre - 14, body - 1, x1, y1);
+      point(centre - 10, r, x2, y2);
+      point(centre + 10, r, x3, y3);
+      point(centre + 14, body - 1, x4, y4);
+      it.filled_triangle(x1, y1, x2, y2, x3, y3, color);
+      it.filled_triangle(x1, y1, x3, y3, x4, y4, color);
+    }
+    it.filled_circle(cx, cy, std::lround(r / 3.0), hole);
+  }
+
   // draw_request_bar paints, at y over the whole width w, the bar that fills
-  // up until the next request: from dark blue to cobalt, in a gradient fixed
-  // to the width, and full from cobalt to light cobalt while a request runs.
+  // up until the next request, in a dim gradient from dark blue to cobalt
+  // that is fixed to the width.
   void draw_request_bar(esphome::display::Display &it, int y, int w, int height,
                         uint32_t now) const {
     using esphome::Color;
-    it.filled_rectangle(0, y, w, height, Color(0x18, 0x1e, 0x26));
-    const double progress = requesting_ ? 1.0 : request_progress(now);
+    const double progress = request_progress(now);
     if (progress <= 0) return;
-    const uint32_t from = requesting_ ? 0x0047ab : 0x00205b;
-    const uint32_t to = requesting_ ? 0x4d8dff : 0x0047ab;
+    // Half the brightness of dark blue #00205B and cobalt #0047AB.
+    const uint32_t from = 0x00102d, to = 0x002355;
     const int end = static_cast<int>(std::lround(progress * w));
-    // RGB565 tells no more than about 24 shades of these colors apart.
+    // 24 steps are finer than RGB565 can tell these colors apart.
     constexpr int kSteps = 24;
     for (int i = 0; i < kSteps; ++i) {
       const int left = w * i / kSteps, right = std::min(end, w * (i + 1) / kSteps);
@@ -379,7 +420,7 @@ class Board {
   std::string state_, mode_, unit_, clock_label_ = "--:--";
   int64_t generated_ = 0, clock_epoch_ = 0;
   uint32_t received_ = 0, clock_tick_ = 0, awaited_ = 0;
-  uint32_t request_tick_ = 0, request_period_ = 0;
+  uint32_t request_tick_ = 0, request_period_ = 0, spin_started_ = 0, spun_ = 0;
   int ttl_ = 0;
   bool awaiting_ = false, requesting_ = false;
 };

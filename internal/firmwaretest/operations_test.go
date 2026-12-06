@@ -121,16 +121,64 @@ func separatorsAt(ops []operation, color [3]int, ys ...int) error {
 	return nil
 }
 
-// barSegments returns the filled parts of the request bar of a 480x320
-// board: the rectangles at its height except the track.
-func barSegments(ops []operation, track [3]int) []operation {
+// barSegments returns the parts of the request bar of a 480x320 board: the
+// rectangles of height 4 along the bottom.
+func barSegments(ops []operation) []operation {
 	var segments []operation
 	for _, op := range ops {
-		if op.Kind == "rectangle" && op.Y == 313 && op.H == 7 && op.Color != track {
+		if op.Kind == "rectangle" && op.Y == 316 && op.H == 4 {
 			segments = append(segments, op)
 		}
 	}
 	return segments
+}
+
+// barRuns returns nil if the bar segments start at x 0 in the color first,
+// end at x end, and no channel of theirs is brighter than in brightest.
+func barRuns(segments []operation, first [3]int, end int, brightest [3]int) error {
+	if len(segments) == 0 {
+		return errors.New("the request bar is empty")
+	}
+	start, last := segments[0], segments[len(segments)-1]
+	if start.X != 0 || start.Color != first || last.X+last.W != end {
+		return fmt.Errorf("the bar runs from %+v to %+v, want from x 0 in %v to x %d", start, last, first, end)
+	}
+	for _, op := range segments {
+		for i, c := range op.Color {
+			if c > brightest[i] {
+				return fmt.Errorf("bar segment %+v is brighter than %v", op, brightest)
+			}
+		}
+	}
+	return nil
+}
+
+// gearTriangles returns the triangles drawn in the color of the gear.
+func gearTriangles(ops []operation, color [3]int) []operation {
+	var teeth []operation
+	for _, op := range ops {
+		if op.Kind == "triangle" && op.Color == color {
+			teeth = append(teeth, op)
+		}
+	}
+	return teeth
+}
+
+// toothUp reports whether a tooth of the gear around (20,20) points straight
+// up: one of its triangles has two corners above the centre at the same
+// height, mirrored about x 20.
+func toothUp(triangles []operation) bool {
+	for _, op := range triangles {
+		p := op.Points
+		for i := 0; i+1 < len(p); i += 2 {
+			for j := i + 2; j+1 < len(p); j += 2 {
+				if p[i+1] == p[j+1] && p[i+1] < 20 && p[i] != p[j] && p[i]+p[j] == 40 {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 // A rule is one statement about what the firmware draws in some cases,
@@ -153,11 +201,10 @@ func rules() []rule {
 		muted     = [3]int{185, 192, 199}
 		aknOrange = [3]int{246, 135, 18}
 		// Colors of the header and of the request bar of the scaled layout.
-		headerBlue  = [3]int{0, 60, 120}
-		barTrack    = [3]int{24, 30, 38}
-		darkBlue    = [3]int{0, 32, 91}
-		cobalt      = [3]int{0, 71, 171}
-		lightCobalt = [3]int{77, 141, 255}
+		headerBlue = [3]int{0, 60, 120}
+		// Half the brightness of dark blue #00205B and cobalt #0047AB.
+		dimDarkBlue = [3]int{0, 16, 45}
+		dimCobalt   = [3]int{0, 35, 85}
 	)
 	return []rule{
 		{
@@ -270,7 +317,7 @@ func rules() []rule {
 			},
 		},
 		{
-			name:  "the flat scaled header shows only the clock",
+			name:  "the flat scaled header shows the clock and no title",
 			cases: []string{"large", "large-requesting"},
 			check: func(ops []operation) error {
 				if !slices.ContainsFunc(ops, func(op operation) bool { return op.isRectangle(headerBlue, 0, 0, 480, 40) }) {
@@ -288,51 +335,65 @@ func rules() []rule {
 			},
 		},
 		{
+			name:  "a small gear sits at the left of the header",
+			cases: []string{"large", "large-requesting"},
+			check: func(ops []operation) error {
+				body := slices.ContainsFunc(ops, func(op operation) bool {
+					return op.Kind == "circle" && op.Color == muted && op.X == 20 && op.Y == 20 && op.Radius == 9
+				})
+				hole := slices.ContainsFunc(ops, func(op operation) bool {
+					return op.Kind == "circle" && op.Color == headerBlue && op.X == 20 && op.Y == 20 && op.Radius == 4
+				})
+				if !body || !hole {
+					return fmt.Errorf("want a gear body of radius 9 and a hole of radius 4 around (20,20); body %t, hole %t", body, hole)
+				}
+				if teeth := gearTriangles(ops, muted); len(teeth) != 16 {
+					return fmt.Errorf("the gear has %d triangles, want 2 for each of 8 teeth", len(teeth))
+				}
+				return nil
+			},
+		},
+		{
+			name:  "between requests a tooth of the gear points straight up",
+			cases: []string{"large"},
+			check: func(ops []operation) error {
+				if !toothUp(gearTriangles(ops, muted)) {
+					return errors.New("no tooth of the gear points straight up")
+				}
+				return nil
+			},
+		},
+		{
+			name:  "while a request runs the gear turns",
+			cases: []string{"large-requesting"},
+			check: func(ops []operation) error {
+				if toothUp(gearTriangles(ops, muted)) {
+					return errors.New("a tooth of the gear points straight up 250 ms into a request")
+				}
+				return nil
+			},
+		},
+		{
 			name:  "separators stand only between the five scaled rows",
 			cases: []string{"large"},
-			check: func(ops []operation) error { return separatorsAt(ops, separator, 93, 147, 201, 255) },
+			check: func(ops []operation) error { return separatorsAt(ops, separator, 94, 149, 204, 259) },
 		},
 		{
 			name:  "two scaled rows have one separator between them",
 			cases: []string{"large-requesting"},
-			check: func(ops []operation) error { return separatorsAt(ops, separator, 93) },
+			check: func(ops []operation) error { return separatorsAt(ops, separator, 94) },
 		},
 		{
-			name:  "the bar along the bottom fills up until the next request",
+			name:  "a thin, dim bar along the bottom fills up until the next request",
 			cases: []string{"large"},
-			check: func(ops []operation) error {
-				if !slices.ContainsFunc(ops, func(op operation) bool { return op.isRectangle(barTrack, 0, 313, 480, 7) }) {
-					return errors.New("no track of the request bar along the bottom")
-				}
-				if len(rectanglesIn(ops, lightCobalt)) > 0 {
-					return errors.New("the bar is drawn in light cobalt, as while a request runs")
-				}
-				segments := barSegments(ops, barTrack)
-				if len(segments) == 0 {
-					return errors.New("the request bar is empty")
-				}
-				first, last := segments[0], segments[len(segments)-1]
-				// 9 of 15 seconds fill 60 % of the 480 pixels.
-				if first.X != 0 || first.Color != darkBlue || last.X+last.W != 288 {
-					return fmt.Errorf("the bar runs from %+v to %+v, want from x 0 in %v to x 288", first, last, darkBlue)
-				}
-				return nil
-			},
+			// 9 of 15 seconds fill 60 % of the 480 pixels.
+			check: func(ops []operation) error { return barRuns(barSegments(ops), dimDarkBlue, 288, dimCobalt) },
 		},
 		{
-			name:  "while a request runs the bar is full and brighter",
+			name:  "a request starts the bar anew and does not light it up",
 			cases: []string{"large-requesting"},
-			check: func(ops []operation) error {
-				segments := barSegments(ops, barTrack)
-				if len(segments) == 0 {
-					return errors.New("the request bar is empty")
-				}
-				first, last := segments[0], segments[len(segments)-1]
-				if first.X != 0 || first.Color != cobalt || last.X+last.W != 480 || last.Color != lightCobalt {
-					return fmt.Errorf("the bar runs from %+v to %+v, want from x 0 in %v to x 480 in %v", first, last, cobalt, lightCobalt)
-				}
-				return nil
-			},
+			// 250 ms of 15 s fill 8 of the 480 pixels.
+			check: func(ops []operation) error { return barRuns(barSegments(ops), dimDarkBlue, 8, dimCobalt) },
 		},
 		{
 			name:  "the full station name stands in grey under the destination",
