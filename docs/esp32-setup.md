@@ -304,13 +304,13 @@ vollständig mit 16 Bit Farbtiefe im PSRAM.
 | QSPI D0–D3 | 21, 48, 40, 39 |
 | Display CS (aus dem ESPHome-Modell) | 45 |
 | Backlight PWM | 1 |
-| Touch I²C SDA / SCL (nicht verwendet) | 4 / 8 |
+| Touch I²C SDA / SCL (zum Wecken) | 4 / 8 |
 
 Der AXS15231B kann die Achsen nicht tauschen. ESPHome dreht das Bild deshalb
 per Software ins Querformat (`display_rotation: '90'`). Für eine um 180°
 gedrehte Montage `display_rotation: '270'` in der eigenen
-`hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen wird nicht
-verwendet; die Abfahrtsanzeige läuft als reine Anzeige.
+`hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen dient nur
+zum Wecken des Displays; Bedienelemente gibt es nicht.
 
 Das Board zeichnet das Layout skaliert: Kopfzeile, Linienschilder, Schriften
 und die fünf Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320
@@ -318,6 +318,32 @@ Pixel. Die zusätzliche Breite geht an das Fahrtziel. Statt des Kürzelschilds
 steht der volle Name der Haltestelle klein und grau unter dem Ziel; Ziel und
 Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die nötigen größeren
 Schriften bindet `boards/jc3248w535.yaml` über `packages/fonts-large.yaml` ein.
+
+Das Display leuchtet täglich von 06:00 bis 18:00 Uhr Ortszeit, auch am
+Wochenende, und schläft sonst: Hintergrundbeleuchtung aus, Bild schwarz, keine
+Geofox-Abfragen. Eine Berührung weckt es; es leuchtet dann bis drei Minuten
+nach der letzten Berührung. Beim Aufwachen fragt das Board sofort Geofox ab.
+Bis die Antwort da ist, meist nach ein bis drei Sekunden, steht nach einer
+Nacht „Letzter Stand zu alt“ auf dem Display. Solange die Uhrzeit nach dem
+Start noch nicht per SNTP gestellt ist, leuchtet das Display. Der Schalter
+„Anzeige“ in Home Assistant hat Vorrang: Ist er aus, bleibt das Display auch
+nach einer Berührung dunkel. Im Schlaf meldet der Sensor „Abfahrtsdaten
+veraltet“ `false`, weil die Daten dann absichtlich nicht erneuert werden.
+
+Die Zeiten sind Substitutionen in `boards/jc3248w535.yaml`. Die eigene
+`hvv-jc3248w535.local.yaml` überschreibt sie unter `substitutions:`:
+
+```yaml
+substitutions:
+  display_on: '06:30'
+  display_off: '22:00'
+  display_wake: 5min
+```
+
+`display_on` zählt mit, `display_off` nicht. Eine Zeitspanne über Mitternacht
+ist erlaubt, etwa von `'22:00'` bis `'02:00'`; gleiche Zeiten lassen das
+Display dauerhaft leuchten. Eine Uhrzeit, die nicht genau `HH:MM` lautet, etwa
+`6:00`, bricht den Build ab.
 
 Grenzen dieses Profils:
 

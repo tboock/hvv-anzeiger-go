@@ -366,6 +366,8 @@ Beispielwerte.
 - bis zu fünf Abfahrten auf 320 × 240 Pixeln im Querformat; auf dem Guition
   JC3248W535 skaliert auf 480 × 320 Pixel, mit dem vollen Haltestellennamen
   unter dem Ziel
+- auf dem JC3248W535 ein täglicher Zeitplan für das Display, vorgegeben 06:00
+  bis 18:00 Uhr; außerhalb davon weckt eine Berührung es für drei Minuten
 - Linie, Fahrtziel, absolute Uhrzeit und verbleibende Minuten
 - gemeinsame chronologische Sortierung über mehrere Haltestellen
 - Haltestellen, Linien, Ziele und sichtbare Kürzel nach eigener Wahl
@@ -1194,7 +1196,8 @@ Sie geht von Version 3.0.1 des ursprünglichen Projekts aus, dessen Versionen
 [seine Release-Seite](https://github.com/Ben1991/hvv-anzeiger/releases)
 beschreibt. Die ESP32-Profile und ihre Firmware sind übernommen; neu sind das
 Profil `hvv-jc3248w535`, die Linienfarben des Backends in der eigenständigen
-Firmware und ein skaliertes Layout für das JC3248W535.
+Firmware sowie für das JC3248W535 ein skaliertes Layout, ein Zeitplan für das
+Display und das Wecken per Berührung.
 
 **Neu**
 
@@ -1224,7 +1227,9 @@ Firmware und ein skaliertes Layout für das JC3248W535.
 - Das Profil `hvv-jc3248w535` für das Guition JC3248W535, ein ESP32-S3 mit
   integriertem 3,5-Zoll-Display. Es fragt Geofox wie `hvv-cyd` direkt ab und
   zeichnet das Layout um 4/3 vergrößert auf 480 × 320 Pixel, mit dem vollen
-  Haltestellennamen unter dem Ziel.
+  Haltestellennamen unter dem Ziel. Das Display leuchtet von 06:00 bis
+  18:00 Uhr; außerhalb dieser Zeit ruhen die Geofox-Abfragen, und eine
+  Berührung weckt das Display für drei Minuten.
 - Profile, die Geofox selbst abfragen, färben Linienschilder nach denselben
   Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
 - AKN-Linien erscheinen in Weboberfläche, Home Assistant und Firmware im
