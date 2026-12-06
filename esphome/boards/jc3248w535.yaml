@@ -88,7 +88,9 @@ script:
   - id: hvv_wake
     mode: restart
     then:
-      - lambda: hvv::display_schedule.set_woken(true);
+      - lambda: |-
+          if (hvv::display_schedule.asleep()) hvv_board.await_data(millis());
+          hvv::display_schedule.set_woken(true);
       - script.execute: hvv_apply_backlight
       - component.update: hvv_screen
       - delay: ${display_wake}

@@ -100,7 +100,20 @@ class Board {
     generated_ = generated;
     ttl_ = ttl;
     received_ = received;
+    awaiting_ = false;
     return true;
+  }
+
+  // await_data tells the board that fresh data is on its way, as after the
+  // display woke. Until the next snapshot arrives, for at most one request
+  // interval, the board warns neither about old data nor about the
+  // connection.
+  void await_data(uint32_t now) {
+    awaiting_ = true;
+    awaited_ = now;
+  }
+  bool awaiting(uint32_t now) const {
+    return awaiting_ && static_cast<uint32_t>(now - awaited_) < kAwaitMillis;
   }
 
   void tick(uint32_t now, int64_t clock_epoch, const char *local_clock = nullptr) {
@@ -123,6 +136,7 @@ class Board {
   bool expired(uint32_t now) const { return !generated_ || age(now) >= ttl_; }
   bool night(uint32_t now) const { return state_ == "night" && !expired(now); }
   bool has_problem(uint32_t now) const {
+    if (clock_epoch_ && awaiting(now)) return false;
     return !clock_epoch_ || expired(now) ||
            (state_ != "ok" && state_ != "night") ||
            static_cast<uint32_t>(now - received_) > 45000;
@@ -199,7 +213,8 @@ class Board {
              clock_label_.c_str());
     if (!generated_ || !clock_epoch_ || expired(now)) {
       const char *text = !generated_ ? "Warte auf Abfahrtsdaten" :
-          !clock_epoch_ ? "Warte auf Systemzeit" : "Letzter Stand zu alt";
+          !clock_epoch_ ? "Warte auf Systemzeit" :
+          awaiting(now) ? "Warte auf Abfahrtsdaten" : "Letzter Stand zu alt";
       auto *f = face(fit(text, w - sc(16), sc(22), sc(16), true), true);
       it.print(w / 2, std::min(sc(102), h - sc(30)), f, muted,
                display::TextAlign::TOP_CENTER, text);
@@ -297,12 +312,15 @@ class Board {
   }
 
  private:
+  // The Geofox client asks every 15 s; a wait lasts one such interval.
+  static constexpr uint32_t kAwaitMillis = 15000;
   std::array<Row, 5> rows_{};
   size_t count_ = 0;
   std::string state_, mode_, unit_, clock_label_ = "--:--";
   int64_t generated_ = 0, clock_epoch_ = 0;
-  uint32_t received_ = 0, clock_tick_ = 0;
+  uint32_t received_ = 0, clock_tick_ = 0, awaited_ = 0;
   int ttl_ = 0;
+  bool awaiting_ = false;
 };
 
 // minutes returns the minutes after midnight of the clock time "HH:MM", or -1

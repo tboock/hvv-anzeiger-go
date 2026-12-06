@@ -189,6 +189,37 @@ int main(int argc, char **argv) {
   rollover.tick(UINT32_MAX - 10000, epoch + 1);
   assert(!rollover.expired(10000));
   assert(rollover.expired(60000));
+
+  // After the display woke, the board waits for fresh data instead of
+  // warning about old data or the connection: until the next snapshot, for
+  // at most 15 s.
+  root["state"] = "ok";
+  root["valid_for_seconds"] = 300;
+  root["generated_at"] = epoch;
+  hvv::Board woken;
+  woken.tick(0, epoch);
+  assert(woken.accept(root, 0));
+  assert(woken.has_problem(100000));
+  woken.draw(display, &font, &font, 100000, true);
+  assert(contains(display, "Verbindung fehlt – letzter Stand"));
+  woken.await_data(100000);
+  assert(woken.awaiting(100000) && !woken.has_problem(100000));
+  woken.draw(display, &font, &font, 100000, true);
+  assert(!contains(display, "Verbindung fehlt – letzter Stand"));
+  // The snapshot here has no departures; the board still shows it.
+  assert(contains(display, "Keine passenden Abfahrten"));
+  assert(!woken.awaiting(115000) && woken.has_problem(115000));
+  root["generated_at"] = epoch + 101;
+  woken.await_data(101000);
+  assert(woken.accept(root, 101000));
+  assert(!woken.awaiting(101000));
+  // Expired data reads as a wait, not as too old.
+  woken.await_data(500000);
+  woken.draw(display, &font, &font, 500000, true);
+  assert(contains(display, "Warte auf Abfahrtsdaten"));
+  assert(!contains(display, "Letzter Stand zu alt"));
+  woken.draw(display, &font, &font, 515000, true);
+  assert(contains(display, "Letzter Stand zu alt"));
   test_schedule();
   std::cout << "ESPHome board protocol, rendering, failure and schedule tests passed\n";
 }
