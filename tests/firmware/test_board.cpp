@@ -57,6 +57,12 @@ static void test_schedule() {
   assert(!night.update(monday, 1320) && !night.update(monday, 0) && !night.update(monday, 359));
   assert(night.update(monday, 360) && night.update(monday, 1319));
 
+  // The default of the JC3248W535 ends at midnight.
+  hvv::Schedule until_midnight;
+  until_midnight.set_window(hvv::minutes("06:00"), hvv::minutes("00:00"));
+  assert(until_midnight.update(monday, 0) && until_midnight.update(monday, 359));
+  assert(!until_midnight.update(monday, 360) && !until_midnight.update(sunday, 1439));
+
   hvv::Schedule always;
   always.set_window(360, 360);
   for (int minute : {0, 359, 360, 1439}) assert(!always.update(sunday, minute));

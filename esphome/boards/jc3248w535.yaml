@@ -7,11 +7,12 @@ substitutions:
   display_rotation: '90'
   # The display is lit on display_days from display_on until display_off,
   # local time as HH:MM, and sleeps otherwise; equal times keep it lit all
-  # day. Days are Mo, Di, Mi, Do, Fr, Sa and So, separated by commas, each a
-  # single day or a range such as Mo-Fr.
+  # day, and '00:00' as display_off ends the window at midnight. Days are Mo,
+  # Di, Mi, Do, Fr, Sa and So, separated by commas, each a single day or a
+  # range such as Mo-Fr.
   display_days: 'Mo-So'
   display_on: '06:00'
-  display_off: '18:00'
+  display_off: '00:00'
   # A touch keeps the display lit this long after the last touch.
   display_wake: 3min
 
