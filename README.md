@@ -1229,10 +1229,11 @@ Display und das Wecken per Berührung.
   integriertem 3,5-Zoll-Display. Es fragt Geofox wie `hvv-cyd` direkt ab und
   zeichnet das Layout um 4/3 vergrößert auf 480 × 320 Pixel, mit dem vollen
   Haltestellennamen unter dem Ziel. Statt des Titels dreht sich in der
-  Kopfzeile ein Zahnrad, solange eine Abfrage läuft, und ein dezenter
-  Ladebalken am unteren Rand zeigt die Zeit bis zur nächsten. Das Display
-  leuchtet von 06:00 bis 18:00 Uhr; außerhalb dieser Zeit ruhen die
-  Geofox-Abfragen, und eine Berührung weckt das Display für drei Minuten.
+  Kopfzeile ein Zahnrad, solange eine Abfrage läuft, nach einem Fehlschlag in
+  Rot, und ein dezenter Ladebalken am unteren Rand zeigt die Zeit bis zur
+  nächsten. Das Display leuchtet von 06:00 bis 18:00 Uhr; außerhalb dieser
+  Zeit ruhen die Geofox-Abfragen, und eine Berührung weckt das Display für
+  drei Minuten.
 - Profile, die Geofox selbst abfragen, färben Linienschilder nach denselben
   Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
 - Diese Profile schicken die Geofox-Anfrage in einem eigenen Task; Anzeige und

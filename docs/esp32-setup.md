@@ -323,7 +323,8 @@ Das Board zeichnet das Layout skaliert: Linienschilder, Schriften und die fünf
 Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320 Pixel. Die
 Kopfzeile ist nur 40 Pixel hoch und zeigt statt des Titels „HVV ABFAHRT“ links
 ein kleines Zahnrad, das sich während einer Geofox-Abfrage dreht, und rechts
-die Uhr. Trennlinien stehen nur zwischen den Abfahrten. Am unteren Rand füllt
+die Uhr. Schlägt eine Abfrage fehl, färbt sich das Zahnrad rot, bis wieder
+eine gelingt. Trennlinien stehen nur zwischen den Abfahrten. Am unteren Rand füllt
 sich ein 4 Pixel dünner, gedämpfter Ladebalken mit einem Verlauf von
 Dunkelblau nach Kobalt in den 15 Sekunden bis zur nächsten Geofox-Abfrage.
 Die zusätzliche Breite geht an das Fahrtziel. Statt des
