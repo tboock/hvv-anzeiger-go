@@ -267,7 +267,9 @@ interval:
           hvv_board.tick(millis(), now.is_valid() ? now.timestamp : 0,
                          now.is_valid() ? now.strftime("%H:%M").c_str() : nullptr);
           const bool was_asleep = hvv::display_schedule.asleep();
-          hvv::display_schedule.update(now.is_valid() ? now.hour * 60 + now.minute : -1);
+          // ESPTime counts the days of the week from 1 for Sunday.
+          hvv::display_schedule.update(now.is_valid() ? (now.day_of_week + 5) % 7 : -1,
+                                       now.is_valid() ? now.hour * 60 + now.minute : -1);
           // A display that wakes asks for fresh data, see packages/geofox.yaml.
           if (was_asleep && !hvv::display_schedule.asleep()) hvv_board.await_data(millis());
       - script.execute: hvv_apply_backlight
