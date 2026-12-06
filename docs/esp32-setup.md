@@ -323,8 +323,10 @@ Das Display leuchtet täglich von 06:00 bis 18:00 Uhr Ortszeit, auch am
 Wochenende, und schläft sonst: Hintergrundbeleuchtung aus, Bild schwarz, keine
 Geofox-Abfragen. Eine Berührung weckt es; es leuchtet dann bis drei Minuten
 nach der letzten Berührung. Beim Aufwachen fragt das Board sofort Geofox ab.
-Bis die Antwort da ist, meist nach ein bis drei Sekunden, steht nach einer
-Nacht „Letzter Stand zu alt“ auf dem Display. Solange die Uhrzeit nach dem
+Bis die Antwort da ist, meist nach etwa einer Sekunde, zeigt es den letzten
+Stand ohne Warnhinweis, nach mehr als fünf Minuten Schlaf stattdessen „Warte
+auf Abfahrtsdaten“. Bleibt die Antwort 15 Sekunden lang aus, erscheinen die
+üblichen Hinweise auf veraltete Daten. Solange die Uhrzeit nach dem
 Start noch nicht per SNTP gestellt ist, leuchtet das Display. Der Schalter
 „Anzeige“ in Home Assistant hat Vorrang: Ist er aus, bleibt das Display auch
 nach einer Berührung dunkel. Im Schlaf meldet der Sensor „Abfahrtsdaten
