@@ -388,7 +388,11 @@ mit anderen Zeichen, etwa einem Umlaut, kann ein anderes Schild als im Backend
 erhalten. Im Modus `departure_time` wird
 rechts nur die absolute Zeit dargestellt. Eine Verspätung steckt bereits in der
 prognostizierten Abfahrtszeit; es erscheint keine zusätzliche
-`+0 min`-/`+N min`-Zeile. Ausfälle bleiben rot mit `AUS` markiert.
+`+0 min`-/`+N min`-Zeile. Stattdessen färbt sie die Zeiten der Abfahrt, den
+Countdown beziehungsweise die Abfahrtszeit und die kleine Uhrzeit darunter:
+ab einer Minute Verspätung gelb, ab fünf Minuten rot. Kürzere Verspätungen und
+verfrühte Abfahrten bleiben weiß. Das gilt für alle Profile. Ausfälle bleiben
+rot mit `AUS` markiert.
 
 Die Schriften werden aus `fonts/` eingebunden. Diesen Ordner auch bei manuellen
 Updates im Device Builder übernehmen. Nachtabschaltung, Display-Schalter und

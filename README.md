@@ -360,7 +360,9 @@ Die Bilder zeigen Abfahrten an den Haltestellen des Beispielprofils
 Das erste zeigt das CYD ESP32-2432S028 mit 320 × 240 Pixeln und
 Stationskürzeln, das zweite das Guition JC3248W535 mit dem um 4/3
 vergrößerten Layout, vollen Haltestellennamen, dem Zahnrad und dem Ladebalken
-bis zur nächsten Abfrage. Die Zeiten sind Beispielwerte.
+bis zur nächsten Abfrage. Die 284 nach AK Altona ist zwei Minuten verspätet
+und deshalb gelb, die nach Rugenbarg (Nord) sechs Minuten und deshalb rot. Die
+Zeiten sind Beispielwerte.
 
 Die Bilder sind keine Fotos: `make screens` zeichnet sie aus den
 aufgezeichneten Zeichenbefehlen der Firmware, in den Farben, die das jeweilige
@@ -387,7 +389,9 @@ ab.
   Linienkennzeichnung
 - wahlweise Countdown oder absolute Abfahrtszeit sowie optional ausgeblendete
   Haltestellenkürzel
-- Geofox-Echtzeitprognosen einschließlich Verspätungen und Ausfällen
+- Geofox-Echtzeitprognosen einschließlich Verspätungen und Ausfällen; auf dem
+  ESP32 werden die Zeiten einer Abfahrt ab einer Minute Verspätung gelb, ab
+  fünf Minuten rot
 
 ### Daten und Fehlerverhalten
 
@@ -1250,6 +1254,8 @@ Display und das Wecken per Berührung.
   Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
 - Diese Profile schicken die Geofox-Anfrage in einem eigenen Task; Anzeige und
   Touchscreen stehen währenddessen nicht mehr etwa eine Sekunde still.
+- Alle ESP32-Profile färben die Zeiten einer verspäteten Abfahrt: ab einer
+  Minute gelb, ab fünf Minuten rot. Bisher waren sie immer weiß.
 - AKN-Linien erscheinen in Weboberfläche, Home Assistant und Firmware im
   Orange des AKN-Logos, `#F68712`; die S7 behält `#E87511`.
 
