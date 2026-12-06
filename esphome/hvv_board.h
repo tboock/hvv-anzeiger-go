@@ -133,6 +133,9 @@ class Board {
     requesting_ = requesting;
   }
   bool requesting() const { return requesting_; }
+  // set_request_failed tells the board whether the last request failed; the
+  // gear of the scaled layout is red until a request succeeds again.
+  void set_request_failed(bool failed) { request_failed_ = failed; }
   // gear_angle returns in degrees how far the gear of the scaled layout has
   // turned: by 90 degrees per second while requests run, and not in between.
   double gear_angle(uint32_t now) const {
@@ -199,8 +202,9 @@ class Board {
   // least 1, the remaining width goes to the destination column, and a row
   // with a full station name shows it under the destination instead of the
   // short label. The scaled layout also has a flat header with a gear that
-  // turns while a request runs and the clock, separators only between rows,
-  // and a thin bar along the bottom that fills up until the next request.
+  // turns while a request runs, red after a failed one, and the clock,
+  // separators only between rows, and a thin bar along the bottom that fills
+  // up until the next request.
   void draw(esphome::display::Display &it, esphome::font::Font *font,
             esphome::font::Font *small, uint32_t now, bool enabled,
             bool scaled = false) const {
@@ -241,7 +245,8 @@ class Board {
     const int bar = scaled ? sc(3) : 0;
     it.filled_rectangle(0, 0, w, header, Color(0, 60, 120));
     if (scaled) {
-      draw_gear(it, sc(15), header / 2, sc(9), gear_angle(now), muted, Color(0, 60, 120));
+      draw_gear(it, sc(15), header / 2, sc(9), gear_angle(now), request_failed_ ? red : muted,
+                Color(0, 60, 120));
       it.print(w - sc(9), sc(3), face(sc(22), true), white, display::TextAlign::TOP_RIGHT,
                clock_label_.c_str());
       draw_request_bar(it, h - bar, w, bar, now);
@@ -422,7 +427,7 @@ class Board {
   uint32_t received_ = 0, clock_tick_ = 0, awaited_ = 0;
   uint32_t request_tick_ = 0, request_period_ = 0, spin_started_ = 0, spun_ = 0;
   int ttl_ = 0;
-  bool awaiting_ = false, requesting_ = false;
+  bool awaiting_ = false, requesting_ = false, request_failed_ = false;
 };
 
 // minutes returns the minutes after midnight of the clock time "HH:MM", or -1

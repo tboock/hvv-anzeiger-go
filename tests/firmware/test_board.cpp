@@ -247,6 +247,21 @@ int main(int argc, char **argv) {
   display.height = 320;
   polled.draw(display, &font, &font, 6500, true, true);
   assert(!contains(display, "HVV  ABFAHRT"));
+  // The gear is grey, and red after a failed request until one succeeds.
+  auto gear_color = [&display]() {
+    for (JsonObject op : display.operations.as<JsonArray>())
+      if (op["kind"] == "circle" && op["x"] == 20 && op["y"] == 20 && op["radius"] == 9)
+        return op["color"][0].as<int>() * 65536 + op["color"][1].as<int>() * 256 +
+               op["color"][2].as<int>();
+    return -1;
+  };
+  assert(gear_color() == 0xb9c0c7);
+  polled.set_request_failed(true);
+  polled.draw(display, &font, &font, 6500, true, true);
+  assert(gear_color() == 0xd52b2f);
+  polled.set_request_failed(false);
+  polled.draw(display, &font, &font, 6500, true, true);
+  assert(gear_color() == 0xb9c0c7);
   test_schedule();
   std::cout << "ESPHome board protocol, rendering, failure and schedule tests passed\n";
 }

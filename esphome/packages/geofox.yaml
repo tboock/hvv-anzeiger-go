@@ -143,6 +143,7 @@ interval:
             return parsed && accepted ? "ok" : "unavailable";
           };
           id(hvv_backend_state) = handle();
+          hvv_board.set_request_failed(id(hvv_backend_state) != "ok");
           hvv_board.set_requesting(false, millis());
           id(hvv_screen)->update();
 
@@ -163,6 +164,8 @@ script:
                                          std::move(signature))) {
             ESP_LOGW("hvv.geofox", "Geofox request could not start");
             id(hvv_backend_state) = "unavailable";
+            hvv_board.set_request_failed(true);
+            id(hvv_screen)->update();
             return;
           }
           hvv_board.set_requesting(true, millis());
