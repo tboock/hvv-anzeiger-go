@@ -5,10 +5,14 @@
 substitutions:
   # The AXS15231B cannot swap axes, so ESPHome rotates the image in software.
   display_rotation: '90'
-  # The display is lit every day from display_on until display_off, local
-  # time as HH:MM, and sleeps otherwise; equal times keep it lit all day.
+  # The display is lit on display_days from display_on until display_off,
+  # local time as HH:MM, and sleeps otherwise; equal times keep it lit all
+  # day, and '00:00' as display_off ends the window at midnight. Days are Mo,
+  # Di, Mi, Do, Fr, Sa and So, separated by commas, each a single day or a
+  # range such as Mo-Fr.
+  display_days: 'Mo-So'
   display_on: '06:00'
-  display_off: '18:00'
+  display_off: '00:00'
   # A touch keeps the display lit this long after the last touch.
   display_wake: 3min
 
@@ -23,8 +27,10 @@ esphome:
         - lambda: |-
             constexpr int on = hvv::minutes("${display_on}");
             constexpr int off = hvv::minutes("${display_off}");
+            constexpr int days = hvv::weekdays("${display_days}");
             static_assert(on >= 0 && off >= 0, "display_on and display_off must be HH:MM");
-            hvv::display_schedule.set_window(on, off);
+            static_assert(days > 0, "display_days must name days such as Mo-Fr or Sa,So");
+            hvv::display_schedule.set_window(on, off, days);
 
 esp32:
   board: esp32-s3-devkitc-1

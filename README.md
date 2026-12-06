@@ -380,8 +380,9 @@ ab.
   JC3248W535 skaliert auf 480 × 320 Pixel, mit dem vollen Haltestellennamen
   unter dem Ziel, einem Zahnrad, das sich während einer Abfrage dreht, und
   einem Ladebalken bis zur nächsten Abfrage
-- auf dem JC3248W535 ein täglicher Zeitplan für das Display, vorgegeben 06:00
-  bis 18:00 Uhr; außerhalb davon weckt eine Berührung es für drei Minuten
+- auf dem JC3248W535 ein Zeitplan für das Display mit wählbaren Tagen und
+  Uhrzeiten, vorgegeben täglich von 06:00 Uhr bis Mitternacht; außerhalb davon
+  weckt eine Berührung es für drei Minuten
 - Linie, Fahrtziel, absolute Uhrzeit und verbleibende Minuten
 - gemeinsame chronologische Sortierung über mehrere Haltestellen
 - Haltestellen, Linien, Ziele und sichtbare Kürzel nach eigener Wahl
@@ -1247,13 +1248,14 @@ Display und das Wecken per Berührung.
   Haltestellennamen unter dem Ziel. Statt des Titels dreht sich in der
   Kopfzeile ein Zahnrad, solange eine Abfrage läuft, nach einem Fehlschlag in
   Rot, und ein dezenter Ladebalken am unteren Rand zeigt die Zeit bis zur
-  nächsten. Das Display leuchtet von 06:00 bis 18:00 Uhr; außerhalb dieser
-  Zeit ruhen die Geofox-Abfragen, und eine Berührung weckt das Display für
-  drei Minuten.
+  nächsten. Das Display leuchtet an wählbaren Tagen und Uhrzeiten, vorgegeben
+  täglich von 06:00 Uhr bis Mitternacht; außerhalb dieser Zeit ruhen die
+  Geofox-Abfragen, und eine Berührung weckt das Display für drei Minuten.
 - Profile, die Geofox selbst abfragen, färben Linienschilder nach denselben
   Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
 - Diese Profile schicken die Geofox-Anfrage in einem eigenen Task; Anzeige und
-  Touchscreen stehen währenddessen nicht mehr etwa eine Sekunde still.
+  Touchscreen stehen währenddessen nicht mehr etwa eine Sekunde still. Nach
+  dem Start wartet die erste Abfrage, bis das WLAN verbunden ist.
 - Alle ESP32-Profile färben die Zeiten einer verspäteten Abfahrt: ab einer
   Minute gelb, ab fünf Minuten rot. Bisher waren sie immer weiß.
 - AKN-Linien erscheinen in Weboberfläche, Home Assistant und Firmware im
@@ -1299,8 +1301,9 @@ Display und das Wecken per Berührung.
 - ein ESP32 mit dem Profil `hvv-direct` gegen das Backend, mit eigenem
   Zertifikat oder über Traefik
 - beim Profil `hvv-jc3248w535` OTA-Updates, Nachtabschaltung und Dauerbetrieb;
-  Anzeige und Abfahrten sind an einem Board geprüft, das skalierte Layout ist
-  dort geflasht, aber noch nicht am Display bestätigt
+  an einem Board geprüft sind Anzeige, Abfahrten, das skalierte Layout mit
+  Zahnrad und Ladebalken, die Verspätungsfarben sowie Zeitplan und Wecken per
+  Berührung
 - der Dauerbetrieb unter Linux sowie Docker Desktop und colima
 
 ## Haftungsausschluss

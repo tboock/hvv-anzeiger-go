@@ -460,16 +460,54 @@ constexpr int minutes(const char *clock) {
   return hours < 24 && mins < 60 ? hours * 60 + mins : -1;
 }
 
-// Schedule decides whether the display sleeps. It is lit every day from on,
-// included, until off, excluded, both in minutes after local midnight, and
-// while a touch keeps it woken. A window that ends before it starts runs
-// across midnight. Without a window, or with on equal to off, the display
-// never sleeps.
+// weekday returns the index of the German two-letter day name at text,
+// 0 for "Mo" to 6 for "So", or -1. It reads the second character only if the
+// first one matched, so it never passes the end of the text.
+constexpr int weekday(const char *text) {
+  const char names[] = "MoDiMiDoFrSaSo";
+  for (int i = 0; i < 7; ++i)
+    if (text[0] == names[2 * i] && text[1] == names[2 * i + 1]) return i;
+  return -1;
+}
+
+// weekdays parses days as German two-letter names, "Mo" to "So", separated
+// by commas, each a single day or a range such as "Mo-Fr"; a range may run
+// across the weekend, such as "Fr-Mo". It returns the days as bits, Monday in
+// bit 0 and Sunday in bit 6, or -1 if days is not exactly in that form.
+constexpr int weekdays(const char *days) {
+  int mask = 0;
+  for (const char *p = days;; ++p) {
+    const int first = weekday(p);
+    if (first < 0) return -1;
+    p += 2;
+    int last = first;
+    if (*p == '-') {
+      last = weekday(p + 1);
+      if (last < 0) return -1;
+      p += 3;
+    }
+    for (int i = first;; i = (i + 1) % 7) {
+      mask |= 1 << i;
+      if (i == last) break;
+    }
+    if (*p == '\0') return mask;
+    if (*p != ',') return -1;
+  }
+}
+
+// Schedule decides whether the display sleeps. It is lit on the chosen days
+// from on, included, until off, excluded, both in minutes after local
+// midnight, and while a touch keeps it woken. A window that ends before it
+// starts runs across midnight and belongs to the day it starts on. With on
+// equal to off the display is lit all day on the chosen days; without a
+// window it never sleeps.
 class Schedule {
  public:
-  void set_window(int on, int off) {
+  // set_window sets the window and the days, as weekdays returns them.
+  void set_window(int on, int off, int days = 0x7f) {
     on_ = on;
     off_ = off;
+    days_ = days;
   }
   // set_woken keeps the display lit while woken is true; a woken display
   // stops sleeping at once.
@@ -477,21 +515,25 @@ class Schedule {
     woken_ = woken;
     if (woken) asleep_ = false;
   }
-  // update decides at minute, the local minute of the day or -1 while the
-  // time is unknown, whether the display sleeps, and returns that.
-  bool update(int minute) {
-    asleep_ = minute >= 0 && on_ != off_ && !woken_ && !lit(minute);
+  // update decides whether the display sleeps on weekday, 0 for Monday to 6
+  // for Sunday, at minute, the local minute of the day, and returns that.
+  // Either is -1 while the time is unknown; the display is lit then.
+  bool update(int weekday, int minute) {
+    asleep_ = weekday >= 0 && minute >= 0 && !woken_ && !lit(weekday, minute);
     return asleep_;
   }
   // asleep returns what update last decided.
   bool asleep() const { return asleep_; }
 
  private:
-  bool lit(int minute) const {
-    return on_ < off_ ? on_ <= minute && minute < off_
-                      : on_ <= minute || minute < off_;
+  bool chosen(int weekday) const { return days_ & (1 << weekday); }
+  bool lit(int weekday, int minute) const {
+    if (on_ == off_) return chosen(weekday);
+    if (on_ < off_) return chosen(weekday) && on_ <= minute && minute < off_;
+    // After midnight the window still belongs to the day before.
+    return (chosen(weekday) && on_ <= minute) || (chosen((weekday + 6) % 7) && minute < off_);
   }
-  int on_ = 0, off_ = 0;
+  int on_ = 0, off_ = 0, days_ = 0x7f;
   bool woken_ = false, asleep_ = false;
 };
 inline Schedule display_schedule;

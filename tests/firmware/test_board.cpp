@@ -21,34 +21,77 @@ static void test_schedule() {
   for (const char *wrong : {"", "6:00", "24:00", "06:60", "06:00x", "06-00", "0600"})
     assert(hvv::minutes(wrong) == -1);
 
+  static_assert(hvv::weekdays("Mo-Fr") == 0x1f);
+  static_assert(hvv::weekdays("Sa,So") == 0x60);
+  static_assert(hvv::weekdays("Mo-So") == 0x7f);
+  static_assert(hvv::weekdays("Mi") == 0x04);
+  static_assert(hvv::weekdays("Fr-Mo") == 0x71);  // across the weekend
+  static_assert(hvv::weekdays("Mo-Mi,Fr") == 0x17);
+  for (const char *wrong : {"", "Mo-", "Mx", "Mo,,Di", "mo", "Mo-Fr,", "Mo Di", "-Fr", "M"})
+    assert(hvv::weekdays(wrong) == -1);
+  // Days of the week as update counts them.
+  constexpr int monday = 0, friday = 4, saturday = 5, sunday = 6;
+
   // Without a window, the display of the other profiles never sleeps.
   hvv::Schedule unset;
-  assert(!unset.update(0) && !unset.update(1080) && !unset.asleep());
+  assert(!unset.update(monday, 0) && !unset.update(sunday, 1080) && !unset.asleep());
 
   hvv::Schedule day;
   day.set_window(360, 1080);
-  assert(day.update(359) && day.asleep());
-  assert(!day.update(360) && !day.update(1079));
-  assert(day.update(1080) && day.update(0));
+  assert(day.update(monday, 359) && day.asleep());
+  assert(!day.update(monday, 360) && !day.update(sunday, 1079));
+  assert(day.update(monday, 1080) && day.update(saturday, 0));
   // While the time is unknown the display stays lit.
-  assert(!day.update(-1));
+  assert(!day.update(monday, -1) && !day.update(-1, 0));
 
   // A touch wakes the display at once and keeps it lit until it lets go.
-  assert(day.update(1200));
+  assert(day.update(monday, 1200));
   day.set_woken(true);
   assert(!day.asleep());
-  assert(!day.update(1201));
+  assert(!day.update(monday, 1201));
   day.set_woken(false);
-  assert(day.asleep() == false && day.update(1202));
+  assert(day.asleep() == false && day.update(monday, 1202));
 
   hvv::Schedule night;
   night.set_window(1320, 360);
-  assert(!night.update(1320) && !night.update(0) && !night.update(359));
-  assert(night.update(360) && night.update(1319));
+  assert(!night.update(monday, 1320) && !night.update(monday, 0) && !night.update(monday, 359));
+  assert(night.update(monday, 360) && night.update(monday, 1319));
+
+  // The default of the JC3248W535 ends at midnight.
+  hvv::Schedule until_midnight;
+  until_midnight.set_window(hvv::minutes("06:00"), hvv::minutes("00:00"));
+  assert(until_midnight.update(monday, 0) && until_midnight.update(monday, 359));
+  assert(!until_midnight.update(monday, 360) && !until_midnight.update(sunday, 1439));
 
   hvv::Schedule always;
   always.set_window(360, 360);
-  for (int minute : {0, 359, 360, 1439}) assert(!always.update(minute));
+  for (int minute : {0, 359, 360, 1439}) assert(!always.update(sunday, minute));
+
+  // Mornings on workdays only.
+  hvv::Schedule workdays;
+  workdays.set_window(360, 540, hvv::weekdays("Mo-Fr"));
+  assert(!workdays.update(monday, 360) && !workdays.update(monday, 539));
+  assert(workdays.update(monday, 540) && workdays.update(monday, 359));
+  assert(!workdays.update(friday, 420));
+  assert(workdays.update(saturday, 420) && workdays.update(sunday, 359));
+  assert(!workdays.update(-1, 420));
+  // A touch wakes it on a Saturday as on any other day.
+  workdays.set_woken(true);
+  assert(!workdays.update(saturday, 420));
+  workdays.set_woken(false);
+  assert(workdays.update(saturday, 421));
+
+  // A window across midnight belongs to the day it starts on.
+  hvv::Schedule friday_night;
+  friday_night.set_window(1320, 360, hvv::weekdays("Fr"));
+  assert(!friday_night.update(friday, 1380) && !friday_night.update(saturday, 300));
+  assert(friday_night.update(saturday, 1380) && friday_night.update(friday, 300));
+
+  // Equal times light the chosen days all day.
+  hvv::Schedule weekend;
+  weekend.set_window(0, 0, hvv::weekdays("Sa,So"));
+  assert(!weekend.update(saturday, 0) && !weekend.update(sunday, 1439));
+  assert(weekend.update(friday, 1439) && weekend.update(monday, 0));
 }
 
 int main(int argc, char **argv) {
