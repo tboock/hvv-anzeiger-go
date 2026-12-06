@@ -234,8 +234,15 @@ vertrauen soll. Details stehen unter
 diese Werte nicht. Das Profil `hvv-cyd` fragt Geofox direkt ab und hält seine
 Geofox-Zugangsdaten lokal.
 
+Die Profile `hvv-cyd` und `hvv-jc3248w535` schicken die Geofox-Anfrage in
+einem eigenen Task (`hvv_fetch.h`, ESP-IDF-HTTP-Client). Anzeige und
+Touchscreen laufen währenddessen weiter. Der Server wird wie bisher über das
+Zertifikatspaket von ESP-IDF geprüft, Weiterleitungen folgt das Board nicht,
+und eine Antwort darf höchstens 32 KiB groß sein. Auf dem JC3248W535 ist das
+am Gerät geprüft, beim `hvv-cyd` nur gebaut.
+
 Im ESPHome Device Builder kopierst du den kompletten Ordner `esphome/` in den
-Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/`.
+Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `hvv_fetch.h`, `boards/`, `packages/` und `fonts/`.
 Die Header müssen neben den Profil-YAML-Dateien liegen. Geheime Werte aus
 `secrets.example.yaml` in eine eigene `secrets.yaml` übernehmen; vorhandene
 Geheimnisse zusammenführen statt überschreiben. Das Format der Zugangsdaten vorab mit `python scripts/check_cyd_secrets.py <Pfad-zur-Profil-YAML>` aus einer ESPHome-Umgebung prüfen. Anschließend über den Builder per USB installieren.
@@ -314,11 +321,12 @@ zum Wecken des Displays; Bedienelemente gibt es nicht.
 
 Das Board zeichnet das Layout skaliert: Linienschilder, Schriften und die fünf
 Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320 Pixel. Die
-Kopfzeile ist nur 40 Pixel hoch und zeigt allein die Uhr, ohne den Titel „HVV
-ABFAHRT“. Trennlinien stehen nur zwischen den Abfahrten. Am unteren Rand füllt
-sich ein Ladebalken mit einem Verlauf von Dunkelblau nach Kobalt in den
-15 Sekunden bis zur nächsten Geofox-Abfrage; während der Abfrage ist er voll
-und leuchtet heller. Die zusätzliche Breite geht an das Fahrtziel. Statt des
+Kopfzeile ist nur 40 Pixel hoch und zeigt statt des Titels „HVV ABFAHRT“ links
+ein kleines Zahnrad, das sich während einer Geofox-Abfrage dreht, und rechts
+die Uhr. Trennlinien stehen nur zwischen den Abfahrten. Am unteren Rand füllt
+sich ein 4 Pixel dünner, gedämpfter Ladebalken mit einem Verlauf von
+Dunkelblau nach Kobalt in den 15 Sekunden bis zur nächsten Geofox-Abfrage.
+Die zusätzliche Breite geht an das Fahrtziel. Statt des
 Kürzelschilds steht der volle Name der Haltestelle klein und grau unter dem
 Ziel; Ziel und Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die
 nötigen größeren Schriften bindet `boards/jc3248w535.yaml` über
@@ -413,7 +421,7 @@ erhalten und die Darstellung wird nicht skaliert.
 
 ### ESPHome Device Builder
 
-Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
+Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `hvv_fetch.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
 Repository übernehmen. Eigene Haupt-YAML, `secrets.yaml`, Gerätename, GPIOs und
 API-Schlüssel erhalten. Versionshinweise auf Änderungen am Beispielprofil prüfen.
 Das Profil validieren und über **Installieren → Drahtlos** neu bauen und übertragen.

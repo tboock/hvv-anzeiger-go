@@ -365,7 +365,8 @@ Beispielwerte.
 
 - bis zu fünf Abfahrten auf 320 × 240 Pixeln im Querformat; auf dem Guition
   JC3248W535 skaliert auf 480 × 320 Pixel, mit dem vollen Haltestellennamen
-  unter dem Ziel und einem Ladebalken bis zur nächsten Abfrage
+  unter dem Ziel, einem Zahnrad, das sich während einer Abfrage dreht, und
+  einem Ladebalken bis zur nächsten Abfrage
 - auf dem JC3248W535 ein täglicher Zeitplan für das Display, vorgegeben 06:00
   bis 18:00 Uhr; außerhalb davon weckt eine Berührung es für drei Minuten
 - Linie, Fahrtziel, absolute Uhrzeit und verbleibende Minuten
@@ -1227,12 +1228,15 @@ Display und das Wecken per Berührung.
 - Das Profil `hvv-jc3248w535` für das Guition JC3248W535, ein ESP32-S3 mit
   integriertem 3,5-Zoll-Display. Es fragt Geofox wie `hvv-cyd` direkt ab und
   zeichnet das Layout um 4/3 vergrößert auf 480 × 320 Pixel, mit dem vollen
-  Haltestellennamen unter dem Ziel. Statt des Titels zeigt ein Ladebalken am
-  unteren Rand die Zeit bis zur nächsten Abfrage. Das Display leuchtet von
-  06:00 bis 18:00 Uhr; außerhalb dieser Zeit ruhen die Geofox-Abfragen, und
-  eine Berührung weckt das Display für drei Minuten.
+  Haltestellennamen unter dem Ziel. Statt des Titels dreht sich in der
+  Kopfzeile ein Zahnrad, solange eine Abfrage läuft, und ein dezenter
+  Ladebalken am unteren Rand zeigt die Zeit bis zur nächsten. Das Display
+  leuchtet von 06:00 bis 18:00 Uhr; außerhalb dieser Zeit ruhen die
+  Geofox-Abfragen, und eine Berührung weckt das Display für drei Minuten.
 - Profile, die Geofox selbst abfragen, färben Linienschilder nach denselben
   Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
+- Diese Profile schicken die Geofox-Anfrage in einem eigenen Task; Anzeige und
+  Touchscreen stehen währenddessen nicht mehr etwa eine Sekunde still.
 - AKN-Linien erscheinen in Weboberfläche, Home Assistant und Firmware im
   Orange des AKN-Logos, `#F68712`; die S7 behält `#E87511`.
 
