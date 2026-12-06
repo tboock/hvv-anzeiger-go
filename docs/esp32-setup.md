@@ -312,12 +312,17 @@ gedrehte Montage `display_rotation: '270'` in der eigenen
 `hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen dient nur
 zum Wecken des Displays; Bedienelemente gibt es nicht.
 
-Das Board zeichnet das Layout skaliert: Kopfzeile, Linienschilder, Schriften
-und die fünf Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320
-Pixel. Die zusätzliche Breite geht an das Fahrtziel. Statt des Kürzelschilds
-steht der volle Name der Haltestelle klein und grau unter dem Ziel; Ziel und
-Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die nötigen größeren
-Schriften bindet `boards/jc3248w535.yaml` über `packages/fonts-large.yaml` ein.
+Das Board zeichnet das Layout skaliert: Linienschilder, Schriften und die fünf
+Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320 Pixel. Die
+Kopfzeile ist nur 40 Pixel hoch und zeigt allein die Uhr, ohne den Titel „HVV
+ABFAHRT“. Trennlinien stehen nur zwischen den Abfahrten. Am unteren Rand füllt
+sich ein Ladebalken mit einem Verlauf von Dunkelblau nach Kobalt in den
+15 Sekunden bis zur nächsten Geofox-Abfrage; während der Abfrage ist er voll
+und leuchtet heller. Die zusätzliche Breite geht an das Fahrtziel. Statt des
+Kürzelschilds steht der volle Name der Haltestelle klein und grau unter dem
+Ziel; Ziel und Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die
+nötigen größeren Schriften bindet `boards/jc3248w535.yaml` über
+`packages/fonts-large.yaml` ein.
 
 Das Display leuchtet täglich von 06:00 bis 18:00 Uhr Ortszeit, auch am
 Wochenende, und schläft sonst: Hintergrundbeleuchtung aus, Bild schwarz, keine
