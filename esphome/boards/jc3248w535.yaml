@@ -1,13 +1,30 @@
 # Guition JC3248W535: ESP32-S3 with 16 MB flash and 8 MB octal PSRAM, and an
 # integrated 3.5-inch 320x480 IPS panel with an AXS15231B controller on QSPI.
-# The capacitive touch controller (I2C, SDA GPIO4/SCL GPIO8) is not used.
+# The capacitive touch controller (I2C, SDA GPIO4/SCL GPIO8) only wakes the
+# display.
 substitutions:
   # The AXS15231B cannot swap axes, so ESPHome rotates the image in software.
   display_rotation: '90'
+  # The display is lit every day from display_on until display_off, local
+  # time as HH:MM, and sleeps otherwise; equal times keep it lit all day.
+  display_on: '06:00'
+  display_off: '18:00'
+  # A touch keeps the display lit this long after the last touch.
+  display_wake: 3min
 
 packages:
   # The board draws the layout scaled to 480x320 and needs the larger fonts.
   fonts: !include ../packages/fonts-large.yaml
+
+esphome:
+  on_boot:
+    - priority: 800
+      then:
+        - lambda: |-
+            constexpr int on = hvv::minutes("${display_on}");
+            constexpr int off = hvv::minutes("${display_off}");
+            static_assert(on >= 0 && off >= 0, "display_on and display_off must be HH:MM");
+            hvv::display_schedule.set_window(on, off);
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -49,4 +66,30 @@ display:
     update_interval: 1s
     lambda: |-
       hvv_board.draw(it, id(hvv_font), id(hvv_small_font), millis(),
-                     id(hvv_display_enabled), true);
+                     id(hvv_display_enabled) && !hvv::display_schedule.asleep(),
+                     true);
+
+i2c:
+  sda: GPIO4
+  scl: GPIO8
+  # The touch controller is polled every 50 ms; the default 50 kHz would keep
+  # the bus busy for several milliseconds each time.
+  frequency: 400kHz
+
+touchscreen:
+  - platform: axs15231
+    id: hvv_touch
+    display: hvv_screen
+    on_touch:
+      - script.execute: hvv_wake
+
+script:
+  # Each touch lights the display at once and restarts the wake time.
+  - id: hvv_wake
+    mode: restart
+    then:
+      - lambda: hvv::display_schedule.set_woken(true);
+      - script.execute: hvv_apply_backlight
+      - component.update: hvv_screen
+      - delay: ${display_wake}
+      - lambda: hvv::display_schedule.set_woken(false);
