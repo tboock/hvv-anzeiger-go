@@ -83,6 +83,9 @@ interval:
   # Geofox is asked every 15 seconds, but not while the display sleeps.
   - interval: 15s
     then:
+      # The scaled layout shows the time until the next request; the period
+      # repeats the interval.
+      - lambda: hvv_board.request_timer(millis(), 15000);
       - if:
           condition:
             lambda: return !hvv::display_schedule.asleep();
@@ -112,6 +115,10 @@ script:
           condition:
             lambda: return id(hvv_clock).now().is_valid() && !id(hvv_geofox_request_body).empty();
           then:
+            # The request blocks the main loop, so the display shows it
+            # before it starts.
+            - lambda: hvv_board.set_requesting(true);
+            - component.update: hvv_screen
             - http_request.post:
                 url: https://gti.geofox.de/gti/public/departureList
                 request_headers:
@@ -163,3 +170,5 @@ script:
                 on_error:
                   then:
                     - lambda: id(hvv_backend_state) = "unavailable";
+            - lambda: hvv_board.set_requesting(false);
+            - component.update: hvv_screen
