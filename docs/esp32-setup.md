@@ -336,9 +336,9 @@ Ziel; Ziel und Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. 
 nötigen größeren Schriften bindet `boards/jc3248w535.yaml` über
 `packages/fonts-large.yaml` ein.
 
-Das Display leuchtet in der Vorgabe täglich von 06:00 bis 18:00 Uhr Ortszeit,
-auch am Wochenende, und schläft sonst: Hintergrundbeleuchtung aus, Bild schwarz, keine
-Geofox-Abfragen. Eine Berührung weckt es; es leuchtet dann bis drei Minuten
+Das Display leuchtet in der Vorgabe täglich von 06:00 Uhr bis Mitternacht
+Ortszeit (`display_off: '00:00'`), auch am Wochenende, und schläft sonst:
+Hintergrundbeleuchtung aus, Bild schwarz, keine Geofox-Abfragen. Eine Berührung weckt es; es leuchtet dann bis drei Minuten
 nach der letzten Berührung. Beim Aufwachen fragt das Board sofort Geofox ab.
 Bis die Antwort da ist, meist nach etwa einer Sekunde, zeigt es den letzten
 Stand ohne Warnhinweis, nach mehr als fünf Minuten Schlaf stattdessen „Warte

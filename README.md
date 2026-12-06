@@ -381,8 +381,8 @@ ab.
   unter dem Ziel, einem Zahnrad, das sich während einer Abfrage dreht, und
   einem Ladebalken bis zur nächsten Abfrage
 - auf dem JC3248W535 ein Zeitplan für das Display mit wählbaren Tagen und
-  Uhrzeiten, vorgegeben täglich 06:00 bis 18:00 Uhr; außerhalb davon weckt
-  eine Berührung es für drei Minuten
+  Uhrzeiten, vorgegeben täglich von 06:00 Uhr bis Mitternacht; außerhalb davon
+  weckt eine Berührung es für drei Minuten
 - Linie, Fahrtziel, absolute Uhrzeit und verbleibende Minuten
 - gemeinsame chronologische Sortierung über mehrere Haltestellen
 - Haltestellen, Linien, Ziele und sichtbare Kürzel nach eigener Wahl
@@ -1249,7 +1249,7 @@ Display und das Wecken per Berührung.
   Kopfzeile ein Zahnrad, solange eine Abfrage läuft, nach einem Fehlschlag in
   Rot, und ein dezenter Ladebalken am unteren Rand zeigt die Zeit bis zur
   nächsten. Das Display leuchtet an wählbaren Tagen und Uhrzeiten, vorgegeben
-  täglich von 06:00 bis 18:00 Uhr; außerhalb dieser Zeit ruhen die
+  täglich von 06:00 Uhr bis Mitternacht; außerhalb dieser Zeit ruhen die
   Geofox-Abfragen, und eine Berührung weckt das Display für drei Minuten.
 - Profile, die Geofox selbst abfragen, färben Linienschilder nach denselben
   Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
