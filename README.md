@@ -1301,8 +1301,9 @@ Display und das Wecken per Berührung.
 - ein ESP32 mit dem Profil `hvv-direct` gegen das Backend, mit eigenem
   Zertifikat oder über Traefik
 - beim Profil `hvv-jc3248w535` OTA-Updates, Nachtabschaltung und Dauerbetrieb;
-  Anzeige und Abfahrten sind an einem Board geprüft, das skalierte Layout ist
-  dort geflasht, aber noch nicht am Display bestätigt
+  an einem Board geprüft sind Anzeige, Abfahrten, das skalierte Layout mit
+  Zahnrad und Ladebalken, die Verspätungsfarben sowie Zeitplan und Wecken per
+  Berührung
 - der Dauerbetrieb unter Linux sowie Docker Desktop und colima
 
 ## Haftungsausschluss

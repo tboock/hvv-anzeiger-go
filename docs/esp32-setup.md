@@ -385,10 +385,12 @@ Grenzen dieses Profils:
   einigen Minuten Laufzeit deuten darauf hin.
 - Getestet ist ein Board mit ESP32-S3 (Revision v0.2), 8 MB PSRAM und 16 MB
   Flash: per USB geflasht, Querformat, Farben, Uhr, Abfahrten und ein über
-  mehrere Minuten sauberes Bild. Das skalierte Layout mit Haltestellennamen
-  ist auf dieses Board geflasht und läuft laut Log fehlerfrei; die Anzeige
-  selbst ist noch nicht bestätigt. Noch nicht geprüft sind OTA-Updates,
-  Nachtabschaltung, Dimmen der Hintergrundbeleuchtung und der Dauerbetrieb.
+  mehrere Minuten sauberes Bild. Am Display bestätigt sind außerdem das
+  skalierte Layout mit Zahnrad und Ladebalken, das rote Zahnrad nach einer
+  fehlgeschlagenen Abfrage und die Verspätungsfarben. Am Gerät geprüft sind
+  der Zeitplan mit Wecken per Berührung und das Ruhen der Abfragen im Schlaf.
+  Noch nicht geprüft sind OTA-Updates, Nachtabschaltung, Dimmen der
+  Hintergrundbeleuchtung per Home Assistant und der Dauerbetrieb.
 
 ## Darstellung auf dem Display
 
