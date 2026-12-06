@@ -1,6 +1,7 @@
 #include "../../esphome/hvv_board.h"
 #include <fstream>
 #include <iostream>
+#include <tuple>
 
 static bool contains(const esphome::display::Display &d, const std::string &s) {
   return std::find(d.texts.begin(), d.texts.end(), s) != d.texts.end();
@@ -11,6 +12,43 @@ static std::string formatted_time(const hvv::Board &board, const hvv::Row &row,
   char buffer[16]{};
   board.format_time(row, now, buffer, sizeof(buffer));
   return buffer;
+}
+
+static void test_schedule() {
+  static_assert(hvv::minutes("06:00") == 360);
+  static_assert(hvv::minutes("23:59") == 1439);
+  assert(hvv::minutes("00:00") == 0);
+  for (const char *wrong : {"", "6:00", "24:00", "06:60", "06:00x", "06-00", "0600"})
+    assert(hvv::minutes(wrong) == -1);
+
+  // Without a window, the display of the other profiles never sleeps.
+  hvv::Schedule unset;
+  assert(!unset.update(0) && !unset.update(1080) && !unset.asleep());
+
+  hvv::Schedule day;
+  day.set_window(360, 1080);
+  assert(day.update(359) && day.asleep());
+  assert(!day.update(360) && !day.update(1079));
+  assert(day.update(1080) && day.update(0));
+  // While the time is unknown the display stays lit.
+  assert(!day.update(-1));
+
+  // A touch wakes the display at once and keeps it lit until it lets go.
+  assert(day.update(1200));
+  day.set_woken(true);
+  assert(!day.asleep());
+  assert(!day.update(1201));
+  day.set_woken(false);
+  assert(day.asleep() == false && day.update(1202));
+
+  hvv::Schedule night;
+  night.set_window(1320, 360);
+  assert(!night.update(1320) && !night.update(0) && !night.update(359));
+  assert(night.update(360) && night.update(1319));
+
+  hvv::Schedule always;
+  always.set_window(360, 360);
+  for (int minute : {0, 359, 360, 1439}) assert(!always.update(minute));
 }
 
 int main(int argc, char **argv) {
@@ -152,5 +190,115 @@ int main(int argc, char **argv) {
   rollover.tick(UINT32_MAX - 10000, epoch + 1);
   assert(!rollover.expired(10000));
   assert(rollover.expired(60000));
-  std::cout << "ESPHome board protocol, rendering and failure tests passed\n";
+
+  // After the display woke, the board waits for fresh data instead of
+  // warning about old data or the connection: until the next snapshot, for
+  // at most 15 s.
+  root["state"] = "ok";
+  root["valid_for_seconds"] = 300;
+  root["generated_at"] = epoch;
+  hvv::Board woken;
+  woken.tick(0, epoch);
+  assert(woken.accept(root, 0));
+  assert(woken.has_problem(100000));
+  woken.draw(display, &font, &font, 100000, true);
+  assert(contains(display, "Verbindung fehlt – letzter Stand"));
+  woken.await_data(100000);
+  assert(woken.awaiting(100000) && !woken.has_problem(100000));
+  woken.draw(display, &font, &font, 100000, true);
+  assert(!contains(display, "Verbindung fehlt – letzter Stand"));
+  // The snapshot here has no departures; the board still shows it.
+  assert(contains(display, "Keine passenden Abfahrten"));
+  assert(!woken.awaiting(115000) && woken.has_problem(115000));
+  root["generated_at"] = epoch + 101;
+  woken.await_data(101000);
+  assert(woken.accept(root, 101000));
+  assert(!woken.awaiting(101000));
+  // Expired data reads as a wait, not as too old.
+  woken.await_data(500000);
+  woken.draw(display, &font, &font, 500000, true);
+  assert(contains(display, "Warte auf Abfahrtsdaten"));
+  assert(!contains(display, "Letzter Stand zu alt"));
+  woken.draw(display, &font, &font, 515000, true);
+  assert(contains(display, "Letzter Stand zu alt"));
+
+  // The request timer drives the bar of the scaled layout; the layout of
+  // 320x240 keeps its title.
+  hvv::Board polled;
+  assert(polled.request_progress(0) == -1);
+  polled.request_timer(0, 15000);
+  assert(polled.request_progress(7500) == 0.5);
+  assert(polled.request_progress(30000) == 1);
+  polled.request_timer(UINT32_MAX - 999, 15000);  // 1000 ms before millis() wraps
+  assert(polled.request_progress(6500) == 0.5);
+  // The gear turns by 90 degrees per second while requests run and keeps
+  // its position in between.
+  assert(!polled.requesting() && polled.gear_angle(1000) == 0);
+  polled.set_requesting(true, 1000);
+  assert(polled.requesting() && polled.gear_angle(1500) == 45);
+  polled.set_requesting(false, 2000);
+  assert(!polled.requesting() && polled.gear_angle(5000) == 90);
+  polled.set_requesting(true, 6000);
+  assert(polled.gear_angle(7000) == 180);
+  display.width = 320;
+  display.height = 240;
+  polled.draw(display, &font, &font, 6500, true);
+  assert(contains(display, "HVV  ABFAHRT"));
+  display.width = 480;
+  display.height = 320;
+  polled.draw(display, &font, &font, 6500, true, true);
+  assert(!contains(display, "HVV  ABFAHRT"));
+  // The gear is grey, and red after a failed request until one succeeds.
+  auto gear_color = [&display]() {
+    for (JsonObject op : display.operations.as<JsonArray>())
+      if (op["kind"] == "circle" && op["x"] == 20 && op["y"] == 20 && op["radius"] == 9)
+        return op["color"][0].as<int>() * 65536 + op["color"][1].as<int>() * 256 +
+               op["color"][2].as<int>();
+    return -1;
+  };
+  assert(gear_color() == 0xb9c0c7);
+  polled.set_request_failed(true);
+  polled.draw(display, &font, &font, 6500, true, true);
+  assert(gear_color() == 0xd52b2f);
+  polled.set_request_failed(false);
+  polled.draw(display, &font, &font, 6500, true, true);
+  assert(gear_color() == 0xb9c0c7);
+
+  // From one minute late both times of a departure turn yellow, from five
+  // minutes red; an early departure counts as on time.
+  static_assert(hvv::lateness(-120) == hvv::Lateness::kOnTime);
+  static_assert(hvv::lateness(0) == hvv::Lateness::kOnTime);
+  static_assert(hvv::lateness(59) == hvv::Lateness::kOnTime);
+  static_assert(hvv::lateness(60) == hvv::Lateness::kLate);
+  static_assert(hvv::lateness(299) == hvv::Lateness::kLate);
+  static_assert(hvv::lateness(300) == hvv::Lateness::kVeryLate);
+  static_assert(hvv::lateness(3600) == hvv::Lateness::kVeryLate);
+  auto text_color = [&display](const char *text) {
+    for (JsonObject op : display.operations.as<JsonArray>())
+      if (op["kind"] == "text" && op["text"] == text)
+        return op["color"][0].as<int>() * 65536 + op["color"][1].as<int>() * 256 +
+               op["color"][2].as<int>();
+    return -1;
+  };
+  // In the snapshot the U3 leaves at once and the S3, two minutes late, is
+  // cancelled.
+  std::ifstream again(argv[1]);
+  JsonDocument late_source;
+  assert(!deserializeJson(late_source, again));
+  auto late_root = late_source.as<JsonObject>();
+  for (const auto &[delay, big, small] : {std::tuple{-120, 0xffffff, 0xb9c0c7},
+                                          std::tuple{120, 0xffcc00, 0xffcc00},
+                                          std::tuple{360, 0xd52b2f, 0xd52b2f}}) {
+    late_root["departures"][0]["delay_seconds"] = delay;
+    hvv::Board late;
+    late.tick(0, epoch, "11:59");  // Not the "12:00" of the U3.
+    assert(late.accept(late_root, 0));
+    for (bool scaled : {false, true}) {
+      late.draw(display, &font, &font, 0, true, scaled);
+      assert(text_color("sofort") == big && text_color("12:00") == small);
+      assert(text_color("AUS") == 0xd52b2f && text_color("12:05") == 0xb9c0c7);
+    }
+  }
+  test_schedule();
+  std::cout << "ESPHome board protocol, rendering, failure and schedule tests passed\n";
 }

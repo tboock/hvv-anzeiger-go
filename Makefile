@@ -24,7 +24,7 @@ PYTHON ?= python3
 SCRIPTS := scripts/check-esphome.sh scripts/check-coverage.sh scripts/configure-credentials.sh
 
 .PHONY: help check fmt lint test test-race coverage vuln golden build serve \
-	image compose-config up down logs smoke browser firmware esphome python shell live clean
+	image compose-config up down logs smoke browser firmware screens esphome python shell live clean
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -96,6 +96,9 @@ browser: ## Browser tests of the web interface (after npm ci --prefix browser)
 firmware: ## Firmware tests on the host; needs a C++17 compiler and HVV_ARDUINOJSON=<ArduinoJson>/src
 	@test -n "$$HVV_ARDUINOJSON" || { echo "HVV_ARDUINOJSON must name the src directory of ArduinoJson v7.4.3"; exit 1; }
 	go test -tags firmware -count=1 -v ./internal/firmwaretest
+
+screens: ## Draw the ESP32 screens of README.md from the recorded draw operations
+	go test -count=1 -run TestReadmeScreens ./internal/firmwaretest -readme
 
 esphome: ## Validate the ESPHome profiles; ARGS="--compile <profile>" also builds one (needs esphome)
 	bash scripts/check-esphome.sh $(ARGS)

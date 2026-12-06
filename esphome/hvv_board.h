@@ -21,6 +21,16 @@ struct Row {
   uint32_t background = 0, foreground = 0xffffff;
 };
 
+// Lateness grades the delay of a departure for the colors of its times:
+// from one minute late, and from five minutes very late. An early departure
+// counts as on time.
+enum class Lateness { kOnTime, kLate, kVeryLate };
+constexpr Lateness lateness(int delay_seconds) {
+  return delay_seconds >= 300 ? Lateness::kVeryLate
+       : delay_seconds >= 60  ? Lateness::kLate
+                              : Lateness::kOnTime;
+}
+
 // Fonts live in flash; the registry contains only pointers, never a framebuffer.
 struct Fonts {
   std::array<esphome::font::Font *, 34> regular{}, bold{};
@@ -100,7 +110,54 @@ class Board {
     generated_ = generated;
     ttl_ = ttl;
     received_ = received;
+    awaiting_ = false;
     return true;
+  }
+
+  // await_data tells the board that fresh data is on its way, as after the
+  // display woke. Until the next snapshot arrives, for at most one request
+  // interval, the board warns neither about old data nor about the
+  // connection.
+  void await_data(uint32_t now) {
+    awaiting_ = true;
+    awaited_ = now;
+  }
+  bool awaiting(uint32_t now) const {
+    return awaiting_ && static_cast<uint32_t>(now - awaited_) < kAwaitMillis;
+  }
+
+  // request_timer tells the board that the transport's request timer fired
+  // at now and fires again after period milliseconds.
+  void request_timer(uint32_t now, uint32_t period) {
+    request_tick_ = now;
+    request_period_ = period;
+  }
+  // set_requesting tells the board at now whether a request is in flight.
+  void set_requesting(bool requesting, uint32_t now) {
+    if (requesting == requesting_) return;
+    if (requesting) {
+      spin_started_ = now;
+    } else {
+      spun_ += now - spin_started_;
+    }
+    requesting_ = requesting;
+  }
+  bool requesting() const { return requesting_; }
+  // set_request_failed tells the board whether the last request failed; the
+  // gear of the scaled layout is red until a request succeeds again.
+  void set_request_failed(bool failed) { request_failed_ = failed; }
+  // gear_angle returns in degrees how far the gear of the scaled layout has
+  // turned: by 90 degrees per second while requests run, and not in between.
+  double gear_angle(uint32_t now) const {
+    const uint32_t spun = spun_ + (requesting_ ? now - spin_started_ : 0);
+    return (spun % 4000) * 360.0 / 4000;
+  }
+  // request_progress returns how far the request timer has run towards its
+  // next firing, from 0 to 1, or -1 while no timer is known.
+  double request_progress(uint32_t now) const {
+    if (!request_period_) return -1;
+    const uint32_t elapsed = now - request_tick_;
+    return std::min(1.0, static_cast<double>(elapsed) / request_period_);
   }
 
   void tick(uint32_t now, int64_t clock_epoch, const char *local_clock = nullptr) {
@@ -123,6 +180,7 @@ class Board {
   bool expired(uint32_t now) const { return !generated_ || age(now) >= ttl_; }
   bool night(uint32_t now) const { return state_ == "night" && !expired(now); }
   bool has_problem(uint32_t now) const {
+    if (clock_epoch_ && awaiting(now)) return false;
     return !clock_epoch_ || expired(now) ||
            (state_ != "ok" && state_ != "night") ||
            static_cast<uint32_t>(now - received_) > 45000;
@@ -153,12 +211,17 @@ class Board {
   // every length and font size grows by the factor that fits the display, at
   // least 1, the remaining width goes to the destination column, and a row
   // with a full station name shows it under the destination instead of the
-  // short label.
+  // short label. The scaled layout also has a flat header with a gear that
+  // turns while a request runs, red after a failed one, and the clock,
+  // separators only between rows, and a thin bar along the bottom that fills
+  // up until the next request. The times of a departure turn yellow when it
+  // is late and red when it is very late or cancelled.
   void draw(esphome::display::Display &it, esphome::font::Font *font,
             esphome::font::Font *small, uint32_t now, bool enabled,
             bool scaled = false) const {
     using namespace esphome;
-    const Color white(255, 255, 255), muted(185, 192, 199), red(213, 43, 47);
+    const Color white(255, 255, 255), muted(185, 192, 199), red(213, 43, 47),
+        yellow(255, 204, 0);
     it.fill(Color(9, 11, 13));
     if (!enabled || night(now)) { it.fill(Color::BLACK); return; }
     const int w = it.get_width(), h = it.get_height();
@@ -190,26 +253,40 @@ class Board {
       }
       return std::string("…");
     };
-    it.filled_rectangle(0, 0, w, sc(42), Color(0, 60, 120));
-    it.filled_rectangle(0, sc(38), std::min(w, sc(211)), sc(5), Color(29, 117, 184));
-    const int title_space = std::max(1, w - sc(30) - width(face(sc(25), true), clock_label_));
-    it.print(sc(10), sc(8), face(fit("HVV  ABFAHRT", title_space, sc(19), sc(10), true), true),
-             white, "HVV  ABFAHRT");
-    it.print(w - sc(9), sc(5), face(sc(25), true), white, display::TextAlign::TOP_RIGHT,
-             clock_label_.c_str());
+    const int header = scaled ? sc(30) : sc(42);
+    const int bar = scaled ? sc(3) : 0;
+    it.filled_rectangle(0, 0, w, header, Color(0, 60, 120));
+    if (scaled) {
+      draw_gear(it, sc(15), header / 2, sc(9), gear_angle(now), request_failed_ ? red : muted,
+                Color(0, 60, 120));
+      it.print(w - sc(9), sc(3), face(sc(22), true), white, display::TextAlign::TOP_RIGHT,
+               clock_label_.c_str());
+      draw_request_bar(it, h - bar, w, bar, now);
+    } else {
+      it.filled_rectangle(0, sc(38), std::min(w, sc(211)), sc(5), Color(29, 117, 184));
+      const int title_space = std::max(1, w - sc(30) - width(face(sc(25), true), clock_label_));
+      it.print(sc(10), sc(8), face(fit("HVV  ABFAHRT", title_space, sc(19), sc(10), true), true),
+               white, "HVV  ABFAHRT");
+      it.print(w - sc(9), sc(5), face(sc(25), true), white, display::TextAlign::TOP_RIGHT,
+               clock_label_.c_str());
+    }
     if (!generated_ || !clock_epoch_ || expired(now)) {
       const char *text = !generated_ ? "Warte auf Abfahrtsdaten" :
-          !clock_epoch_ ? "Warte auf Systemzeit" : "Letzter Stand zu alt";
+          !clock_epoch_ ? "Warte auf Systemzeit" :
+          awaiting(now) ? "Warte auf Abfahrtsdaten" : "Letzter Stand zu alt";
       auto *f = face(fit(text, w - sc(16), sc(22), sc(16), true), true);
       it.print(w / 2, std::min(sc(102), h - sc(30)), f, muted,
                display::TextAlign::TOP_CENTER, text);
       return;
     }
-    const int header = sc(42), pitch = sc(39);
-    const int shown = std::min<int>(count_, std::min(5, (h - header) / pitch));
+    // A scaled row takes its share of the height; inset centres its content,
+    // which is laid out for sc(39), in it.
+    const int pitch = scaled ? std::max(sc(39), (h - header - bar) / 5) : sc(39);
+    const int inset = (pitch - sc(39)) / 2;
+    const int shown = std::min<int>(count_, std::min(5, (h - header - bar) / pitch));
     for (int i = 0; i < shown; ++i) {
       const Row &r = rows_[i];
-      const int y = header + i * pitch;
+      const int top = header + i * pitch, y = top + inset;
       const Color bg((r.background >> 16) & 255, (r.background >> 8) & 255, r.background & 255);
       const Color fg((r.foreground >> 16) & 255, (r.foreground >> 8) & 255, r.foreground & 255);
       if (r.shape == "circle") {
@@ -271,13 +348,22 @@ class Board {
         it.print(x, y + sc(23), nf, muted, name.c_str());
       }
       it.end_clipping();
-      it.print(w - sc(8), y + sc(5), tf, r.cancelled ? red : white,
+      // A cancelled departure keeps its red "AUS" and its grey time.
+      const Lateness late = r.cancelled ? Lateness::kOnTime : lateness(r.delay);
+      auto time_color = [&](Color on_time) {
+        return late == Lateness::kVeryLate ? red : late == Lateness::kLate ? yellow : on_time;
+      };
+      it.print(w - sc(8), y + sc(5), tf, r.cancelled ? red : time_color(white),
                display::TextAlign::TOP_RIGHT, time);
       // departure_epoch/time already include the forecast; never add delay twice.
       if (mode_ == "countdown")
-        it.print(w - sc(8), y + sc(25), face(sc(10)), muted,
+        it.print(w - sc(8), y + sc(25), face(sc(10)), time_color(muted),
                  display::TextAlign::TOP_RIGHT, r.time.c_str());
-      it.horizontal_line(sc(8), y + sc(38), w - sc(16), Color(72, 81, 90));
+      const Color separator(72, 81, 90);
+      if (!scaled)
+        it.horizontal_line(sc(8), y + sc(38), w - sc(16), separator);
+      else if (i + 1 < shown)
+        it.horizontal_line(sc(8), top + pitch - 1, w - sc(16), separator);
     }
     if (!shown) {
       const char *message = "Keine passenden Abfahrten";
@@ -288,22 +374,127 @@ class Board {
         it.print(sc(42), sc(136), face(sc(14)), muted, "Nächster Versuch automatisch");
     }
     if (has_problem(now)) {
-      it.filled_rectangle(0, h - sc(14), w, sc(14), red);
+      it.filled_rectangle(0, h - bar - sc(14), w, sc(14), red);
       const char *status = static_cast<uint32_t>(now - received_) > 45000 ?
           "Verbindung fehlt – letzter Stand" : "Veraltete Daten – letzter Stand";
-      it.print(sc(7), h - sc(14), face(fit(status, w - sc(14), sc(10), sc(8), true), true),
+      it.print(sc(7), h - bar - sc(14), face(fit(status, w - sc(14), sc(10), sc(8), true), true),
                white, status);
     }
   }
 
  private:
+  // draw_gear paints a gear of eight teeth around (cx, cy) with the outer
+  // radius r, turned clockwise by angle degrees from a tooth pointing up, and
+  // a hole in the color of the background.
+  static void draw_gear(esphome::display::Display &it, int cx, int cy, int r, double angle,
+                        esphome::Color color, esphome::Color hole) {
+    constexpr int kTeeth = 8;
+    constexpr double kDegree = 3.14159265358979323846 / 180;
+    const int body = std::lround(r * 0.75);
+    auto point = [&](double degrees, int radius, int &x, int &y) {
+      x = cx + static_cast<int>(std::lround(std::sin(degrees * kDegree) * radius));
+      y = cy - static_cast<int>(std::lround(std::cos(degrees * kDegree) * radius));
+    };
+    it.filled_circle(cx, cy, body, color);
+    for (int t = 0; t < kTeeth; ++t) {
+      // A tooth is a trapezoid, wider at its root than at its tip.
+      const double centre = angle + t * 360.0 / kTeeth;
+      int x1, y1, x2, y2, x3, y3, x4, y4;
+      point(centre - 14, body - 1, x1, y1);
+      point(centre - 10, r, x2, y2);
+      point(centre + 10, r, x3, y3);
+      point(centre + 14, body - 1, x4, y4);
+      it.filled_triangle(x1, y1, x2, y2, x3, y3, color);
+      it.filled_triangle(x1, y1, x3, y3, x4, y4, color);
+    }
+    it.filled_circle(cx, cy, std::lround(r / 3.0), hole);
+  }
+
+  // draw_request_bar paints, at y over the whole width w, the bar that fills
+  // up until the next request, in a dim gradient from dark blue to cobalt
+  // that is fixed to the width.
+  void draw_request_bar(esphome::display::Display &it, int y, int w, int height,
+                        uint32_t now) const {
+    using esphome::Color;
+    const double progress = request_progress(now);
+    if (progress <= 0) return;
+    // Half the brightness of dark blue #00205B and cobalt #0047AB.
+    const uint32_t from = 0x00102d, to = 0x002355;
+    const int end = static_cast<int>(std::lround(progress * w));
+    // 24 steps are finer than RGB565 can tell these colors apart.
+    constexpr int kSteps = 24;
+    for (int i = 0; i < kSteps; ++i) {
+      const int left = w * i / kSteps, right = std::min(end, w * (i + 1) / kSteps);
+      if (right <= left) break;
+      auto channel = [&](int shift) {
+        const int a = (from >> shift) & 255, b = (to >> shift) & 255;
+        return a + (b - a) * i / (kSteps - 1);
+      };
+      it.filled_rectangle(left, y, right - left, height,
+                          Color(channel(16), channel(8), channel(0)));
+    }
+  }
+
+  // The Geofox client asks every 15 s; a wait lasts one such interval.
+  static constexpr uint32_t kAwaitMillis = 15000;
   std::array<Row, 5> rows_{};
   size_t count_ = 0;
   std::string state_, mode_, unit_, clock_label_ = "--:--";
   int64_t generated_ = 0, clock_epoch_ = 0;
-  uint32_t received_ = 0, clock_tick_ = 0;
+  uint32_t received_ = 0, clock_tick_ = 0, awaited_ = 0;
+  uint32_t request_tick_ = 0, request_period_ = 0, spin_started_ = 0, spun_ = 0;
   int ttl_ = 0;
+  bool awaiting_ = false, requesting_ = false, request_failed_ = false;
 };
+
+// minutes returns the minutes after midnight of the clock time "HH:MM", or -1
+// if the text is anything else.
+constexpr int minutes(const char *clock) {
+  auto digit = [](char c) { return c >= '0' && c <= '9'; };
+  // Each test runs only if the characters before it matched, so the check
+  // never reads past the end of the text.
+  if (!digit(clock[0]) || !digit(clock[1]) || clock[2] != ':' ||
+      !digit(clock[3]) || !digit(clock[4]) || clock[5] != '\0') return -1;
+  const int hours = (clock[0] - '0') * 10 + (clock[1] - '0');
+  const int mins = (clock[3] - '0') * 10 + (clock[4] - '0');
+  return hours < 24 && mins < 60 ? hours * 60 + mins : -1;
+}
+
+// Schedule decides whether the display sleeps. It is lit every day from on,
+// included, until off, excluded, both in minutes after local midnight, and
+// while a touch keeps it woken. A window that ends before it starts runs
+// across midnight. Without a window, or with on equal to off, the display
+// never sleeps.
+class Schedule {
+ public:
+  void set_window(int on, int off) {
+    on_ = on;
+    off_ = off;
+  }
+  // set_woken keeps the display lit while woken is true; a woken display
+  // stops sleeping at once.
+  void set_woken(bool woken) {
+    woken_ = woken;
+    if (woken) asleep_ = false;
+  }
+  // update decides at minute, the local minute of the day or -1 while the
+  // time is unknown, whether the display sleeps, and returns that.
+  bool update(int minute) {
+    asleep_ = minute >= 0 && on_ != off_ && !woken_ && !lit(minute);
+    return asleep_;
+  }
+  // asleep returns what update last decided.
+  bool asleep() const { return asleep_; }
+
+ private:
+  bool lit(int minute) const {
+    return on_ < off_ ? on_ <= minute && minute < off_
+                      : on_ <= minute || minute < off_;
+  }
+  int on_ = 0, off_ = 0;
+  bool woken_ = false, asleep_ = false;
+};
+inline Schedule display_schedule;
 }  // namespace hvv
 
 inline hvv::Board hvv_board;

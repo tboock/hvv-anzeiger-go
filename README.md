@@ -351,11 +351,24 @@ aktiv. Siehe [Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
 Welches ESP32-Profil welchen Datenweg nutzt, steht unter
 [Weitere Profile](docs/esp32-setup.md#weitere-profile).
 
-![Beispielhafte Abfahrten ab Jungfernstieg Richtung Hauptbahnhof mit Bus, U-Bahn und S-Bahn](docs/hvv-anzeiger-preview.png)
+![Abfahrten an Eidelstedter Brook, Hörgensweg und Wietersheim auf dem CYD mit 320 × 240 Pixeln und Stationskürzeln](docs/hvv-anzeiger-preview.png)
 
-Das Bild zeigt Beispielabfahrten ab Jungfernstieg in Richtung Hauptbahnhof,
-mit den Linienfarben und -formen von Bus, U-Bahn und S-Bahn. Die Zeiten sind
-Beispielwerte.
+![Dieselben Abfahrten auf dem Guition JC3248W535 mit 480 × 320 Pixeln: Zahnrad in der Kopfzeile, volle Haltestellennamen und Ladebalken am unteren Rand](docs/hvv-anzeiger-jc3248w535.png)
+
+Die Bilder zeigen Abfahrten an den Haltestellen des Beispielprofils
+`esphome/hvv-jc3248w535.yaml` mit den Linien 21 und 284 und der AKN-Linie A1.
+Das erste zeigt das CYD ESP32-2432S028 mit 320 × 240 Pixeln und
+Stationskürzeln, das zweite das Guition JC3248W535 mit dem um 4/3
+vergrößerten Layout, vollen Haltestellennamen, dem Zahnrad und dem Ladebalken
+bis zur nächsten Abfrage. Die 284 nach AK Altona ist zwei Minuten verspätet
+und deshalb gelb, die nach Rugenbarg (Nord) sechs Minuten und deshalb rot. Die
+Zeiten sind Beispielwerte.
+
+Die Bilder sind keine Fotos: `make screens` zeichnet sie aus den
+aufgezeichneten Zeichenbefehlen der Firmware, in den Farben, die das jeweilige
+Board darstellen kann. Das CYD speichert nur 8 Bit pro Pixel, deshalb wirkt
+Rot dort orangestichig. Die Kantenglättung der Schrift weicht leicht vom Gerät
+ab.
 
 
 
@@ -365,7 +378,10 @@ Beispielwerte.
 
 - bis zu fünf Abfahrten auf 320 × 240 Pixeln im Querformat; auf dem Guition
   JC3248W535 skaliert auf 480 × 320 Pixel, mit dem vollen Haltestellennamen
-  unter dem Ziel
+  unter dem Ziel, einem Zahnrad, das sich während einer Abfrage dreht, und
+  einem Ladebalken bis zur nächsten Abfrage
+- auf dem JC3248W535 ein täglicher Zeitplan für das Display, vorgegeben 06:00
+  bis 18:00 Uhr; außerhalb davon weckt eine Berührung es für drei Minuten
 - Linie, Fahrtziel, absolute Uhrzeit und verbleibende Minuten
 - gemeinsame chronologische Sortierung über mehrere Haltestellen
 - Haltestellen, Linien, Ziele und sichtbare Kürzel nach eigener Wahl
@@ -373,7 +389,9 @@ Beispielwerte.
   Linienkennzeichnung
 - wahlweise Countdown oder absolute Abfahrtszeit sowie optional ausgeblendete
   Haltestellenkürzel
-- Geofox-Echtzeitprognosen einschließlich Verspätungen und Ausfällen
+- Geofox-Echtzeitprognosen einschließlich Verspätungen und Ausfällen; auf dem
+  ESP32 werden die Zeiten einer Abfahrt ab einer Minute Verspätung gelb, ab
+  fünf Minuten rot
 
 ### Daten und Fehlerverhalten
 
@@ -1112,6 +1130,7 @@ make python       # Ruff und Tests für den Python-Code
 make shell        # Shell-Syntax und ShellCheck
 make smoke        # Installationstest; der Compose-Teil braucht Docker auf Linux
 make golden       # Sollwerte der Web- und Konfigurationstests neu schreiben
+make screens      # ESP32-Bilder dieser README aus den Zeichenbefehlen erzeugen
 ```
 
 Die Werkzeuge für `make python` installierst du mit
@@ -1194,7 +1213,8 @@ Sie geht von Version 3.0.1 des ursprünglichen Projekts aus, dessen Versionen
 [seine Release-Seite](https://github.com/Ben1991/hvv-anzeiger/releases)
 beschreibt. Die ESP32-Profile und ihre Firmware sind übernommen; neu sind das
 Profil `hvv-jc3248w535`, die Linienfarben des Backends in der eigenständigen
-Firmware und ein skaliertes Layout für das JC3248W535.
+Firmware sowie für das JC3248W535 ein skaliertes Layout, ein Zeitplan für das
+Display und das Wecken per Berührung.
 
 **Neu**
 
@@ -1224,9 +1244,18 @@ Firmware und ein skaliertes Layout für das JC3248W535.
 - Das Profil `hvv-jc3248w535` für das Guition JC3248W535, ein ESP32-S3 mit
   integriertem 3,5-Zoll-Display. Es fragt Geofox wie `hvv-cyd` direkt ab und
   zeichnet das Layout um 4/3 vergrößert auf 480 × 320 Pixel, mit dem vollen
-  Haltestellennamen unter dem Ziel.
+  Haltestellennamen unter dem Ziel. Statt des Titels dreht sich in der
+  Kopfzeile ein Zahnrad, solange eine Abfrage läuft, nach einem Fehlschlag in
+  Rot, und ein dezenter Ladebalken am unteren Rand zeigt die Zeit bis zur
+  nächsten. Das Display leuchtet von 06:00 bis 18:00 Uhr; außerhalb dieser
+  Zeit ruhen die Geofox-Abfragen, und eine Berührung weckt das Display für
+  drei Minuten.
 - Profile, die Geofox selbst abfragen, färben Linienschilder nach denselben
   Regeln wie das Backend. Bisher erhielt dort jede Linie das rote Busschild.
+- Diese Profile schicken die Geofox-Anfrage in einem eigenen Task; Anzeige und
+  Touchscreen stehen währenddessen nicht mehr etwa eine Sekunde still.
+- Alle ESP32-Profile färben die Zeiten einer verspäteten Abfahrt: ab einer
+  Minute gelb, ab fünf Minuten rot. Bisher waren sie immer weiß.
 - AKN-Linien erscheinen in Weboberfläche, Home Assistant und Firmware im
   Orange des AKN-Logos, `#F68712`; die S7 behält `#E87511`.
 

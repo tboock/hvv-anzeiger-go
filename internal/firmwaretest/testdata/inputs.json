@@ -527,7 +527,176 @@
         "elapsed": 0,
         "width": 480,
         "height": 320,
-        "scaled": true
+        "scaled": true,
+        "request_elapsed": 9000,
+        "request_period": 15000
+      },
+      {
+        "name": "large-requesting",
+        "departures": [
+          {
+            "line": "21",
+            "destination": "Teufelsbrück (Fähre)",
+            "offset_minutes": 6,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "E",
+            "station_name": "Eidelstedter Brook",
+            "product": null
+          },
+          {
+            "line": "284",
+            "destination": "AK Altona (Eingang)",
+            "offset_minutes": 13,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "W",
+            "station_name": "Wietersheim",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0,
+        "width": 480,
+        "height": 320,
+        "scaled": true,
+        "request_elapsed": 250,
+        "request_period": 15000,
+        "requesting_elapsed": 250
+      },
+      {
+        "name": "readme",
+        "departures": [
+          {
+            "line": "21",
+            "destination": "Teufelsbrück (Fähre)",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "E",
+            "station_name": "Eidelstedter Brook",
+            "product": null
+          },
+          {
+            "line": "A1",
+            "destination": "Eidelstedt",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "H",
+            "station_name": "Hörgensweg",
+            "product": null
+          },
+          {
+            "line": "284",
+            "destination": "AK Altona (Eingang)",
+            "offset_minutes": 7,
+            "delay_seconds": 120,
+            "cancelled": false,
+            "station_label": "W",
+            "station_name": "Wietersheim",
+            "product": null
+          },
+          {
+            "line": "21",
+            "destination": "S Elbgaustraße",
+            "offset_minutes": 11,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "E",
+            "station_name": "Eidelstedter Brook",
+            "product": null
+          },
+          {
+            "line": "284",
+            "destination": "Rugenbarg (Nord)",
+            "offset_minutes": 14,
+            "delay_seconds": 360,
+            "cancelled": false,
+            "station_label": "W",
+            "station_name": "Wietersheim",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0
+      },
+      {
+        "name": "readme-large",
+        "departures": [
+          {
+            "line": "21",
+            "destination": "Teufelsbrück (Fähre)",
+            "offset_minutes": 2,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "E",
+            "station_name": "Eidelstedter Brook",
+            "product": null
+          },
+          {
+            "line": "A1",
+            "destination": "Eidelstedt",
+            "offset_minutes": 5,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "H",
+            "station_name": "Hörgensweg",
+            "product": null
+          },
+          {
+            "line": "284",
+            "destination": "AK Altona (Eingang)",
+            "offset_minutes": 7,
+            "delay_seconds": 120,
+            "cancelled": false,
+            "station_label": "W",
+            "station_name": "Wietersheim",
+            "product": null
+          },
+          {
+            "line": "21",
+            "destination": "S Elbgaustraße",
+            "offset_minutes": 11,
+            "delay_seconds": 0,
+            "cancelled": false,
+            "station_label": "E",
+            "station_name": "Eidelstedter Brook",
+            "product": null
+          },
+          {
+            "line": "284",
+            "destination": "Rugenbarg (Nord)",
+            "offset_minutes": 14,
+            "delay_seconds": 360,
+            "cancelled": false,
+            "station_label": "W",
+            "station_name": "Wietersheim",
+            "product": null
+          }
+        ],
+        "payload_overrides": {
+          "time_mode": "countdown"
+        },
+        "clock": "12:08",
+        "no_clock": false,
+        "disabled": false,
+        "elapsed": 0,
+        "width": 480,
+        "height": 320,
+        "scaled": true,
+        "request_elapsed": 9000,
+        "request_period": 15000
       }
     ]
   },
@@ -540,7 +709,8 @@
         "empty",
         "absolute",
         "stale",
-        "expired"
+        "expired",
+        "readme"
       ],
       "on_operations": "a text operation \"12:08\" with y 5"
     },
@@ -602,7 +772,8 @@
     },
     {
       "cases": [
-        "mockup"
+        "mockup",
+        "readme"
       ],
       "on_operations": "for y in 80, 119, 158, 197, 236 the operation {\"kind\":\"rectangle\",\"color\":[72,81,90],\"x\":8,\"y\":y,\"w\":304,\"h\":1} exists and is the last fill or rectangle outside a clip box that covers pixel (8,y)"
     },
@@ -614,21 +785,45 @@
     },
     {
       "cases": [
-        "large"
+        "large",
+        "large-requesting",
+        "readme-large"
       ],
-      "on_operations": "a text operation \"12:08\" with y 7 and size 33: the scaled header grows by 4/3"
+      "on_operations": "the operation {\"kind\":\"rectangle\",\"color\":[0,60,120],\"x\":0,\"y\":0,\"w\":480,\"h\":40} exists, a bold text operation \"12:08\" has y 4 and size 29, and no text \"HVV  ABFAHRT\" is printed: the flat scaled header shows only the clock"
+    },
+    {
+      "cases": [
+        "large",
+        "large-requesting",
+        "readme-large"
+      ],
+      "on_operations": "the operations {\"kind\":\"circle\",\"color\":[185,192,199],\"x\":20,\"y\":20,\"radius\":9} and {\"kind\":\"circle\",\"color\":[0,60,120],\"x\":20,\"y\":20,\"radius\":4} exist with 16 triangles in color [185,192,199]: a small gear sits at the left of the header"
+    },
+    {
+      "cases": [
+        "large",
+        "readme-large"
+      ],
+      "on_operations": "one triangle in color [185,192,199] has two points above y 20 at the same height and mirrored about x 20: between requests a tooth of the gear points straight up"
+    },
+    {
+      "cases": [
+        "large-requesting"
+      ],
+      "on_operations": "no triangle in color [185,192,199] has two points above y 20 at the same height and mirrored about x 20: 250 ms into a request the gear has turned by 22.5 degrees"
+    },
+    {
+      "cases": [
+        "large",
+        "readme-large"
+      ],
+      "on_operations": "the rectangles in color [72,81,90] are exactly {\"x\":11,\"y\":y,\"w\":459,\"h\":1} for y in 94, 149, 204, 259: separators stand only between the five rows, none under the last"
     },
     {
       "cases": [
         "large"
       ],
-      "on_operations": "for y in 107, 159, 211, 263, 315 the operation {\"kind\":\"rectangle\",\"color\":[72,81,90],\"x\":11,\"y\":y,\"w\":459,\"h\":1} exists and is the last fill or rectangle outside a clip box that covers pixel (11,y)"
-    },
-    {
-      "cases": [
-        "large"
-      ],
-      "on_operations": "\"Teufelsbrück (Fähre)\" is printed at y 59 and the station name \"Eidelstedter Brook\" under it at y 87 in color [185,192,199]; a station name that does not fit ends with \"…\"; the labels E, W, H and B of named rows are not printed, the label K of the row without a name is"
+      "on_operations": "\"Teufelsbrück (Fähre)\" is printed at y 44 and the station name \"Eidelstedter Brook\" under it at y 72 in color [185,192,199]; a station name that does not fit ends with \"…\"; the labels E, W, H and B of named rows are not printed, the label K of the row without a name is"
     },
     {
       "cases": [
@@ -638,9 +833,68 @@
     },
     {
       "cases": [
-        "large"
+        "large",
+        "readme-large"
       ],
       "on_operations": "the A1 badge is drawn in the AKN orange [246,135,18]"
+    },
+    {
+      "cases": [
+        "large-requesting"
+      ],
+      "on_operations": "the only rectangle in color [72,81,90] is {\"x\":11,\"y\":94,\"w\":459,\"h\":1}: two rows have one separator between them"
+    },
+    {
+      "cases": [
+        "large",
+        "readme-large"
+      ],
+      "on_operations": "the rectangles at y 316 with height 4 start at x 0 in color [0,16,45] and end at x 288, and none has a channel brighter than [0,35,85]: 9 of 15 seconds until the next request fill a thin, dim bar from dark blue towards cobalt"
+    },
+    {
+      "cases": [
+        "large-requesting"
+      ],
+      "on_operations": "the rectangles at y 316 with height 4 end at x 8 in color [0,16,45]: 250 ms after the timer fired the bar starts anew and does not light up"
+    },
+    {
+      "cases": [
+        "readme"
+      ],
+      "on_operations": "the labels \"E\", \"H\" and \"W\" and the destination \"Teufelsbrück (Fähre)\" are printed: the README screen of 320x240 shows the stations of esphome/hvv-jc3248w535.yaml by their labels"
+    },
+    {
+      "cases": [
+        "readme-large"
+      ],
+      "on_operations": "the station names \"Eidelstedter Brook\", \"Hörgensweg\" and \"Wietersheim\" are printed and the labels \"E\", \"H\" and \"W\" are not: the README screen of 480x320 names the stations of esphome/hvv-jc3248w535.yaml"
+    },
+    {
+      "cases": [
+        "readme",
+        "readme-large"
+      ],
+      "on_operations": "text operations \"7 min\" and \"12:15\" have color [255,204,0]: the departure two minutes late has both times in yellow"
+    },
+    {
+      "cases": [
+        "readme",
+        "readme-large"
+      ],
+      "on_operations": "text operations \"14 min\" and \"12:22\" have color [213,43,47]: the departure six minutes late has both times in red"
+    },
+    {
+      "cases": [
+        "readme",
+        "readme-large"
+      ],
+      "on_operations": "a text operation \"2 min\" has color [255,255,255] and one \"12:10\" color [185,192,199]: a departure on time keeps white and grey times"
+    },
+    {
+      "cases": [
+        "delay-cancel"
+      ],
+      "on_operations": "text operations \"sofort\" and \"12:08\" have color [255,204,0] and \"AUS\" has color [213,43,47]: the U3 two minutes late has yellow times, the cancelled S3 keeps its red \"AUS\""
     }
   ]
 }

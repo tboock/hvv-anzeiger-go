@@ -79,5 +79,7 @@
   "elapsed": 0,
   "width": 480,
   "height": 320,
-  "scaled": true
+  "scaled": true,
+  "request_elapsed": 9000,
+  "request_period": 15000
 }

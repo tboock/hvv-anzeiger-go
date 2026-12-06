@@ -1,5 +1,9 @@
 # Self-contained CYD backend: the ESP32 requests Geofox directly and shares
 # the versioned display snapshot through its encrypted ESPHome native API.
+esphome:
+  includes:
+    - hvv_fetch.h
+
 time:
   - platform: sntp
     id: hvv_clock
@@ -14,12 +18,6 @@ globals:
     type: std::string
     restore_value: false
     initial_value: !secret geofox_password_cpp
-  - id: hvv_geofox_signature
-    type: std::string
-    restore_value: false
-  - id: hvv_geofox_request_body
-    type: std::string
-    restore_value: false
   - id: hvv_geofox_request_epoch
     type: int64_t
     restore_value: false
@@ -28,7 +26,15 @@ globals:
     type: std::string
     restore_value: false
     initial_value: '"unavailable"'
+  # Whether the last check found the display asleep, see the intervals below.
+  - id: hvv_geofox_paused
+    type: bool
+    restore_value: false
+    initial_value: 'false'
 
+# The request itself runs in hvv_fetch.h with the ESP-IDF client. This
+# component builds that client and esp-tls, loads the certificate bundle and
+# keeps the server verification on.
 http_request:
   verify_ssl: true
   follow_redirects: false
@@ -75,66 +81,92 @@ text_sensor:
     lambda: return hvv::departure_text(4, millis());
 
 interval:
+  # Geofox is asked every 15 seconds, but not while the display sleeps.
   - interval: 15s
+    then:
+      # The scaled layout shows the time until the next request; the period
+      # repeats the interval.
+      - lambda: hvv_board.request_timer(millis(), 15000);
+      - if:
+          condition:
+            lambda: return !hvv::display_schedule.asleep();
+          then:
+            - script.execute: hvv_geofox_fetch
+  # A display that wakes, by its schedule or a touch, asks at once.
+  - interval: 1s
+    then:
+      - lambda: |-
+          const bool paused = hvv::display_schedule.asleep();
+          const bool resumed = id(hvv_geofox_paused) && !paused;
+          id(hvv_geofox_paused) = paused;
+          if (resumed) id(hvv_geofox_fetch).execute();
+  # A request runs in a task of its own; meanwhile the display redraws often
+  # enough to turn the gear, and the finished response reaches the board here.
+  - interval: 200ms
+    then:
+      - lambda: |-
+          int status;
+          std::string body;
+          bool overflow;
+          uint32_t stack_left;
+          if (!hvv::geofox_fetcher.take(status, body, overflow, stack_left)) {
+            if (hvv_board.requesting()) id(hvv_screen)->update();
+            return;
+          }
+          ESP_LOGD("hvv.geofox", "Geofox answered %d with %u bytes; %u bytes of stack left",
+                   status, static_cast<unsigned>(body.size()), static_cast<unsigned>(stack_left));
+          // handle returns the backend state that the response leads to.
+          auto handle = [&]() -> const char * {
+            if (status < 0) {
+              ESP_LOGW("hvv.geofox", "Geofox request failed");
+              return "unavailable";
+            }
+            if (status != 200) {
+              ESP_LOGW("hvv.geofox", "Geofox HTTP %d", status);
+              return "unavailable";
+            }
+            if (overflow) return "unavailable";
+            std::string snapshot;
+            const auto now = id(hvv_clock).now();
+            if (!hvv::make_display_snapshot(
+                    body, R"json(${hvv_stations_json})json",
+                    id(hvv_geofox_request_epoch),
+                    now.timestamp, snapshot)) {
+              return "unavailable";
+            }
+            bool accepted = false;
+            const bool parsed = json::parse_json(
+                snapshot, [&accepted](JsonObject root) -> bool {
+                  accepted = hvv_board.accept(root, millis());
+                  return accepted;
+                });
+            return parsed && accepted ? "ok" : "unavailable";
+          };
+          id(hvv_backend_state) = handle();
+          hvv_board.set_request_failed(id(hvv_backend_state) != "ok");
+          hvv_board.set_requesting(false, millis());
+          id(hvv_screen)->update();
+
+script:
+  # Starts one request to Geofox unless one still runs; its response replaces
+  # the board's data, see the 200 ms interval.
+  - id: hvv_geofox_fetch
     then:
       - lambda: |-
           const auto now = id(hvv_clock).now();
-          if (!now.is_valid()) return;
+          if (!now.is_valid() || hvv::geofox_fetcher.busy()) return;
           id(hvv_geofox_request_epoch) = now.timestamp - (now.timestamp % 60);
-          id(hvv_geofox_request_body) = hvv::geofox_request_body(
+          std::string body = hvv::geofox_request_body(
               R"json(${hvv_stations_json})json", id(hvv_geofox_request_epoch));
-      - if:
-          condition:
-            lambda: return id(hvv_clock).now().is_valid() && !id(hvv_geofox_request_body).empty();
-          then:
-            - http_request.post:
-                url: https://gti.geofox.de/gti/public/departureList
-                request_headers:
-                  Accept: application/json
-                  Content-Type: application/json;charset=UTF-8
-                  geofox-auth-type: HmacSHA1
-                  geofox-auth-user: !lambda return id(hvv_geofox_user).c_str();
-                  geofox-auth-signature: !lambda |-
-                    id(hvv_geofox_signature) = hvv::geofox_signature(
-                        id(hvv_geofox_request_body), id(hvv_geofox_password));
-                    return id(hvv_geofox_signature).c_str();
-                  X-Platform: mobile
-                  User-Agent: hvv-anzeiger-esp32/1.0
-                body: !lambda return id(hvv_geofox_request_body);
-                capture_response: true
-                max_response_buffer_size: 32768
-                on_response:
-                  then:
-                    - lambda: |-
-                        if (response->status_code != 200) {
-                          ESP_LOGW("hvv.geofox", "Geofox HTTP %d", response->status_code);
-                          id(hvv_backend_state) = "unavailable";
-                          return;
-                        }
-                        if (body.size() > 32768) {
-                          id(hvv_backend_state) = "unavailable";
-                          return;
-                        }
-                        std::string snapshot;
-                        const auto now = id(hvv_clock).now();
-                        if (!hvv::make_display_snapshot(
-                                body, R"json(${hvv_stations_json})json",
-                                id(hvv_geofox_request_epoch),
-                                now.timestamp, snapshot)) {
-                          id(hvv_backend_state) = "unavailable";
-                          return;
-                        }
-                        bool accepted = false;
-                        const bool parsed = json::parse_json(
-                            snapshot, [&accepted](JsonObject root) -> bool {
-                              accepted = hvv_board.accept(root, millis());
-                              return accepted;
-                            });
-                        if (parsed && accepted) {
-                          id(hvv_backend_state) = "ok";
-                        } else {
-                          id(hvv_backend_state) = "unavailable";
-                        }
-                on_error:
-                  then:
-                    - lambda: id(hvv_backend_state) = "unavailable";
+          if (body.empty()) return;
+          std::string signature = hvv::geofox_signature(body, id(hvv_geofox_password));
+          if (!hvv::geofox_fetcher.start(std::move(body), id(hvv_geofox_user),
+                                         std::move(signature))) {
+            ESP_LOGW("hvv.geofox", "Geofox request could not start");
+            id(hvv_backend_state) = "unavailable";
+            hvv_board.set_request_failed(true);
+            id(hvv_screen)->update();
+            return;
+          }
+          hvv_board.set_requesting(true, millis());
+          id(hvv_screen)->update();

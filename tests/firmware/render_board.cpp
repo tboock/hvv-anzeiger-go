@@ -24,10 +24,20 @@ int main(int argc, char **argv) {
   const auto epoch = doc["payload"]["generated_at"].as<int64_t>();
   if (!doc["no_clock"].as<bool>()) board.tick(0, epoch, doc["clock"] | "12:08");
   if (!doc["no_data"].as<bool>()) assert(board.accept(doc["payload"].as<JsonObject>(), 0));
+  // request_elapsed says how long ago the request timer fired, and
+  // request_period how often it fires.
+  const int elapsed = doc["elapsed"] | 0;
+  if (doc["request_period"].is<uint32_t>())
+    board.request_timer(static_cast<uint32_t>(elapsed - (doc["request_elapsed"] | 0)),
+                        doc["request_period"].as<uint32_t>());
+  // requesting_elapsed says how long ago the running request started.
+  if (doc["requesting_elapsed"].is<int>())
+    board.set_requesting(true,
+                         static_cast<uint32_t>(elapsed - doc["requesting_elapsed"].as<int>()));
   esphome::display::Display display;
   display.width = doc["width"] | 320;
   display.height = doc["height"] | 240;
-  board.draw(display, &fonts[18], &fonts[10], doc["elapsed"] | 0, !(doc["disabled"] | false),
+  board.draw(display, &fonts[18], &fonts[10], elapsed, !(doc["disabled"] | false),
              doc["scaled"] | false);
   serializeJson(display.operations, std::cout);
 }

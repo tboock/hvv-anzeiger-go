@@ -1,0 +1,81 @@
+{
+  "payload": {
+    "schema_version": 1,
+    "generated_at": 1792058880,
+    "state": "ok",
+    "valid_for_seconds": 300,
+    "time_mode": "countdown",
+    "minute_unit": "min",
+    "departures": [
+      {
+        "line": "21",
+        "destination": "Teufelsbrück (Fähre)",
+        "station": "E",
+        "station_name": "Eidelstedter Brook",
+        "time": "12:10",
+        "departure_epoch": 1792059000,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "A1",
+        "destination": "Eidelstedt",
+        "station": "H",
+        "station_name": "Hörgensweg",
+        "time": "12:13",
+        "departure_epoch": 1792059180,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 16156434,
+        "foreground": 16777215,
+        "shape": "circle"
+      },
+      {
+        "line": "284",
+        "destination": "AK Altona (Eingang)",
+        "station": "W",
+        "station_name": "Wietersheim",
+        "time": "12:15",
+        "departure_epoch": 1792059300,
+        "cancelled": false,
+        "delay_seconds": 120,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "21",
+        "destination": "S Elbgaustraße",
+        "station": "E",
+        "station_name": "Eidelstedter Brook",
+        "time": "12:19",
+        "departure_epoch": 1792059540,
+        "cancelled": false,
+        "delay_seconds": 0,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      },
+      {
+        "line": "284",
+        "destination": "Rugenbarg (Nord)",
+        "station": "W",
+        "station_name": "Wietersheim",
+        "time": "12:22",
+        "departure_epoch": 1792059720,
+        "cancelled": false,
+        "delay_seconds": 360,
+        "background": 13970223,
+        "foreground": 16777215,
+        "shape": "pointed"
+      }
+    ]
+  },
+  "clock": "12:08",
+  "no_clock": false,
+  "disabled": false,
+  "elapsed": 0
+}

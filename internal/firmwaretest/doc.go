@@ -9,7 +9,7 @@
 // rebuilds the payloads with the producer of the backend from the inputs in
 // testdata/inputs.json and compares them with the recorded files: the
 // snapshot that tests/firmware/test_board.cpp reads and the input of each of
-// the ten rendering cases. It also checks that the recorded draw operations
+// every rendering case. It also checks that the recorded draw operations
 // still say what the cases are meant to show, and that the fonts are the ones
 // the frozen glyph advances in testdata/metrics.json were measured from.
 //
@@ -35,6 +35,19 @@
 //
 // and review the difference like any other change. No pixels are compared:
 // the recorded operations pin the layout.
+//
+// The first tier also draws the recorded operations of every case into a
+// picture, with the circle and triangle algorithms of ESPHome's display
+// component and the DejaVu fonts of esphome/fonts. The text is rasterized
+// without FreeType's hinting, so its edges differ slightly from the device;
+// positions and baselines are those of the firmware. The screens of README.md
+// are drawn this way from the cases "readme" and "readme-large", in the
+// colors their boards can show:
+//
+//	go test ./internal/firmwaretest -run TestReadmeScreens -readme
+//
+// "make screens" runs exactly this. Without -readme the test only checks
+// that the pictures exist in the size of their screens.
 //
 // testdata/README.md describes every file and how to change it.
 package firmwaretest

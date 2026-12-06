@@ -234,8 +234,15 @@ vertrauen soll. Details stehen unter
 diese Werte nicht. Das Profil `hvv-cyd` fragt Geofox direkt ab und hält seine
 Geofox-Zugangsdaten lokal.
 
+Die Profile `hvv-cyd` und `hvv-jc3248w535` schicken die Geofox-Anfrage in
+einem eigenen Task (`hvv_fetch.h`, ESP-IDF-HTTP-Client). Anzeige und
+Touchscreen laufen währenddessen weiter. Der Server wird wie bisher über das
+Zertifikatspaket von ESP-IDF geprüft, Weiterleitungen folgt das Board nicht,
+und eine Antwort darf höchstens 32 KiB groß sein. Auf dem JC3248W535 ist das
+am Gerät geprüft, beim `hvv-cyd` nur gebaut.
+
 Im ESPHome Device Builder kopierst du den kompletten Ordner `esphome/` in den
-Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/`.
+Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `hvv_fetch.h`, `boards/`, `packages/` und `fonts/`.
 Die Header müssen neben den Profil-YAML-Dateien liegen. Geheime Werte aus
 `secrets.example.yaml` in eine eigene `secrets.yaml` übernehmen; vorhandene
 Geheimnisse zusammenführen statt überschreiben. Das Format der Zugangsdaten vorab mit `python scripts/check_cyd_secrets.py <Pfad-zur-Profil-YAML>` aus einer ESPHome-Umgebung prüfen. Anschließend über den Builder per USB installieren.
@@ -304,20 +311,55 @@ vollständig mit 16 Bit Farbtiefe im PSRAM.
 | QSPI D0–D3 | 21, 48, 40, 39 |
 | Display CS (aus dem ESPHome-Modell) | 45 |
 | Backlight PWM | 1 |
-| Touch I²C SDA / SCL (nicht verwendet) | 4 / 8 |
+| Touch I²C SDA / SCL (zum Wecken) | 4 / 8 |
 
 Der AXS15231B kann die Achsen nicht tauschen. ESPHome dreht das Bild deshalb
 per Software ins Querformat (`display_rotation: '90'`). Für eine um 180°
 gedrehte Montage `display_rotation: '270'` in der eigenen
-`hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen wird nicht
-verwendet; die Abfahrtsanzeige läuft als reine Anzeige.
+`hvv-jc3248w535.local.yaml` setzen. Der kapazitive Touchscreen dient nur
+zum Wecken des Displays; Bedienelemente gibt es nicht.
 
-Das Board zeichnet das Layout skaliert: Kopfzeile, Linienschilder, Schriften
-und die fünf Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320
-Pixel. Die zusätzliche Breite geht an das Fahrtziel. Statt des Kürzelschilds
-steht der volle Name der Haltestelle klein und grau unter dem Ziel; Ziel und
-Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die nötigen größeren
-Schriften bindet `boards/jc3248w535.yaml` über `packages/fonts-large.yaml` ein.
+Das Board zeichnet das Layout skaliert: Linienschilder, Schriften und die fünf
+Abfahrtszeilen wachsen um den Faktor 4/3 und füllen die 480×320 Pixel. Die
+Kopfzeile ist nur 40 Pixel hoch und zeigt statt des Titels „HVV ABFAHRT“ links
+ein kleines Zahnrad, das sich während einer Geofox-Abfrage dreht, und rechts
+die Uhr. Schlägt eine Abfrage fehl, färbt sich das Zahnrad rot, bis wieder
+eine gelingt. Trennlinien stehen nur zwischen den Abfahrten. Am unteren Rand füllt
+sich ein 4 Pixel dünner, gedämpfter Ladebalken mit einem Verlauf von
+Dunkelblau nach Kobalt in den 15 Sekunden bis zur nächsten Geofox-Abfrage.
+Die zusätzliche Breite geht an das Fahrtziel. Statt des
+Kürzelschilds steht der volle Name der Haltestelle klein und grau unter dem
+Ziel; Ziel und Name werden mit „…“ gekürzt, wenn der Platz nicht reicht. Die
+nötigen größeren Schriften bindet `boards/jc3248w535.yaml` über
+`packages/fonts-large.yaml` ein.
+
+Das Display leuchtet täglich von 06:00 bis 18:00 Uhr Ortszeit, auch am
+Wochenende, und schläft sonst: Hintergrundbeleuchtung aus, Bild schwarz, keine
+Geofox-Abfragen. Eine Berührung weckt es; es leuchtet dann bis drei Minuten
+nach der letzten Berührung. Beim Aufwachen fragt das Board sofort Geofox ab.
+Bis die Antwort da ist, meist nach etwa einer Sekunde, zeigt es den letzten
+Stand ohne Warnhinweis, nach mehr als fünf Minuten Schlaf stattdessen „Warte
+auf Abfahrtsdaten“. Bleibt die Antwort 15 Sekunden lang aus, erscheinen die
+üblichen Hinweise auf veraltete Daten. Solange die Uhrzeit nach dem
+Start noch nicht per SNTP gestellt ist, leuchtet das Display. Der Schalter
+„Anzeige“ in Home Assistant hat Vorrang: Ist er aus, bleibt das Display auch
+nach einer Berührung dunkel. Im Schlaf meldet der Sensor „Abfahrtsdaten
+veraltet“ `false`, weil die Daten dann absichtlich nicht erneuert werden.
+
+Die Zeiten sind Substitutionen in `boards/jc3248w535.yaml`. Die eigene
+`hvv-jc3248w535.local.yaml` überschreibt sie unter `substitutions:`:
+
+```yaml
+substitutions:
+  display_on: '06:30'
+  display_off: '22:00'
+  display_wake: 5min
+```
+
+`display_on` zählt mit, `display_off` nicht. Eine Zeitspanne über Mitternacht
+ist erlaubt, etwa von `'22:00'` bis `'02:00'`; gleiche Zeiten lassen das
+Display dauerhaft leuchten. Eine Uhrzeit, die nicht genau `HH:MM` lautet, etwa
+`6:00`, bricht den Build ab.
 
 Grenzen dieses Profils:
 
@@ -346,7 +388,11 @@ mit anderen Zeichen, etwa einem Umlaut, kann ein anderes Schild als im Backend
 erhalten. Im Modus `departure_time` wird
 rechts nur die absolute Zeit dargestellt. Eine Verspätung steckt bereits in der
 prognostizierten Abfahrtszeit; es erscheint keine zusätzliche
-`+0 min`-/`+N min`-Zeile. Ausfälle bleiben rot mit `AUS` markiert.
+`+0 min`-/`+N min`-Zeile. Stattdessen färbt sie die Zeiten der Abfahrt, den
+Countdown beziehungsweise die Abfahrtszeit und die kleine Uhrzeit darunter:
+ab einer Minute Verspätung gelb, ab fünf Minuten rot. Kürzere Verspätungen und
+verfrühte Abfahrten bleiben weiß. Das gilt für alle Profile. Ausfälle bleiben
+rot mit `AUS` markiert.
 
 Die Schriften werden aus `fonts/` eingebunden. Diesen Ordner auch bei manuellen
 Updates im Device Builder übernehmen. Nachtabschaltung, Display-Schalter und
@@ -380,7 +426,7 @@ erhalten und die Darstellung wird nicht skaliert.
 
 ### ESPHome Device Builder
 
-Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
+Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `hvv_linestyle.h`, `hvv_fetch.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
 Repository übernehmen. Eigene Haupt-YAML, `secrets.yaml`, Gerätename, GPIOs und
 API-Schlüssel erhalten. Versionshinweise auf Änderungen am Beispielprofil prüfen.
 Das Profil validieren und über **Installieren → Drahtlos** neu bauen und übertragen.
