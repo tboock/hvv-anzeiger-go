@@ -25,4 +25,5 @@ firmware.
   ```
 
 - A new case needs an entry in `visual.cases` of `inputs.json`, its `cases/<name>.input.json` and operations recorded with `-update`.
+- The cases `readme` and `readme-large` are the pictures `docs/hvv-anzeiger-preview.png` and `docs/hvv-anzeiger-jc3248w535.png` in the repository's README. They show the stations and routes of `esphome/hvv-jc3248w535.yaml` with example times. After their operations change, draw the pictures again with `make screens` in the repository root.
 - After a change of a font, measure the advance of every glyph listed in `metrics.json` again, update `metrics.json` and `fonts.json`, and record the draw operations again.
